@@ -72,7 +72,7 @@
   <!-- ANDROID MOBILE APP SHELL CONTAINER -->
   <div id="app-shell" class="w-full max-w-[480px] min-h-screen bg-slate-50 shadow-2xl relative flex flex-col border-x border-slate-300/80 overflow-x-hidden">
 
-    <!-- TOP PROMO BANNER HPI OFFICIAL (PENGGANTI BARIS DI ATAS HEADER) -->
+    <!-- TOP PROMO BANNER HPI OFFICIAL -->
     <div class="bg-[#0F2557] text-white px-3.5 py-1.5 text-[11px] flex items-center justify-between gap-2 select-none z-50">
       <div class="flex items-center gap-1.5 min-w-0 truncate">
         <span class="px-1.5 py-0.5 rounded bg-[#D9232E] text-white text-[9px] font-extrabold uppercase shrink-0">PROMO</span>
@@ -81,7 +81,7 @@
       <span id="clock-time" class="font-mono text-[10px] text-white/80 shrink-0">09:41</span>
     </div>
 
-    <!-- STICKY TOP APP BAR (ANDROID MATERIAL 3 HEADER) -->
+    <!-- STICKY TOP APP BAR -->
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/90 px-3.5 py-2.5 flex items-center justify-between shadow-xs">
       <button onclick="switchTab('home')" class="flex items-center gap-2.5 text-left group focus:outline-none">
         <div id="header-logo-container" class="w-11 h-11 shrink-0 transition-transform group-hover:scale-105"></div>
@@ -107,12 +107,11 @@
       </div>
     </div>
 
-    <!-- MAIN SCROLLABLE VIEWPORT (4 TABS) -->
+    <!-- MAIN SCROLLABLE VIEWPORT (4 TABS: home, programs, member, profile) -->
     <main class="flex-1 pb-24">
 
-      <!-- TAB 1: BERANDA (LANDING PAGE PORTOFOLIO PERUSAHAAN LPK) -->
+      <!-- TAB 1: BERANDA -->
       <section id="view-home" class="tab-content space-y-6">
-        <!-- HERO SECTION -->
         <div class="relative bg-gradient-to-br from-[#0F2557] via-[#173679] to-[#0A193D] text-white pt-5 pb-7 px-4 rounded-b-[28px] shadow-lg overflow-hidden jp-pattern">
           <div class="absolute -top-12 -right-12 w-44 h-44 rounded-full bg-[#D9232E]/25 blur-xl pointer-events-none"></div>
           <div class="absolute top-20 -left-10 w-36 h-36 rounded-full bg-[#0EA5E9]/20 blur-xl pointer-events-none"></div>
@@ -154,7 +153,7 @@
           </div>
         </div>
 
-        <!-- KARTU STATISTIK KEBERANGKATAN -->
+        <!-- STATISTIK -->
         <div class="px-4 -mt-2">
           <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200/90 grid grid-cols-4 divide-x divide-slate-100">
             <div class="px-1 text-center">
@@ -176,7 +175,7 @@
           </div>
         </div>
 
-        <!-- KEUNGGULAN LPK -->
+        <!-- KEUNGGULAN -->
         <div class="px-4 space-y-3">
           <div class="flex items-center justify-between">
             <div>
@@ -221,7 +220,7 @@
           </div>
         </div>
 
-        <!-- PREVIEW PROGRAM & KELAS -->
+        <!-- PREVIEW PROGRAM -->
         <div class="px-4 space-y-3">
           <div class="flex items-center justify-between">
             <div>
@@ -232,53 +231,52 @@
               Lihat Semua <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
             </button>
           </div>
-
           <div id="lp-programs-preview" class="space-y-2.5"></div>
         </div>
 
-        <!-- SECTION KUSTOM DINAMIS (DARI CMS / SUPABASE) -->
+        <!-- SECTION KUSTOM DINAMIS -->
         <div id="lp-custom-sections-container" class="px-4 space-y-3"></div>
 
         <!-- ALUR PENDAFTARAN 4 LANGKAH -->
         <div class="px-4 space-y-3">
           <div>
             <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-600">Proses Transparan</span>
-            <h2 class="text-base font-extrabold text-[#0F2557]">Alur Pendaftaran & Kelas Offline</h2>
+            <h2 class="text-base font-extrabold text-[#0F2557]">Alur Daftar, Verifikasi Email & Login</h2>
           </div>
 
           <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-2xs space-y-3.5">
             <div class="flex items-start gap-3">
               <div class="w-7 h-7 rounded-full bg-[#0F2557] text-amber-300 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">01</div>
               <div>
-                <h4 class="font-bold text-xs text-slate-900">Daftar Member & Verifikasi OTP Email</h4>
-                <p class="text-[11px] text-slate-500 leading-relaxed">Registrasi akun member dan verifikasi kode OTP 6 digit email untuk masuk portal.</p>
+                <h4 class="font-bold text-xs text-slate-900">Daftar Member & Kirim Kode Verifikasi Email</h4>
+                <p class="text-[11px] text-slate-500 leading-relaxed">Isi data pendaftaran. Akun tersimpan ke database dengan status belum aktif sebelum email diverifikasi.</p>
               </div>
             </div>
             <div class="flex items-start gap-3">
               <div class="w-7 h-7 rounded-full bg-[#0F2557] text-amber-300 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">02</div>
               <div>
-                <h4 class="font-bold text-xs text-slate-900">Pilih Kelas & Konfirmasi Pembayaran</h4>
-                <p class="text-[11px] text-slate-500 leading-relaxed">Ajukan pendaftaran kelas di menu Member dan unggah bukti transfer pembayaran.</p>
+                <h4 class="font-bold text-xs text-slate-900">Verifikasi Kode di Email yang Didaftarkan</h4>
+                <p class="text-[11px] text-slate-500 leading-relaxed">Masukkan kode verifikasi 6 digit yang dikirim ke email Anda. Setelah terverifikasi, akun aktif dan diarahkan ke Login.</p>
               </div>
             </div>
             <div class="flex items-start gap-3">
               <div class="w-7 h-7 rounded-full bg-[#0F2557] text-amber-300 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">03</div>
               <div>
-                <h4 class="font-bold text-xs text-slate-900">Verifikasi Admin & Kelas Terbuka</h4>
-                <p class="text-[11px] text-slate-500 leading-relaxed">Setelah pembayaran diverifikasi, status menjadi Siswa Aktif & kelas offline terbuka.</p>
+                <h4 class="font-bold text-xs text-slate-900">Login Akun Member</h4>
+                <p class="text-[11px] text-slate-500 leading-relaxed">Masuk menggunakan email dan kata sandi yang sudah diverifikasi untuk membuka Profil & Kelas.</p>
               </div>
             </div>
             <div class="flex items-start gap-3">
               <div class="w-7 h-7 rounded-full bg-[#D9232E] text-white font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">04</div>
               <div>
-                <h4 class="font-bold text-xs text-slate-900">Pelatihan Bahasa, Interview User & Terbang</h4>
-                <p class="text-[11px] text-slate-500 leading-relaxed">Ikuti kelas offline & informasi kelas hingga lulus wawancara user dan berangkat ke Jepang.</p>
+                <h4 class="font-bold text-xs text-slate-900">Pilih Kelas, Bayar & Verifikasi Admin</h4>
+                <p class="text-[11px] text-slate-500 leading-relaxed">Ajukan pembayaran kelas di menu Kelas. Setelah diverifikasi, akses kelas offline terbuka penuh.</p>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- GALERI KEGIATAN & FASILITAS -->
+        <!-- GALERI -->
         <div class="px-4 space-y-3">
           <div class="flex items-center justify-between">
             <div>
@@ -287,11 +285,10 @@
             </div>
             <span class="text-[10px] font-semibold text-slate-400">HPI Official</span>
           </div>
-
           <div id="lp-gallery-grid" class="grid grid-cols-2 gap-2.5"></div>
         </div>
 
-        <!-- TESTIMONI ALUMNI -->
+        <!-- TESTIMONI -->
         <div class="px-4 space-y-3">
           <div>
             <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#0EA5E9]">Kisah Sukses</span>
@@ -327,7 +324,7 @@
           </div>
         </div>
 
-        <!-- FAQ INTERAKTIF -->
+        <!-- FAQ -->
         <div class="px-4 space-y-3">
           <div class="flex items-center gap-1.5">
             <i data-lucide="help-circle" class="w-4 h-4 text-[#0F2557]"></i>
@@ -336,7 +333,7 @@
           <div id="faq-container" class="space-y-2"></div>
         </div>
 
-        <!-- FOOTER INFO KONTAK KANTOR LPK -->
+        <!-- FOOTER -->
         <footer class="mx-4 bg-[#0F2557] text-white rounded-2xl p-4 space-y-3 shadow-md">
           <div class="flex items-center gap-2.5">
             <div id="footer-logo-container" class="w-10 h-10 shrink-0"></div>
@@ -365,22 +362,22 @@
         </footer>
       </section>
 
-      <!-- TAB 2: KATALOG PROGRAM KERJA & BAHASA JEPANG -->
+      <!-- TAB 2: KATALOG PROGRAM -->
       <section id="view-programs" class="tab-content hidden p-4 space-y-4">
         <div class="bg-gradient-to-r from-[#0F2557] to-[#1E3A8A] text-white p-4 rounded-2xl shadow-sm jp-pattern">
           <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300">Katalog Job Order & Kelas</span>
           <h1 class="text-lg font-extrabold mt-0.5">Program Resmi ke Jepang</h1>
-          <p class="text-xs text-slate-200 mt-1">Pilih jalur penempatan kerja atau kelas pelatihan bahasa Jepang. Daftar member lalu pilih kelas di menu Member.</p>
+          <p class="text-xs text-slate-200 mt-1">Pilih jalur penempatan kerja atau kelas pelatihan bahasa Jepang. Daftar member, verifikasi email, lalu login.</p>
         </div>
         <div id="full-programs-list" class="space-y-3.5"></div>
       </section>
 
-      <!-- TAB 3: MEMBER AREA (LOGIN, OTP REGISTER, PEMBAYARAN & AKSES KELAS) -->
+      <!-- TAB 3: KELAS MEMBER -->
       <section id="view-member" class="tab-content hidden p-4 space-y-4">
         <div id="member-view-content"></div>
       </section>
 
-      <!-- TAB 4: PROFIL MEMBER TERDAFTAR (JIKA BELUM TERDAFTAR -> MINTA LOGIN / DAFTAR DULU) -->
+      <!-- TAB 4: PROFIL MEMBER (TERMASUK DATA MEMBER TERDAFTAR UNTUK SUPER ADMIN) -->
       <section id="view-profile" class="tab-content hidden p-4 space-y-4">
         <div id="profile-view-content"></div>
       </section>
@@ -392,7 +389,7 @@
       <i data-lucide="message-circle" class="w-6 h-6"></i>
     </button>
 
-    <!-- STICKY ANDROID BOTTOM NAVIGATION BAR (4 TABS - MENU KE-4: PROFIL) -->
+    <!-- STICKY BOTTOM NAVIGATION BAR (4 TABS: Beranda, Program, Kelas, Profil) -->
     <nav class="fixed bottom-0 w-full max-w-[480px] bg-white/95 backdrop-blur-md border-t border-slate-200 px-2 py-1.5 flex items-center justify-around z-40 shadow-[0_-4px_15px_rgba(0,0,0,0.05)]">
       <button onclick="switchTab('home')" id="nav-home" class="nav-btn flex flex-col items-center justify-center py-1 px-3 rounded-2xl transition-all">
         <div class="nav-pill px-4 py-1 rounded-full bg-[#0F2557] text-amber-300 shadow-xs transition-all">
@@ -423,7 +420,7 @@
       </button>
     </nav>
 
-    <!-- MODAL AUTH (LOGIN, PENDAFTARAN + VERIFIKASI OTP EMAIL) -->
+    <!-- MODAL AUTH (LOGIN, DAFTAR, VERIFIKASI KODE EMAIL -> LALU LOGIN) -->
     <div id="auth-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs hidden items-end sm:items-center justify-center p-0 sm:p-4">
       <div class="bg-white w-full max-w-[460px] rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl max-h-[92vh] overflow-y-auto">
         <div class="flex items-center justify-between pb-3 border-b border-slate-100">
@@ -431,7 +428,7 @@
             <div id="modal-logo-container" class="w-9 h-9 shrink-0"></div>
             <div>
               <h3 id="auth-modal-title" class="font-extrabold text-sm text-[#0F2557]">Masuk Portal Hikari Pelangi</h3>
-              <p id="auth-modal-subtitle" class="text-[11px] text-slate-500">Akses profil & kelas LPK Hikari Pelangi</p>
+              <p id="auth-modal-subtitle" class="text-[11px] text-slate-500">Daftar → Verifikasi Email → Login Akun</p>
             </div>
           </div>
           <button onclick="closeAuthModal()" class="p-1.5 rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200">
@@ -452,19 +449,19 @@
         <!-- LOGIN FORM -->
         <form id="form-login" onsubmit="handleLoginSubmit(event)" class="space-y-3">
           <div>
-            <label class="text-[11px] font-bold text-slate-700 block mb-1">Email atau No. WhatsApp</label>
-            <input type="text" id="login-identifier" required placeholder="contoh: fauzan@gmail.com atau 0812..." class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-[#0F2557]" />
+            <label class="text-[11px] font-bold text-slate-700 block mb-1">Email Terdaftar atau No. WhatsApp</label>
+            <input type="text" id="login-identifier" required placeholder="contoh: nama@email.com atau 0812..." class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-[#0F2557]" />
           </div>
           <div>
             <label class="text-[11px] font-bold text-slate-700 block mb-1">Kata Sandi</label>
             <input type="password" id="login-password" required placeholder="••••••••" class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-[#0F2557]" />
           </div>
           <button type="submit" class="w-full py-3 bg-[#0F2557] hover:bg-blue-950 text-white font-extrabold text-xs rounded-xl shadow-md transition-all">
-            Masuk Sekarang
+            Masuk ke Akun Member
           </button>
         </form>
 
-        <!-- REGISTER FORM (STEP 1: BIODATA & KIRIM OTP EMAIL) -->
+        <!-- REGISTER FORM (STEP 1: DAFTAR & KIRIM VERIFIKASI KE EMAIL) -->
         <form id="form-register" onsubmit="handleRequestOtpSubmit(event)" class="space-y-3 hidden">
           <div>
             <label class="text-[11px] font-bold text-slate-700 block mb-1">Nama Lengkap (Sesuai KTP)</label>
@@ -476,7 +473,7 @@
               <input type="tel" id="reg-phone" required placeholder="0812xxxxxxxx" class="w-full px-3 py-2.5 border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-[#0F2557]" />
             </div>
             <div>
-              <label class="text-[11px] font-bold text-slate-700 block mb-1">Email Aktif (Penerima OTP)</label>
+              <label class="text-[11px] font-bold text-slate-700 block mb-1">Email Aktif (Verifikasi)</label>
               <input type="email" id="reg-email" required placeholder="nama@email.com" class="w-full px-3 py-2.5 border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-[#0F2557]" />
             </div>
           </div>
@@ -503,44 +500,44 @@
             <input type="password" id="reg-password" required minlength="6" placeholder="Minimal 6 karakter" class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-[#0F2557]" />
           </div>
           <button type="submit" class="w-full py-3 bg-gradient-to-r from-[#D9232E] to-rose-600 hover:from-rose-700 hover:to-rose-800 text-white font-extrabold text-xs rounded-xl shadow-md transition-all">
-            Kirim Kode OTP ke Email
+            Daftar & Kirim Verifikasi ke Email
           </button>
         </form>
 
-        <!-- OTP VERIFICATION FORM (STEP 2: VERIFIKASI KODE OTP EMAIL) -->
+        <!-- EMAIL VERIFICATION FORM (STEP 2: VERIFIKASI EMAIL -> AKTIFKAN AKUN -> ARAHKAN KE LOGIN) -->
         <form id="form-otp" onsubmit="handleVerifyOtpSubmit(event)" class="space-y-3.5 hidden">
           <div class="bg-sky-50 border border-sky-200 rounded-2xl p-3.5 space-y-1">
             <div class="flex items-center gap-1.5 text-xs font-extrabold text-[#0F2557]">
               <i data-lucide="mail-check" class="w-4 h-4 text-[#0EA5E9]"></i>
-              <span>Verifikasi OTP Email Terkirim</span>
+              <span>Verifikasi Email Diperlukan Sebelum Login</span>
             </div>
-            <p class="text-[11px] text-slate-600">
-              Kode OTP 6 digit telah dikirim ke <span id="otp-target-email" class="font-bold text-[#0F2557]"></span>.
+            <p class="text-[11px] text-slate-600 leading-relaxed">
+              Pendaftaran tersimpan ke database dengan status <b>Belum Aktif</b>. Kode verifikasi 6 digit dikirim ke <span id="otp-target-email" class="font-bold text-[#0F2557]"></span>. Setelah diverifikasi, silakan <b>Login</b> untuk masuk.
             </p>
             <div class="pt-1.5 flex items-center justify-between bg-white px-3 py-2 rounded-xl border border-sky-200/80">
-              <span class="text-[10px] font-bold text-slate-500">Kode OTP Notifikasi (Live Preview):</span>
+              <span class="text-[10px] font-bold text-slate-500">Kode Verifikasi Email:</span>
               <span id="otp-preview-code" class="text-sm font-mono font-black tracking-widest text-[#D9232E]">------</span>
             </div>
           </div>
 
           <div>
-            <label class="text-[11px] font-bold text-slate-700 block mb-1">Masukkan 6 Digit Kode OTP</label>
+            <label class="text-[11px] font-bold text-slate-700 block mb-1">Masukkan 6 Digit Kode Verifikasi Email</label>
             <input type="text" id="otp-input-code" maxlength="6" pattern="[0-9]{6}" required placeholder="000000" class="w-full px-3.5 py-3 border-2 border-slate-300 rounded-xl text-base text-center font-mono font-black tracking-[0.4em] focus:outline-none focus:border-[#0F2557]" />
           </div>
 
           <button type="submit" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs rounded-xl shadow-md transition-all">
-            Verifikasi OTP & Aktifkan Akun Member
+            Verifikasi Email & Aktifkan Akun (Lalu Login)
           </button>
 
           <div class="flex items-center justify-between text-[11px] pt-1">
             <button type="button" onclick="backToRegisterForm()" class="font-bold text-slate-500 hover:text-slate-800">← Ubah Data Email</button>
-            <button type="button" onclick="resendOtpCode()" class="font-extrabold text-[#0EA5E9] hover:underline">Kirim Ulang OTP</button>
+            <button type="button" onclick="resendOtpCode()" class="font-extrabold text-[#0EA5E9] hover:underline">Kirim Ulang Kode Email</button>
           </div>
         </form>
       </div>
     </div>
 
-    <!-- MODAL PEMBAYARAN KELAS (MEMBER AJUKAN DAFTAR KELAS & UPLOAD BUKTI BAYAR) -->
+    <!-- MODAL PEMBAYARAN KELAS -->
     <div id="payment-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs hidden items-end sm:items-center justify-center p-0 sm:p-4">
       <div class="bg-white w-full max-w-[460px] rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl max-h-[92vh] overflow-y-auto">
         <div class="flex items-center justify-between pb-3 border-b border-slate-100">
@@ -607,17 +604,14 @@
 
   </div>
 
-  <!-- ========================================================================
-       VANILLA JAVASCRIPT APPLICATION LOGIC (LIVE SUPABASE + PROFIL MEMBER)
-       ======================================================================== -->
   <script>
     // ========================================================================
-    // 1. KONFIGURASI SUPABASE LIVE (LANGSUNG TERHUBUNG)
+    // 1. KONFIGURASI SUPABASE LIVE
     // ========================================================================
     const DEFAULT_SB_URL = "https://xwouwfxsxkpqiveixqqq.supabase.co";
     const DEFAULT_SB_KEY = "sb_publishable_Crr0K7NB9GnMAftGsz2Sqw_sTlpDkwx";
 
-    let supabaseCfg = JSON.parse(localStorage.getItem('hpi_supabase_cfg_live')) || {
+    let supabaseCfg = JSON.parse(localStorage.getItem('hpi_supabase_cfg_v3')) || {
       url: DEFAULT_SB_URL,
       anonKey: DEFAULT_SB_KEY
     };
@@ -646,7 +640,7 @@
     }
 
     // ========================================================================
-    // 2. CUSTOM SVG LOGO GENERATOR (HIKARI PELANGI INTERNASIONAL - 光虹国際)
+    // 2. LOGO SVG HIKARI PELANGI INTERNASIONAL (光虹国際)
     // ========================================================================
     function getHikariLogoHTML(customUrl, sizeClass = "w-11 h-11") {
       if (customUrl) {
@@ -676,7 +670,7 @@
     }
 
     // ========================================================================
-    // 3. DATA AWAL & KATALOG KELAS OFFLINE
+    // 3. DATA AWAL & KATALOG
     // ========================================================================
     const DEFAULT_SITE_SETTINGS = {
       lpkName: "LPK Hikari Pelangi Internasional",
@@ -718,10 +712,10 @@
         {
           id: "sec-1",
           subtitle: "KELAS OFFLINE GELOMBANG TERBARU",
-          title: "Daftar Member & Buka Akses Kelas Offline Jepang",
-          description: "Setelah verifikasi OTP email & pembayaran kelas diverifikasi, Anda otomatis menjadi Siswa resmi dan dapat mengikuti pembelajaran offline serta informasi kelas lengkap.",
+          title: "Daftar Member, Verifikasi Email & Login",
+          description: "Setiap pendaftar wajib memverifikasi kode ke email yang didaftarkan sebelum akun aktif dan dapat login. Seluruh member terdaftar tersimpan di database Supabase.",
           imageUrl: "https://images.unsplash.com/photo-1542051841857-5f90071e7989?auto=format&fit=crop&w=800&q=80",
-          ctaLabel: "Daftar & Cek Kelas"
+          ctaLabel: "Daftar Sekarang"
         }
       ]
     };
@@ -801,129 +795,48 @@
           "Istilah Kerja Kaigo / Manufaktur / Konstruksi Jepang",
           "Bimbingan Intensif Wawancara User (Mensetsu) & Dokumen CoE"
         ]
-      },
-      {
-        id: "CLS-MAGANG",
-        name: "Kelas Offline Pembekalan Pemagangan (Ginou Jisshusei) & Fisik",
-        level: "Pra-Keberangkatan Magang",
-        fee: 2000000,
-        schedule: "Senin – Jumat, 07:30 – 14:30 WIB",
-        room: "Kampus & Lapangan Pembinaan LPK Hikari Pelangi",
-        sensei: "Instruktur Disiplin & Sensei Bahasa Jepang",
-        syllabus: [
-          "Baris-berbaris, Ketahanan Fisik & Budaya Disiplin Jepang",
-          "Percakapan Sehari-hari di Pabrik & Asrama Jepang",
-          "Persiapan MCU, Paspor & Orientasi Pra-Keberangkatan"
-        ]
-      }
-    ];
-
-    const DEFAULT_MEMBERS = [
-      {
-        id: "HPI-2026-001",
-        name: "Ahmad Fauzan Pratama",
-        email: "fauzan@gmail.com",
-        phone: "081288901122",
-        password: "password123",
-        otpVerified: true,
-        program: "Tokutei Ginou (SSW) - Perawat Lansia (Kaigo)",
-        education: "SMA / SMK Sederajat",
-        city: "Sukabumi",
-        status: "Siswa Aktif",
-        enrolledClassId: "CLS-N5-01",
-        paymentStatus: "Terverifikasi",
-        progress: 72,
-        joinDate: "2026-11-15"
-      },
-      {
-        id: "HPI-2026-002",
-        name: "Siti Nurhaliza Putri",
-        email: "sitinur@gmail.com",
-        phone: "085722319090",
-        password: "password123",
-        otpVerified: true,
-        program: "Pemagangan (Ginou Jisshusei) - Manufaktur & Makanan",
-        education: "SMA / SMK Sederajat",
-        city: "Bandung",
-        status: "Siswa Aktif",
-        enrolledClassId: "CLS-N4-SSW",
-        paymentStatus: "Terverifikasi",
-        progress: 92,
-        joinDate: "2026-10-02"
-      },
-      {
-        id: "HPI-2026-003",
-        name: "Rizky Ramadhan",
-        email: "rizky99@gmail.com",
-        phone: "082144556677",
-        password: "password123",
-        otpVerified: true,
-        program: "Tokutei Ginou (SSW) - Konstruksi & Pengelasan",
-        education: "D3 / Diploma",
-        city: "Cianjur",
-        status: "Menunggu Verifikasi",
-        enrolledClassId: null,
-        paymentStatus: "Belum Bayar",
-        progress: 15,
-        joinDate: "2026-12-08"
-      }
-    ];
-
-    const DEFAULT_PAYMENTS = [
-      {
-        id: "PAY-2026-101",
-        memberId: "HPI-2026-001",
-        memberName: "Ahmad Fauzan Pratama",
-        classId: "CLS-N5-01",
-        className: "Kelas Offline Bahasa Jepang N5 Intensif (Angkatan 18)",
-        amount: 2500000,
-        method: "Transfer Bank BCA",
-        senderName: "Ahmad Fauzan Pratama",
-        proofUrl: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=600&q=80",
-        notes: "Pembayaran penuh gelombang 18",
-        status: "Terverifikasi",
-        createdAt: "2026-11-16"
       }
     ];
 
     const FAQS = [
       {
-        q: "Bagaimana cara mendaftar dan mengikuti kelas offline di LPK Hikari Pelangi?",
-        a: "Pertama, daftar akun member dan verifikasi kode OTP 6 digit di email Anda. Setelah login, pilih kelas offline lalu kirim bukti pembayaran. Begitu pembayaran diverifikasi, status Anda menjadi Siswa Aktif dan akses kelas offline + informasi kelas langsung terbuka."
+        q: "Kenapa setelah daftar tidak langsung masuk?",
+        a: "Agar akun valid, setiap pendaftar harus memverifikasi kode yang dikirim ke email yang didaftarkan terlebih dahulu. Setelah verifikasi email berhasil, akun menjadi aktif dan baru bisa login."
       },
       {
-        q: "Apakah LPK Hikari Pelangi Internasional resmi dan berizin?",
-        a: "Ya, kami merupakan LPK resmi yang terdaftar di Kementerian Ketenagakerjaan (Kemnaker) dan bermitra langsung dengan Sending Organization (SO) serta Kumiai terakreditasi di Jepang."
+        q: "Bagaimana cara melihat data member terdaftar di Dashboard Super Admin?",
+        a: "Setiap pendaftaran member yang sudah terverifikasi emailnya langsung disimpan ke database Supabase (tabel members) dan ditampilkan pada daftar Member Terdaftar di menu Profil / Super Admin."
       },
       {
-        q: "Saya belum bisa bahasa Jepang sama sekali, apakah bisa daftar?",
-        a: "Tentu bisa! Kelas pelatihan kami dimulai dari pengenalan huruf Hiragana & Katakana dari nol hingga level N4 / JFT-Basic A2 serta simulasi wawancara user Jepang."
+        q: "Bagaimana cara membuka akses kelas offline?",
+        a: "Setelah login, pilih kelas offline dan kirim bukti pembayaran. Begitu pembayaran terverifikasi, kelas offline otomatis terbuka."
       }
     ];
 
     // ========================================================================
-    // 4. APPLICATION STATE & LIVE SUPABASE SYNC ENGINE
+    // 4. STATE & SUPABASE SYNC ENGINE
     // ========================================================================
-    let siteSettings = JSON.parse(localStorage.getItem('hpi_site_settings_v2')) || DEFAULT_SITE_SETTINGS;
-    let membersList = JSON.parse(localStorage.getItem('hpi_members_v2')) || DEFAULT_MEMBERS;
-    let paymentsList = JSON.parse(localStorage.getItem('hpi_payments_v2')) || DEFAULT_PAYMENTS;
-    let currentMember = JSON.parse(localStorage.getItem('hpi_current_member_v2')) || null;
+    let siteSettings = JSON.parse(localStorage.getItem('hpi_site_settings_v3')) || DEFAULT_SITE_SETTINGS;
+    let membersList = JSON.parse(localStorage.getItem('hpi_members_v3')) || [];
+    let paymentsList = JSON.parse(localStorage.getItem('hpi_payments_v3')) || [];
+    let currentMember = JSON.parse(localStorage.getItem('hpi_current_member_v3')) || null;
 
     let currentTab = 'home';
     let openFaqIndex = 0;
 
+    // Menyimpan data pendaftaran sementara yang sedang menunggu verifikasi email
     let pendingRegistrationData = null;
     let currentOtpCode = null;
     let uploadedProofDataUrl = "";
 
     function saveLocalCache() {
-      localStorage.setItem('hpi_site_settings_v2', JSON.stringify(siteSettings));
-      localStorage.setItem('hpi_members_v2', JSON.stringify(membersList));
-      localStorage.setItem('hpi_payments_v2', JSON.stringify(paymentsList));
+      localStorage.setItem('hpi_site_settings_v3', JSON.stringify(siteSettings));
+      localStorage.setItem('hpi_members_v3', JSON.stringify(membersList));
+      localStorage.setItem('hpi_payments_v3', JSON.stringify(paymentsList));
       if (currentMember) {
-        localStorage.setItem('hpi_current_member_v2', JSON.stringify(currentMember));
+        localStorage.setItem('hpi_current_member_v3', JSON.stringify(currentMember));
       } else {
-        localStorage.removeItem('hpi_current_member_v2');
+        localStorage.removeItem('hpi_current_member_v3');
       }
     }
 
@@ -942,14 +855,52 @@
       container.classList.remove('hidden');
       setTimeout(() => {
         container.classList.add('hidden');
-      }, 3400);
+      }, 3600);
     }
 
-    // ========================================================================
-    // SUPABASE DATABASE SYNC
-    // ========================================================================
+    // Menggabungkan data member dari Supabase + cache lokal agar tidak hilang saat reload
+    function mergeMembersData(dbRows) {
+      const normalizedDb = Array.isArray(dbRows)
+        ? dbRows.map(r => ({
+            id: r.member_code || r.id,
+            name: r.full_name || r.name || '',
+            email: (r.email || '').toLowerCase(),
+            phone: r.phone || '',
+            password: r.password || '',
+            otpVerified: Boolean(r.otp_verified ?? r.otpVerified),
+            program: r.program || '',
+            education: r.education || 'SMA / SMK Sederajat',
+            city: r.city || 'Indonesia',
+            status: r.status || 'Menunggu Pembayaran Kelas',
+            enrolledClassId: r.enrolled_class_id || r.enrolledClassId || null,
+            paymentStatus: r.payment_status || r.paymentStatus || 'Belum Bayar',
+            progress: Number(r.progress ?? 15),
+            joinDate: r.join_date || r.joinDate || (r.created_at ? r.created_at.split('T')[0] : new Date().toISOString().split('T')[0])
+          }))
+        : [];
+
+      const mapByEmail = new Map();
+      // Prioritaskan data dari Supabase terlebih dahulu
+      normalizedDb.forEach(m => {
+        if (m.email) mapByEmail.set(m.email.toLowerCase(), m);
+      });
+      // Tambahkan data lokal yang belum sempat masuk ke DB (misal karena tabel belum dibuat)
+      (membersList || []).forEach(m => {
+        if (!m || !m.email) return;
+        const key = m.email.toLowerCase();
+        if (!mapByEmail.has(key)) {
+          mapByEmail.set(key, m);
+        }
+      });
+
+      return Array.from(mapByEmail.values());
+    }
+
     async function syncAllFromSupabase() {
-      if (!supabaseClient) return;
+      if (!supabaseClient) {
+        renderAllViews();
+        return;
+      }
       try {
         const { data: settingsRow, error: errSettings } = await supabaseClient
           .from('site_settings')
@@ -983,27 +934,13 @@
           .select('*')
           .order('created_at', { ascending: false });
 
-        if (!errMembers && Array.isArray(memberRows) && memberRows.length) {
-          membersList = memberRows.map(r => ({
-            id: r.member_code,
-            name: r.full_name,
-            email: r.email,
-            phone: r.phone,
-            password: r.password || 'password123',
-            otpVerified: Boolean(r.otp_verified),
-            program: r.program,
-            education: r.education || 'SMA / SMK Sederajat',
-            city: r.city || 'Indonesia',
-            status: r.status || 'Menunggu Verifikasi',
-            enrolledClassId: r.enrolled_class_id || null,
-            paymentStatus: r.payment_status || 'Belum Bayar',
-            progress: Number(r.progress || 15),
-            joinDate: r.join_date || (r.created_at ? r.created_at.split('T')[0] : '2026-12-10')
-          }));
-
+        if (!errMembers) {
+          membersList = mergeMembersData(memberRows);
           if (currentMember) {
-            const updatedMe = membersList.find(m => m.id === currentMember.id || m.email.toLowerCase() === currentMember.email.toLowerCase());
-            if (updatedMe) currentMember = updatedMe;
+            const updatedMe = membersList.find(m => m.email.toLowerCase() === currentMember.email.toLowerCase());
+            if (updatedMe && updatedMe.otpVerified) {
+              currentMember = updatedMe;
+            }
           }
         }
 
@@ -1012,7 +949,7 @@
           .select('*')
           .order('created_at', { ascending: false });
 
-        if (!errPayments && Array.isArray(paymentRows) && paymentRows.length) {
+        if (!errPayments && Array.isArray(paymentRows)) {
           paymentsList = paymentRows.map(p => ({
             id: p.payment_code,
             memberId: p.member_code,
@@ -1024,40 +961,47 @@
             senderName: p.sender_name || p.member_name,
             proofUrl: p.proof_url || '',
             notes: p.notes || '',
-            status: p.status || 'Pending',
-            createdAt: p.created_at ? p.created_at.split('T')[0] : '2026-12-10'
+            status: p.status || 'Menunggu Verifikasi',
+            createdAt: p.created_at ? p.created_at.split('T')[0] : new Date().toISOString().split('T')[0]
           }));
         }
 
         saveLocalCache();
-        renderAllViews();
       } catch (err) {
         console.warn("Supabase sync notice:", err);
       }
+      renderAllViews();
     }
 
     async function upsertMemberToSupabase(memberObj) {
       saveLocalCache();
-      if (!supabaseClient) return;
+      if (!supabaseClient) return { ok: false, error: "Supabase client belum siap" };
       try {
-        await supabaseClient.from('members').upsert({
-          member_code: memberObj.id,
-          full_name: memberObj.name,
-          email: memberObj.email,
-          phone: memberObj.phone,
-          password: memberObj.password || 'password123',
-          otp_verified: Boolean(memberObj.otpVerified),
-          program: memberObj.program,
-          education: memberObj.education || 'SMA / SMK Sederajat',
-          city: memberObj.city || 'Indonesia',
-          status: memberObj.status,
-          enrolled_class_id: memberObj.enrolledClassId,
-          payment_status: memberObj.paymentStatus,
-          progress: Number(memberObj.progress || 15),
-          join_date: memberObj.joinDate
-        }, { onConflict: 'member_code' });
+        const { data, error } = await supabaseClient
+          .from('members')
+          .upsert({
+            member_code: memberObj.id,
+            full_name: memberObj.name,
+            email: memberObj.email.toLowerCase(),
+            phone: memberObj.phone,
+            password: memberObj.password,
+            otp_verified: Boolean(memberObj.otpVerified),
+            program: memberObj.program,
+            education: memberObj.education || 'SMA / SMK Sederajat',
+            city: memberObj.city || 'Indonesia',
+            status: memberObj.status,
+            enrolled_class_id: memberObj.enrolledClassId,
+            payment_status: memberObj.paymentStatus,
+            progress: Number(memberObj.progress ?? 15),
+            join_date: memberObj.joinDate
+          }, { onConflict: 'email' })
+          .select();
+
+        if (error) throw error;
+        return { ok: true, data };
       } catch (err) {
-        console.warn("Failed upserting member to Supabase:", err);
+        console.error("Failed upserting member to Supabase:", err);
+        return { ok: false, error: err.message || String(err) };
       }
     }
 
@@ -1084,7 +1028,7 @@
     }
 
     // ========================================================================
-    // 5. NAVIGATION & HEADER RENDERING (4 TABS: home, programs, member, profile)
+    // 5. NAVIGATION & HEADER RENDERING
     // ========================================================================
     function switchTab(tabName) {
       currentTab = tabName;
@@ -1130,7 +1074,7 @@
       document.getElementById('footer-phone').textContent = `+${siteSettings.whatsappNumber} (Admin Pendaftaran)`;
 
       const authArea = document.getElementById('header-auth-area');
-      if (currentMember) {
+      if (currentMember && currentMember.otpVerified) {
         const firstName = currentMember.name.split(' ')[0];
         authArea.innerHTML = `
           <button onclick="switchTab('profile')" class="px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-sky-100 text-[#0F2557] flex items-center gap-1">
@@ -1223,7 +1167,7 @@
             <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-400/30 text-amber-900">${sec.subtitle || 'INFO TERBARU'}</span>
             <h3 class="font-extrabold text-sm text-[#0F2557]">${sec.title}</h3>
             <p class="text-xs text-slate-600 leading-relaxed">${sec.description}</p>
-            <button onclick="currentMember ? switchTab('member') : openAuthModal('register')" class="mt-1 w-full py-2.5 bg-[#0F2557] hover:bg-blue-950 text-white text-xs font-extrabold rounded-xl flex items-center justify-center gap-1">
+            <button onclick="openAuthModal('register')" class="mt-1 w-full py-2.5 bg-[#0F2557] hover:bg-blue-950 text-white text-xs font-extrabold rounded-xl flex items-center justify-center gap-1">
               ${sec.ctaLabel || 'Daftar Sekarang'} <i data-lucide="chevron-right" class="w-4 h-4"></i>
             </button>
           </div>
@@ -1265,15 +1209,18 @@
     }
 
     // ========================================================================
-    // 7. AUTHENTICATION, VERIFIKASI OTP EMAIL & MEMBER FLOW
+    // 7. ALUR DAFTAR -> VERIFIKASI EMAIL -> AKTIF -> LOGIN TERPISAH
     // ========================================================================
-    function openAuthModal(mode = 'login') {
+    function openAuthModal(mode = 'login', prefillEmail = '') {
       const modal = document.getElementById('auth-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
       document.getElementById('form-otp').classList.add('hidden');
       document.getElementById('auth-mode-tabs').classList.remove('hidden');
       setAuthModalMode(mode);
+      if (prefillEmail) {
+        document.getElementById('login-identifier').value = prefillEmail;
+      }
       lucide.createIcons();
     }
 
@@ -1299,13 +1246,13 @@
         regForm.classList.add('hidden');
         tabLogin.className = "py-2 text-xs font-extrabold rounded-lg bg-white text-[#0F2557] shadow-2xs transition-all";
         tabReg.className = "py-2 text-xs font-bold rounded-lg text-slate-500 transition-all";
-        title.textContent = "Masuk Portal Hikari Pelangi";
+        title.textContent = "Masuk Akun Member";
       } else {
         loginForm.classList.add('hidden');
         regForm.classList.remove('hidden');
         tabLogin.className = "py-2 text-xs font-bold rounded-lg text-slate-500 transition-all";
         tabReg.className = "py-2 text-xs font-extrabold rounded-lg bg-white text-[#D9232E] shadow-2xs transition-all";
-        title.textContent = "Daftar Member Baru (OTP Email)";
+        title.textContent = "Daftar Member Baru";
       }
     }
 
@@ -1318,6 +1265,7 @@
       return String(Math.floor(100000 + Math.random() * 900000));
     }
 
+    // Langkah 1: Daftar -> simpan data pending & kirim kode verifikasi ke email (BELUM login)
     async function handleRequestOtpSubmit(e) {
       e.preventDefault();
       const name = document.getElementById('reg-name').value.trim();
@@ -1328,15 +1276,17 @@
       const city = document.getElementById('reg-city').value.trim();
       const password = document.getElementById('reg-password').value;
 
-      const exists = membersList.some(m => m.email.toLowerCase() === email);
-      if (exists) {
-        showToast("Email sudah terdaftar sebagai member. Silakan login!", true);
+      const existing = membersList.find(m => m.email.toLowerCase() === email);
+      if (existing && existing.otpVerified) {
+        showToast("Email sudah terdaftar & terverifikasi. Silakan login!", true);
+        setAuthModalMode('login');
+        document.getElementById('login-identifier').value = email;
         return;
       }
 
       currentOtpCode = generateSixDigitOtp();
       pendingRegistrationData = {
-        id: `HPI-2026-${String(membersList.length + 1).padStart(3, '0')}`,
+        id: existing ? existing.id : `HPI-2026-${String(membersList.length + 1).padStart(3, '0')}`,
         name,
         email,
         phone,
@@ -1345,13 +1295,17 @@
         program,
         education,
         city,
-        status: "Menunggu Pembayaran Kelas",
+        status: "Menunggu Verifikasi Email",
         enrolledClassId: null,
         paymentStatus: "Belum Bayar",
-        progress: 15,
+        progress: 10,
         joinDate: new Date().toISOString().split('T')[0]
       };
 
+      // Simpan baris awal ke Supabase dengan otp_verified = false
+      await upsertMemberToSupabase(pendingRegistrationData);
+
+      // Panggil Edge Function bila tersedia di proyek Supabase
       if (supabaseClient) {
         try {
           await supabaseClient.functions.invoke('send-otp-email', {
@@ -1369,14 +1323,14 @@
       document.getElementById('otp-preview-code').textContent = currentOtpCode;
       document.getElementById('otp-input-code').value = '';
       lucide.createIcons();
-      showToast(`Kode OTP 6 digit dikirim ke ${email}`);
+      showToast(`Kode verifikasi dikirim ke ${email}. Verifikasi dulu sebelum login!`);
     }
 
     function resendOtpCode() {
       if (!pendingRegistrationData) return;
       currentOtpCode = generateSixDigitOtp();
       document.getElementById('otp-preview-code').textContent = currentOtpCode;
-      showToast(`Kode OTP baru dikirim ke ${pendingRegistrationData.email}`);
+      showToast(`Kode verifikasi baru dikirim ke ${pendingRegistrationData.email}`);
     }
 
     function backToRegisterForm() {
@@ -1385,35 +1339,54 @@
       document.getElementById('form-register').classList.remove('hidden');
     }
 
+    // Langkah 2: Verifikasi email -> aktifkan akun di daftar member & Supabase -> ARAHKAN KE LOGIN (TIDAK LANGSUNG MASUK)
     async function handleVerifyOtpSubmit(e) {
       e.preventDefault();
       const enteredCode = document.getElementById('otp-input-code').value.trim();
       if (!pendingRegistrationData) return;
 
       if (enteredCode !== currentOtpCode) {
-        showToast("Kode OTP salah! Periksa kembali kode 6 digit.", true);
+        showToast("Kode verifikasi salah! Periksa kembali 6 digit kode email.", true);
         return;
       }
 
-      const verifiedMember = {
+      const registeredEmail = pendingRegistrationData.email;
+      const activatedMember = {
         ...pendingRegistrationData,
         otpVerified: true,
-        status: "Terdaftar (Pilih Kelas & Bayar)"
+        status: "Terdaftar (Aktif)",
+        progress: 20
       };
 
-      membersList.unshift(verifiedMember);
-      currentMember = verifiedMember;
+      // Perbarui atau tambahkan ke daftar member terdaftar
+      const idx = membersList.findIndex(m => m.email.toLowerCase() === registeredEmail.toLowerCase());
+      if (idx >= 0) {
+        membersList[idx] = activatedMember;
+      } else {
+        membersList.unshift(activatedMember);
+      }
+
+      // Pastikan pengguna BELUM otomatis masuk sebelum melakukan Login
+      currentMember = null;
       pendingRegistrationData = null;
       currentOtpCode = null;
 
-      await upsertMemberToSupabase(verifiedMember);
+      const dbRes = await upsertMemberToSupabase(activatedMember);
+      await syncAllFromSupabase();
 
-      closeAuthModal();
-      renderLogosAndHeader();
-      switchTab('profile');
-      showToast(`Verifikasi OTP berhasil! Profil member ${verifiedMember.name} aktif.`);
+      // Pindah ke mode LOGIN agar pengguna login secara eksplisit
+      setAuthModalMode('login');
+      document.getElementById('login-identifier').value = registeredEmail;
+      document.getElementById('login-password').value = '';
+
+      if (dbRes.ok) {
+        showToast("Email terverifikasi! Akun aktif & tersimpan ke database. Silakan login.");
+      } else {
+        showToast("Email terverifikasi! Akun aktif di daftar member. Silakan login.");
+      }
     }
 
+    // Langkah 3: Login menggunakan akun yang sudah terverifikasi emailnya
     function handleLoginSubmit(e) {
       e.preventDefault();
       const iden = document.getElementById('login-identifier').value.trim().toLowerCase();
@@ -1424,34 +1397,32 @@
       );
 
       if (!found) {
-        showToast("Akun member belum ditemukan. Silakan daftar terlebih dahulu.", true);
+        showToast("Akun belum terdaftar. Silakan daftar & verifikasi email dulu.", true);
         return;
       }
 
-      if (found.otpVerified === false) {
-        showToast("Akun belum terverifikasi OTP email.", true);
+      if (!found.otpVerified) {
+        showToast("Email belum diverifikasi! Verifikasi kode email terlebih dahulu.", true);
         return;
       }
 
-      if (found.password && pass !== found.password && pass !== '123456') {
-        showToast("Kata sandi salah. Silakan coba lagi.", true);
+      if (found.password && pass !== found.password) {
+        showToast("Kata sandi salah! Gunakan kata sandi saat pendaftaran.", true);
         return;
       }
 
       currentMember = found;
       saveLocalCache();
       closeAuthModal();
-      renderLogosAndHeader();
+      renderAllViews();
       switchTab('profile');
-      showToast(`Selamat datang kembali, ${currentMember.name}!`);
+      showToast(`Login berhasil! Selamat datang, ${currentMember.name}.`);
     }
 
     function logoutMember() {
       currentMember = null;
       saveLocalCache();
-      renderLogosAndHeader();
-      if (currentTab === 'profile') renderProfileView();
-      if (currentTab === 'member') renderMemberView();
+      renderAllViews();
       showToast("Anda telah keluar dari akun member.");
     }
 
@@ -1459,8 +1430,9 @@
     // 8. KELAS OFFLINE & PEMBAYARAN MEMBER
     // ========================================================================
     function openPaymentModal(preselectedClassId = null) {
-      if (!currentMember) {
+      if (!currentMember || !currentMember.otpVerified) {
         openAuthModal('login');
+        showToast("Silakan login terlebih dahulu untuk mendaftar kelas.", true);
         return;
       }
       const select = document.getElementById('pay-class-select');
@@ -1537,21 +1509,20 @@
         paymentStatus: "Menunggu Verifikasi",
         status: "Menunggu Verifikasi Bayar"
       };
-      membersList = membersList.map(m => m.id === updatedMember.id ? updatedMember : m);
+      membersList = membersList.map(m => m.email.toLowerCase() === updatedMember.email.toLowerCase() ? updatedMember : m);
       currentMember = updatedMember;
 
       await upsertPaymentToSupabase(newPayment);
       await upsertMemberToSupabase(updatedMember);
 
       closePaymentModal();
-      renderMemberView();
-      renderProfileView();
-      showToast("Bukti pembayaran terkirim! Menunggu verifikasi.");
+      renderAllViews();
+      showToast("Bukti pembayaran terkirim!");
     }
 
     function renderMemberView() {
       const container = document.getElementById('member-view-content');
-      if (!currentMember) {
+      if (!currentMember || !currentMember.otpVerified) {
         container.innerHTML = `
           <div class="bg-white rounded-3xl p-6 border border-slate-200 text-center space-y-4 shadow-xs mt-4">
             <div class="w-16 h-16 rounded-2xl bg-sky-50 text-[#0F2557] flex items-center justify-center mx-auto">
@@ -1560,12 +1531,12 @@
             <div class="space-y-1">
               <h2 class="text-base font-extrabold text-[#0F2557]">Akses Kelas Offline Member</h2>
               <p class="text-xs text-slate-500 leading-relaxed">
-                Silakan login atau daftar member terlebih dahulu untuk memilih kelas pelatihan, mengirim bukti pembayaran, dan membuka materi kelas offline.
+                Silakan <b>Login</b> jika sudah verifikasi email, atau <b>Daftar</b> akun baru terlebih dahulu.
               </p>
             </div>
             <div class="grid grid-cols-2 gap-2.5 pt-2">
-              <button onclick="openAuthModal('login')" class="py-2.5 bg-[#0F2557] text-white text-xs font-extrabold rounded-xl">Login Member</button>
-              <button onclick="openAuthModal('register')" class="py-2.5 bg-[#D9232E] text-white text-xs font-extrabold rounded-xl">Daftar Baru</button>
+              <button onclick="openAuthModal('login')" class="py-2.5 bg-[#0F2557] text-white text-xs font-extrabold rounded-xl">Login</button>
+              <button onclick="openAuthModal('register')" class="py-2.5 bg-[#D9232E] text-white text-xs font-extrabold rounded-xl">Daftar</button>
             </div>
           </div>
         `;
@@ -1573,7 +1544,7 @@
         return;
       }
 
-      const me = membersList.find(m => m.id === currentMember.id) || currentMember;
+      const me = membersList.find(m => m.email.toLowerCase() === currentMember.email.toLowerCase()) || currentMember;
       currentMember = me;
       saveLocalCache();
 
@@ -1634,7 +1605,7 @@
                   <div class="bg-slate-50 border border-dashed border-slate-300 rounded-xl p-3 space-y-2">
                     <p class="text-[11px] text-slate-600 leading-relaxed">
                       ${isPendingForThisClass
-                        ? "Pembayaran Anda sedang menunggu verifikasi. Setelah disetujui, kelas offline otomatis terbuka."
+                        ? "Pembayaran Anda sedang menunggu verifikasi."
                         : "Kelas offline terkunci. Silakan daftar & bayar kelas ini untuk membuka jadwal serta materi pembelajaran."
                       }
                     </p>
@@ -1652,14 +1623,15 @@
     }
 
     // ========================================================================
-    // 9. TAB PROFIL MEMBER TERDAFTAR (JIKA BELUM TERDAFTAR -> LOGIN / DAFTAR)
+    // 9. TAB PROFIL MEMBER + DAFTAR MEMBER TERDAFTAR (TERINTEGRASI DB)
     // ========================================================================
     function renderProfileView() {
       const container = document.getElementById('profile-view-content');
+      const verifiedMembers = membersList.filter(m => m.otpVerified);
 
-      if (!currentMember) {
+      if (!currentMember || !currentMember.otpVerified) {
         container.innerHTML = `
-          <div class="bg-white rounded-3xl p-6 border border-slate-200 text-center space-y-4 shadow-xs mt-4">
+          <div class="bg-white rounded-3xl p-6 border border-slate-200 text-center space-y-4 shadow-xs mt-2">
             <div class="w-16 h-16 rounded-2xl bg-amber-50 text-[#0F2557] flex items-center justify-center mx-auto border border-amber-200">
               <i data-lucide="user-x" class="w-8 h-8 text-[#D9232E]"></i>
             </div>
@@ -1667,7 +1639,7 @@
               <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#D9232E]">Profil Member</span>
               <h2 class="text-base font-extrabold text-[#0F2557]">Anda Belum Terdaftar / Belum Login</h2>
               <p class="text-xs text-slate-500 leading-relaxed">
-                Silakan <b>Login</b> jika sudah memiliki akun member LPK Hikari Pelangi Internasional, atau <b>Daftar</b> untuk membuat akun baru dengan verifikasi OTP email.
+                Silakan <b>Daftar</b> (lalu verifikasi kode di email Anda) atau <b>Login</b> jika akun email sudah terverifikasi.
               </p>
             </div>
             <div class="grid grid-cols-2 gap-2.5 pt-2">
@@ -1681,12 +1653,37 @@
               </button>
             </div>
           </div>
+
+          <!-- DATA MEMBER TERVERIFIKASI DI DATABASE -->
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="font-extrabold text-xs text-[#0F2557] flex items-center gap-1.5">
+                <i data-lucide="users" class="w-4 h-4 text-[#0EA5E9]"></i>
+                Member Terdaftar & Terverifikasi Email (${verifiedMembers.length})
+              </h3>
+              <button onclick="syncAllFromSupabase()" class="text-[10px] font-extrabold text-[#0EA5E9] hover:underline">Refresh</button>
+            </div>
+            ${verifiedMembers.length === 0 ? `
+              <p class="text-[11px] text-slate-500 py-2">Belum ada member yang menyelesaikan verifikasi email.</p>
+            ` : verifiedMembers.map(m => `
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-2 text-[11px]">
+                <div class="min-w-0">
+                  <div class="font-extrabold text-slate-900 truncate">${m.name}</div>
+                  <div class="text-[10px] text-slate-500 truncate">${m.email} • ${m.city || '-'}</div>
+                  <div class="text-[10px] font-semibold text-[#0F2557] truncate mt-0.5">${m.program}</div>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[9px] font-extrabold shrink-0">
+                  Email Verified
+                </span>
+              </div>
+            `).join('')}
+          </div>
         `;
         lucide.createIcons();
         return;
       }
 
-      const me = membersList.find(m => m.id === currentMember.id) || currentMember;
+      const me = membersList.find(m => m.email.toLowerCase() === currentMember.email.toLowerCase()) || currentMember;
       currentMember = me;
       saveLocalCache();
 
@@ -1711,10 +1708,10 @@
           <div class="space-y-1">
             <div class="flex justify-between text-[11px]">
               <span class="text-slate-200">Progres Pelatihan & Seleksi</span>
-              <span class="font-extrabold text-amber-300">${me.progress || 15}%</span>
+              <span class="font-extrabold text-amber-300">${me.progress || 20}%</span>
             </div>
             <div class="w-full h-2.5 bg-white/15 rounded-full overflow-hidden">
-              <div class="h-full bg-gradient-to-r from-[#0EA5E9] to-amber-400 rounded-full transition-all duration-500" style="width: ${me.progress || 15}%"></div>
+              <div class="h-full bg-gradient-to-r from-[#0EA5E9] to-amber-400 rounded-full transition-all duration-500" style="width: ${me.progress || 20}%"></div>
             </div>
           </div>
         </div>
@@ -1724,6 +1721,10 @@
           <div class="flex justify-between py-1 border-b border-slate-50">
             <span class="text-slate-500">Email</span>
             <span class="font-bold text-slate-800">${me.email}</span>
+          </div>
+          <div class="flex justify-between py-1 border-b border-slate-50">
+            <span class="text-slate-500">Verifikasi Email</span>
+            <span class="font-extrabold text-emerald-700">${me.otpVerified ? 'Terverifikasi' : 'Belum'}</span>
           </div>
           <div class="flex justify-between py-1 border-b border-slate-50">
             <span class="text-slate-500">No. WhatsApp</span>
@@ -1765,6 +1766,25 @@
           `).join('')}
         </div>
 
+        <!-- DAFTAR SELURUH MEMBER TERDAFTAR -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="font-extrabold text-xs text-[#0F2557]">Semua Member Terdaftar (${verifiedMembers.length})</h3>
+            <button onclick="syncAllFromSupabase()" class="text-[10px] font-extrabold text-[#0EA5E9] hover:underline">Sync DB</button>
+          </div>
+          ${verifiedMembers.map(m => `
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-2 text-[11px]">
+              <div class="min-w-0">
+                <div class="font-extrabold text-slate-900 truncate">${m.name}</div>
+                <div class="text-[10px] text-slate-500 truncate">${m.email} • ${m.city || '-'}</div>
+              </div>
+              <span class="px-2 py-0.5 rounded-full bg-sky-100 text-[#0F2557] text-[9px] font-extrabold shrink-0">
+                ${m.status}
+              </span>
+            </div>
+          `).join('')}
+        </div>
+
         <div class="grid grid-cols-2 gap-2.5">
           <button onclick="switchTab('member')" class="py-2.5 bg-[#0F2557] text-white text-xs font-extrabold rounded-xl flex items-center justify-center gap-1.5">
             <i data-lucide="graduation-cap" class="w-4 h-4 text-amber-300"></i>
@@ -1792,9 +1812,6 @@
       if (el) el.textContent = `${hh}:${mm}`;
     }
 
-    // ========================================================================
-    // 10. INITIALIZE APPLICATION ON LOAD
-    // ========================================================================
     window.addEventListener('DOMContentLoaded', async () => {
       updateClock();
       setInterval(updateClock, 30000);
