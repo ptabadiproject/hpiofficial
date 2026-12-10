@@ -1,31 +1,6 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Super Admin Dashboard — LPK Hikari Pelangi Internasional (光虹国際)</title>
-
-  <!-- Tailwind CSS v3 CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Google Fonts: Plus Jakarta Sans & Noto Serif JP -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
-  <!-- Lucide Icons CDN -->
-  <script src="https://unpkg.com/lucide@latest"></script>
-
-  <!-- Supabase JS v2 CDN -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
+fontFamily: {
             sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-            jp: ['"Noto Serif JP"', 'serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
           },
           colors: {
             brandNavy: '#0F2557',
@@ -53,8 +28,8 @@
     ::-webkit-scrollbar-thumb:hover {
       background: #94a3b8;
     }
-    .jp-dot-pattern {
-      background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+    .grid-dot-pattern {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
       background-size: 16px 16px;
     }
   </style>
@@ -84,12 +59,12 @@
             <span class="font-extrabold text-sm sm:text-base text-[#0F2557] truncate">
               Super Admin CMS
             </span>
-            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 font-jp font-bold text-[11px]">
-              光虹国際
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 font-mono font-bold text-[10px]">
+              PT ABM • SUKABUMI
             </span>
           </div>
           <p class="text-[11px] text-slate-500 font-medium truncate">
-            LPK Hikari Pelangi Internasional • Kontrol Landing Page & Member
+            PT Angkasya Bangkit Mandiri • Angkasya Care & Abadi Facility
           </p>
         </div>
       </div>
@@ -126,8 +101,8 @@
       <div class="bg-white p-1.5 rounded-2xl border border-slate-200 shadow-2xs grid grid-cols-2 sm:grid-cols-4 gap-1.5">
         <button onclick="switchAdminTab('members')" id="tab-btn-members" class="py-2.5 px-3 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 transition-all bg-[#0F2557] text-amber-300 shadow-xs">
           <i data-lucide="users" class="w-4 h-4"></i>
-          <span>Manajemen Member</span>
-          <span id="badge-member-count" class="px-1.5 py-0.2 rounded-full bg-white/15 text-white text-[10px]">0</span>
+          <span>Order & Member</span>
+          <span id="badge-member-count" class="px-1.5 py-0.5 rounded-full bg-white/15 text-white text-[10px]">0</span>
         </button>
 
         <button onclick="switchAdminTab('cms')" id="tab-btn-cms" class="py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all text-slate-600 hover:bg-slate-100">
@@ -147,13 +122,13 @@
       </div>
 
       <!-- ====================================================================
-           TAB 1: MANAJEMEN MEMBER (REKAP PENDAFTAR, EDIT & DELETE MEMBER)
+           TAB 1: MANAJEMEN ORDER & MEMBER (ANGKASYA CARE & ABADI FACILITY)
            ==================================================================== -->
       <section id="panel-members" class="space-y-4">
         <!-- Summary Metrics -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-2xs">
-            <div class="text-[11px] font-semibold text-slate-500">Total Member</div>
+            <div class="text-[11px] font-semibold text-slate-500">Total Order / Member</div>
             <div id="stat-total-members" class="text-xl font-black text-[#0F2557] mt-0.5">0</div>
           </div>
           <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-2xs">
@@ -161,40 +136,39 @@
             <div id="stat-pending-members" class="text-xl font-black text-amber-600 mt-0.5">0</div>
           </div>
           <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-2xs">
-            <div class="text-[11px] font-semibold text-slate-500">Pelatihan / Interview</div>
+            <div class="text-[11px] font-semibold text-slate-500">Diproses / Crew Jalan</div>
             <div id="stat-training-members" class="text-xl font-black text-[#0EA5E9] mt-0.5">0</div>
           </div>
           <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-2xs">
-            <div class="text-[11px] font-semibold text-slate-500">Lolos / Siap Terbang</div>
+            <div class="text-[11px] font-semibold text-slate-500">Selesai / Terkirim</div>
             <div id="stat-ready-members" class="text-xl font-black text-emerald-600 mt-0.5">0</div>
           </div>
         </div>
 
-        <!-- Search, Filter & Add Member Bar -->
+        <!-- Search, Filter & Add Order/Member Bar -->
         <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs space-y-3">
           <div class="flex flex-col sm:flex-row gap-2.5">
             <div class="relative flex-1">
               <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-              <input type="text" id="member-search" oninput="renderMembersTable()" placeholder="Cari nama, kode member, email, WhatsApp, atau program..." class="w-full pl-9 pr-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:bg-white focus:border-[#0F2557]" />
+              <input type="text" id="member-search" oninput="renderMembersTable()" placeholder="Cari nama, kode order/member, email, WhatsApp, atau layanan..." class="w-full pl-9 pr-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:bg-white focus:border-[#0F2557]" />
             </div>
 
             <select id="member-status-filter" onchange="renderMembersTable()" class="px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-700 focus:outline-none focus:border-[#0F2557]">
-              <option value="ALL">Semua Status Seleksi</option>
+              <option value="ALL">Semua Status Layanan</option>
               <option value="Menunggu Verifikasi">Menunggu Verifikasi</option>
-              <option value="Lolos Administrasi">Lolos Administrasi</option>
-              <option value="Pelatihan Bahasa">Pelatihan Bahasa</option>
-              <option value="Siap Interview User">Siap Interview User</option>
-              <option value="Lolos Job / COE">Lolos Job / COE</option>
-              <option value="Berangkat ke Jepang">Berangkat ke Jepang</option>
+              <option value="Pickup / Jadwal Crew">Pickup / Jadwal Crew</option>
+              <option value="Sedang Diproses">Sedang Diproses</option>
+              <option value="QC & Siap Antar">QC & Siap Antar</option>
+              <option value="Selesai">Selesai</option>
             </select>
 
             <button onclick="openMemberFormModal(null)" class="px-4 py-2.5 bg-[#D9232E] hover:bg-rose-700 text-white text-xs font-extrabold rounded-xl flex items-center justify-center gap-1.5 shadow-xs shrink-0 transition-all active:scale-95">
               <i data-lucide="user-plus" class="w-4 h-4"></i>
-              <span>Tambah Member</span>
+              <span>Tambah Order / Member</span>
             </button>
           </div>
 
-          <!-- Members Table / List -->
+          <!-- Members / Orders Table / List -->
           <div id="members-list-container" class="space-y-2.5 pt-1">
             <!-- Rendered by JS -->
           </div>
@@ -206,12 +180,12 @@
            ==================================================================== -->
       <section id="panel-cms" class="hidden space-y-4">
 
-        <!-- 1. GANTI LOGO LPK HIKARI PELANGI INTERNASIONAL -->
+        <!-- 1. GANTI LOGO PT ANGKASYA BANGKIT MANDIRI -->
         <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-2xs space-y-4">
           <div class="flex items-center justify-between border-b border-slate-100 pb-3">
             <div>
               <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#D9232E]">Identitas Perusahaan</span>
-              <h2 class="text-sm sm:text-base font-extrabold text-[#0F2557]">1. Ganti Logo LPK Hikari Pelangi Internasional (光虹国際)</h2>
+              <h2 class="text-sm sm:text-base font-extrabold text-[#0F2557]">1. Ganti Logo PT Angkasya Bangkit Mandiri (Angkasya Care & Abadi)</h2>
             </div>
             <button onclick="resetLogoToDefault()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center gap-1">
               <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
@@ -234,7 +208,7 @@
 
                 <button type="button" onclick="uploadCurrentLogoToStorage()" class="px-3 py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold rounded-xl inline-flex items-center gap-1.5">
                   <i data-lucide="cloud-upload" class="w-3.5 h-3.5"></i>
-                  <span>Simpan ke Storage lpk-media</span>
+                  <span>Simpan ke Storage abm-media</span>
                 </button>
               </div>
 
@@ -256,7 +230,7 @@
           <div class="flex items-center justify-between border-b border-slate-100 pb-3">
             <div>
               <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#0EA5E9]">Halaman Utama (Hero)</span>
-              <h2 class="text-sm sm:text-base font-extrabold text-[#0F2557]">2. Foto Hero Banner, Headline & Statistik</h2>
+              <h2 class="text-sm sm:text-base font-extrabold text-[#0F2557]">2. Foto Hero Banner, Headline & Statistik Sukabumi</h2>
             </div>
             <button type="button" onclick="saveCmsSettings()" class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold rounded-xl flex items-center gap-1.5 shadow-xs">
               <i data-lucide="save" class="w-3.5 h-3.5"></i>
@@ -303,15 +277,15 @@
 
               <div class="grid grid-cols-3 gap-2">
                 <div>
-                  <label class="text-[10px] font-bold text-slate-600 block mb-1">Stat Alumni</label>
+                  <label class="text-[10px] font-bold text-slate-600 block mb-1">Stat Order Selesai</label>
                   <input type="text" id="cms-stat-alumni" oninput="liveUpdateCmsField('stat_alumni', this.value)" class="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-extrabold text-[#0F2557]" />
                 </div>
                 <div>
-                  <label class="text-[10px] font-bold text-slate-600 block mb-1">Tingkat Visa</label>
+                  <label class="text-[10px] font-bold text-slate-600 block mb-1">Ketepatan SLA</label>
                   <input type="text" id="cms-stat-visa" oninput="liveUpdateCmsField('stat_visa_rate', this.value)" class="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-extrabold text-[#D9232E]" />
                 </div>
                 <div>
-                  <label class="text-[10px] font-bold text-slate-600 block mb-1">Mitra Jepang</label>
+                  <label class="text-[10px] font-bold text-slate-600 block mb-1">Unit & Mitra</label>
                   <input type="text" id="cms-stat-partners" oninput="liveUpdateCmsField('stat_partners', this.value)" class="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-extrabold text-[#0EA5E9]" />
                 </div>
               </div>
@@ -324,7 +298,7 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
             <div>
               <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-600">Dokumentasi Visual</span>
-              <h2 class="text-sm sm:text-base font-extrabold text-[#0F2557]">3. Kelola Galeri Foto Landing Page</h2>
+              <h2 class="text-sm sm:text-base font-extrabold text-[#0F2557]">3. Kelola Galeri Foto Angkasya Care & Abadi Facility</h2>
             </div>
             <button type="button" onclick="addGalleryItem()" class="px-3.5 py-2 bg-[#0F2557] hover:bg-blue-950 text-white text-xs font-bold rounded-xl inline-flex items-center gap-1.5 self-start sm:self-auto">
               <i data-lucide="plus" class="w-3.5 h-3.5"></i>
@@ -345,32 +319,32 @@
         <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-2xs space-y-4">
           <div class="border-b border-slate-100 pb-3">
             <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#D9232E]">Landing Page Builder</span>
-            <h2 class="text-sm sm:text-base font-extrabold text-[#0F2557]">Buat Section / Halaman Promo atau Pengumuman Baru</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Tambahkan blok promosi kelas bahasa Jepang, info job order baru, atau halaman kampanye khusus yang langsung tampil di landing page.</p>
+            <h2 class="text-sm sm:text-base font-extrabold text-[#0F2557]">Buat Section / Halaman Promo atau Layanan Baru</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Tambahkan blok promosi antar-jemput laundry Angkasya Care, paket facility service Abadi di Sukabumi, atau pengumuman operasional.</p>
           </div>
 
           <form onsubmit="handleCreateLandingSection(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
             <div>
               <label class="text-[11px] font-bold text-slate-700 block mb-1">Judul Section / Halaman *</label>
-              <input type="text" id="sec-title" required placeholder="Contoh: Gelombang Khusus SSW Kaigo 2026" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold focus:outline-none focus:border-[#0F2557]" />
+              <input type="text" id="sec-title" required placeholder="Contoh: Antar-Jemput Gratis Area Sukabumi Kota" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold focus:outline-none focus:border-[#0F2557]" />
             </div>
 
             <div>
               <label class="text-[11px] font-bold text-slate-700 block mb-1">Slug Halaman / Penanda *</label>
-              <input type="text" id="sec-slug" required placeholder="contoh: ssw-kaigo-2026" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-mono focus:outline-none focus:border-[#0F2557]" />
+              <input type="text" id="sec-slug" required placeholder="contoh: promo-sukabumi-care" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-mono focus:outline-none focus:border-[#0F2557]" />
             </div>
 
             <div>
               <label class="text-[11px] font-bold text-slate-700 block mb-1">Badge Label</label>
-              <input type="text" id="sec-badge" value="INFO TERBARU" placeholder="Contoh: KUOTA TERBATAS" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-semibold focus:outline-none focus:border-[#0F2557]" />
+              <input type="text" id="sec-badge" value="LAYANAN UNGGULAN" placeholder="Contoh: GRATIS ANTAR JEMPUT" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-semibold focus:outline-none focus:border-[#0F2557]" />
             </div>
 
             <div class="grid grid-cols-2 gap-2">
               <div>
                 <label class="text-[11px] font-bold text-slate-700 block mb-1">Tema Warna</label>
                 <select id="sec-theme" class="w-full px-2.5 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-700">
-                  <option value="navy">Biru Navy (Hikari)</option>
-                  <option value="crimson">Merah Jepang</option>
+                  <option value="navy">Biru Navy (ABM)</option>
+                  <option value="crimson">Merah Aksen</option>
                   <option value="gold">Emas / Amber</option>
                   <option value="white">Putih Bersih</option>
                 </select>
@@ -383,13 +357,13 @@
 
             <div class="sm:col-span-2">
               <label class="text-[11px] font-bold text-slate-700 block mb-1">Isi Teks / Penawaran *</label>
-              <textarea id="sec-body" rows="2" required placeholder="Tuliskan detail program, jadwal seleksi, atau keuntungan mendaftar..." class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-[#0F2557]"></textarea>
+              <textarea id="sec-body" rows="2" required placeholder="Tuliskan detail layanan laundry express, jadwal crew Abadi, atau tarif paket..." class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-[#0F2557]"></textarea>
             </div>
 
             <div>
               <label class="text-[11px] font-bold text-slate-700 block mb-1">URL Gambar atau Upload</label>
               <div class="flex gap-1.5">
-                <input type="text" id="sec-image" value="https://images.unsplash.com/photo-1542051841857-5f90071e7989?auto=format&fit=crop&w=800&q=80" class="flex-1 px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs" />
+                <input type="text" id="sec-image" value="https://images.unsplash.com/photo-1582735689369-4fe89db7114c?auto=format&fit=crop&w=800&q=80" class="flex-1 px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs" />
                 <label class="px-2.5 py-2 bg-slate-200 hover:bg-slate-300 text-slate-800 rounded-xl text-xs font-bold cursor-pointer flex items-center" title="Upload Gambar Section">
                   <i data-lucide="upload" class="w-3.5 h-3.5"></i>
                   <input type="file" accept="image/*" onchange="handleNewSectionFileUpload(event)" class="hidden" />
@@ -399,7 +373,7 @@
 
             <div>
               <label class="text-[11px] font-bold text-slate-700 block mb-1">Teks Tombol CTA</label>
-              <input type="text" id="sec-cta" value="Daftar Sekarang" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold" />
+              <input type="text" id="sec-cta" value="Pesan Sekarang" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold" />
             </div>
 
             <div class="sm:col-span-2 flex items-center justify-between pt-1">
@@ -485,7 +459,7 @@
               <span>Salin SQL</span>
             </button>
           </div>
-          <textarea id="sql-helper-code" readonly rows="9" class="w-full bg-slate-900 text-emerald-300 p-3 rounded-xl text-[10px] font-mono leading-relaxed focus:outline-none">CREATE TABLE IF NOT EXISTS public.profiles (
+          <textarea id="sql-helper-code" readonly rows="9" class="w-full bg-slate-900 text-emerald-300 p-3 rounded-xl text-[10px] font-mono leading-relaxed focus:outline-none">CREATE TABLE IF NOT EXISTS public.orders_members (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   member_code TEXT UNIQUE NOT NULL,
   full_name TEXT NOT NULL,
@@ -493,23 +467,23 @@
   whatsapp TEXT NOT NULL,
   program_choice TEXT NOT NULL,
   status TEXT DEFAULT 'Menunggu Verifikasi',
-  progress_percent INT DEFAULT 10,
+  progress_percent INT DEFAULT 15,
   created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
 CREATE TABLE IF NOT EXISTS public.site_settings (
   id INT PRIMARY KEY DEFAULT 1,
-  lpk_name TEXT DEFAULT 'LPK Hikari Pelangi Internasional',
-  japanese_name TEXT DEFAULT '光虹国際',
+  company_name TEXT DEFAULT 'PT Angkasya Bangkit Mandiri',
+  badge_code TEXT DEFAULT 'ABM • SUKABUMI',
   logo_url TEXT,
   hero_badge TEXT,
   hero_title TEXT,
   hero_subtitle TEXT,
   hero_image_url TEXT,
   whatsapp_admin TEXT,
-  stat_alumni TEXT DEFAULT '850+',
-  stat_visa_rate TEXT DEFAULT '98%',
-  stat_partners TEXT DEFAULT '45+',
+  stat_alumni TEXT DEFAULT '1.250+',
+  stat_visa_rate TEXT DEFAULT '99%',
+  stat_partners TEXT DEFAULT '35+',
   updated_at TIMESTAMPTZ DEFAULT NOW()
 );
 
@@ -518,7 +492,7 @@ INSERT INTO public.site_settings (id) VALUES (1) ON CONFLICT (id) DO NOTHING;
 CREATE TABLE IF NOT EXISTS public.gallery_items (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   title TEXT NOT NULL,
-  category TEXT DEFAULT 'Kegiatan LPK',
+  category TEXT DEFAULT 'Operasional',
   image_url TEXT NOT NULL,
   sort_order INT DEFAULT 0,
   is_visible BOOLEAN DEFAULT TRUE
@@ -531,7 +505,7 @@ CREATE TABLE IF NOT EXISTS public.landing_sections (
   title TEXT NOT NULL,
   body_text TEXT,
   image_url TEXT,
-  cta_text TEXT DEFAULT 'Daftar Sekarang',
+  cta_text TEXT DEFAULT 'Pesan Sekarang',
   bg_theme TEXT DEFAULT 'navy',
   sort_order INT DEFAULT 1,
   is_published BOOLEAN DEFAULT TRUE
@@ -579,12 +553,12 @@ CREATE TABLE IF NOT EXISTS public.landing_sections (
   </div>
 
   <!-- ======================================================================
-       MODAL TAMBAH / EDIT MEMBER
+       MODAL TAMBAH / EDIT ORDER & MEMBER
        ====================================================================== -->
   <div id="member-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs hidden items-center justify-center p-4">
     <div class="bg-white w-full max-w-md rounded-3xl p-5 shadow-2xl space-y-3.5">
       <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
-        <h3 id="member-modal-title" class="text-sm font-extrabold text-[#0F2557]">Tambah Data Member</h3>
+        <h3 id="member-modal-title" class="text-sm font-extrabold text-[#0F2557]">Tambah Data Order / Member</h3>
         <button onclick="closeMemberFormModal()" class="p-1.5 rounded-full bg-slate-100 text-slate-500">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
@@ -594,8 +568,8 @@ CREATE TABLE IF NOT EXISTS public.landing_sections (
         <input type="hidden" id="edit-member-id" />
 
         <div>
-          <label class="text-[11px] font-bold text-slate-700 block mb-1">Nama Lengkap *</label>
-          <input type="text" id="m-form-name" required placeholder="Nama sesuai KTP" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs font-semibold" />
+          <label class="text-[11px] font-bold text-slate-700 block mb-1">Nama Pelanggan / Member *</label>
+          <input type="text" id="m-form-name" required placeholder="Nama lengkap atau unit properti" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs font-semibold" />
         </div>
 
         <div class="grid grid-cols-2 gap-2.5">
@@ -605,40 +579,39 @@ CREATE TABLE IF NOT EXISTS public.landing_sections (
           </div>
           <div>
             <label class="text-[11px] font-bold text-slate-700 block mb-1">Email *</label>
-            <input type="email" id="m-form-email" required placeholder="siswa@email.com" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs" />
+            <input type="email" id="m-form-email" required placeholder="pelanggan@email.com" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs" />
           </div>
         </div>
 
         <div>
-          <label class="text-[11px] font-bold text-slate-700 block mb-1">Program Pilihan *</label>
+          <label class="text-[11px] font-bold text-slate-700 block mb-1">Layanan Pilihan *</label>
           <select id="m-form-program" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs bg-white font-semibold">
-            <option value="Tokutei Ginou (SSW) - Kaigo">Tokutei Ginou (SSW) - Kaigo</option>
-            <option value="Tokutei Ginou (SSW) - Pengolahan Makanan">Tokutei Ginou (SSW) - Pengolahan Makanan</option>
-            <option value="Pemagangan (Ginou Jisshusei) - Manufaktur">Pemagangan (Ginou Jisshusei) - Manufaktur</option>
-            <option value="Kelas Bahasa Jepang Intensif (N5 - N4)">Kelas Bahasa Jepang Intensif (N5 - N4)</option>
+            <option value="Angkasya Care - Laundry Kiloan & Express">Angkasya Care - Laundry Kiloan & Express</option>
+            <option value="Angkasya Care - Cuci Sepatu, Tas & Bedcover">Angkasya Care - Cuci Sepatu, Tas & Bedcover</option>
+            <option value="Abadi Facility - Cleaning & House Care Sukabumi">Abadi Facility - Cleaning & House Care Sukabumi</option>
+            <option value="Abadi Facility - Maintenance Properti & Kantor">Abadi Facility - Maintenance Properti & Kantor</option>
           </select>
         </div>
 
         <div class="grid grid-cols-2 gap-2.5">
           <div>
-            <label class="text-[11px] font-bold text-slate-700 block mb-1">Status Seleksi</label>
+            <label class="text-[11px] font-bold text-slate-700 block mb-1">Status Layanan</label>
             <select id="m-form-status" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs bg-white font-bold">
               <option value="Menunggu Verifikasi">Menunggu Verifikasi</option>
-              <option value="Lolos Administrasi">Lolos Administrasi</option>
-              <option value="Pelatihan Bahasa">Pelatihan Bahasa</option>
-              <option value="Siap Interview User">Siap Interview User</option>
-              <option value="Lolos Job / COE">Lolos Job / COE</option>
-              <option value="Berangkat ke Jepang">Berangkat ke Jepang</option>
+              <option value="Pickup / Jadwal Crew">Pickup / Jadwal Crew</option>
+              <option value="Sedang Diproses">Sedang Diproses</option>
+              <option value="QC & Siap Antar">QC & Siap Antar</option>
+              <option value="Selesai">Selesai</option>
             </select>
           </div>
           <div>
-            <label class="text-[11px] font-bold text-slate-700 block mb-1">Progres Belajar (%)</label>
-            <input type="number" id="m-form-progress" min="0" max="100" value="15" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs font-bold" />
+            <label class="text-[11px] font-bold text-slate-700 block mb-1">Progres Pengerjaan (%)</label>
+            <input type="number" id="m-form-progress" min="0" max="100" value="20" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs font-bold" />
           </div>
         </div>
 
         <button type="submit" class="w-full py-2.5 bg-[#0F2557] hover:bg-blue-950 text-white text-xs font-extrabold rounded-xl shadow">
-          Simpan Data Member
+          Simpan Data Order / Member
         </button>
       </form>
     </div>
@@ -662,7 +635,7 @@ CREATE TABLE IF NOT EXISTS public.landing_sections (
       return clean;
     }
 
-    let sbConfig = JSON.parse(localStorage.getItem("hpi_admin_sb_config_v1")) || {
+    let sbConfig = JSON.parse(localStorage.getItem("abm_admin_sb_config_v1")) || {
       url: normalizeSupabaseUrl(RAW_DEFAULT_SB_URL),
       anonKey: DEFAULT_SB_KEY
     };
@@ -672,11 +645,11 @@ CREATE TABLE IF NOT EXISTS public.landing_sections (
     let isSupabaseConnected = false;
 
     // ======================================================================
-    // 2. LOGO BAWAAN LPK HIKARI PELANGI INTERNASIONAL (光虹国際)
+    // 2. LOGO BAWAAN PT ANGKASYA BANGKIT MANDIRI (ANGKASYA CARE & ABADI)
     // ======================================================================
     function getBrandLogoHTML(customUrl, sizeClass = "w-11 h-11") {
       if (customUrl && customUrl.trim() !== "") {
-        return `<img src="${customUrl}" alt="Logo Hikari Pelangi Internasional" class="${sizeClass} rounded-full object-cover border-2 border-[#0F2557] bg-white shadow-2xs" onerror="this.onerror=null;this.src='https://placehold.co/120x120/0F2557/FFFFFF?text=HPI'" />`;
+        return `<img src="${customUrl}" alt="Logo PT Angkasya Bangkit Mandiri" class="${sizeClass} rounded-full object-cover border-2 border-[#0F2557] bg-white shadow-2xs" onerror="this.onerror=null;this.src='https://placehold.co/120x120/0F2557/FFFFFF?text=ABM'" />`;
       }
       return `
         <svg viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg" class="${sizeClass} drop-shadow-2xs">
@@ -685,16 +658,16 @@ CREATE TABLE IF NOT EXISTS public.landing_sections (
           <defs>
             <path id="adminLogoArc" d="M 32,112 A 78,78 0 1,1 188,112" />
           </defs>
-          <text fill="#0F2557" font-size="12.2" font-weight="800" letter-spacing="1" font-family="Plus Jakarta Sans, sans-serif">
+          <text fill="#0F2557" font-size="11.2" font-weight="800" letter-spacing="0.8" font-family="Plus Jakarta Sans, sans-serif">
             <textPath href="#adminLogoArc" startOffset="50%" text-anchor="middle">
-              HIKARI PELANGI INTERNASIONAL
+              ANGKASYA BANGKIT MANDIRI
             </textPath>
           </text>
           <circle cx="110" cy="72" r="21" fill="#D9232E"/>
           <path d="M 110 124 C 88 112, 56 108, 30 116 L 38 131 C 62 124, 90 128, 110 138 C 130 128, 158 124, 182 131 L 190 116 C 164 108, 132 112, 110 124 Z" fill="#F59E0B"/>
           <path d="M 110 112 C 90 98, 66 91, 46 95 L 53 108 C 72 105, 92 110, 110 121 C 128 110, 148 105, 167 108 L 174 95 C 154 91, 130 98, 110 112 Z" fill="#F59E0B"/>
           <path d="M 110 100 C 95 85, 79 77, 64 77 L 70 89 C 83 90, 96 96, 110 107 C 124 96, 137 90, 150 89 L 156 77 C 141 77, 125 85, 110 100 Z" fill="#F59E0B"/>
-          <text x="110" y="160" text-anchor="middle" fill="#111827" font-size="20" font-weight="900" font-family="Noto Serif JP, serif" letter-spacing="2">光虹国際</text>
+          <text x="110" y="159" text-anchor="middle" fill="#0F2557" font-size="16" font-weight="900" font-family="Plus Jakarta Sans, sans-serif" letter-spacing="1.5">ABM CARE</text>
           <path d="M 32 138 C 28 168, 54 196, 104 202 L 104 189 C 69 183, 52 166, 50 146 C 65 159, 82 168, 102 172 L 102 161 C 80 155, 56 144, 32 138 Z" fill="#0F2557"/>
           <path d="M 188 138 C 192 168, 166 196, 116 202 L 116 189 C 151 183, 168 166, 170 146 C 155 159, 138 168, 118 172 L 118 161 C 140 155, 164 144, 188 138 Z" fill="#0F2557"/>
         </svg>
@@ -702,44 +675,44 @@ CREATE TABLE IF NOT EXISTS public.landing_sections (
     }
 
     // ======================================================================
-    // 3. DATA AWAL (FALLBACK LOKAL JIKA SUPABASE BELUM ADA TABEL)
+    // 3. DATA AWAL (PT ANGKASYA BANGKIT MANDIRI • ANGKASYA CARE & ABADI)
     // ======================================================================
     const DEFAULT_CMS = {
-      lpk_name: "LPK Hikari Pelangi Internasional",
-      japanese_name: "光虹国際",
+      company_name: "PT Angkasya Bangkit Mandiri",
+      badge_code: "ABM • SUKABUMI",
       logo_url: "",
-      hero_badge: "Resmi Terdaftar Kemnaker & Mitra SO Jepang",
-      hero_title: "Wujudkan Karier Impian Kerja Resmi di Jepang Bersama Hikari Pelangi",
-      hero_subtitle: "Pelatihan bahasa Jepang N5–N4 intensif, pendampingan Tokutei Ginou (SSW) & Magang hingga penempatan kerja resmi di Jepang.",
-      hero_image_url: "https://images.unsplash.com/photo-1528164344705-47542687000d?auto=format&fit=crop&w=900&q=80",
-      whatsapp_admin: "6281234567890",
-      stat_alumni: "850+",
-      stat_visa_rate: "98%",
-      stat_partners: "45+"
+      hero_badge: "Platform Layanan Terpadu Sukabumi • angkasyacare.com & Abadi",
+      hero_title: "Solusi Laundry Online & Property Facility Service Berbasis Aplikasi",
+      hero_subtitle: "Kelola pesanan laundry antar-jemput Angkasya Care dan perawatan properti terstandar Abadi di Sukabumi dengan SOP & pemantauan real-time.",
+      hero_image_url: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=900&q=80",
+      whatsapp_admin: "6285798001234",
+      stat_alumni: "1.250+",
+      stat_visa_rate: "99%",
+      stat_partners: "35+"
     };
 
     const DEFAULT_GALLERY = [
       {
         id: "gal-1",
-        title: "Kelas Bahasa Jepang Intensif N4",
-        category: "Kelas Bahasa",
-        image_url: "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=600&q=80",
+        title: "Operasional Laundry & QC Angkasya Care",
+        category: "Angkasya Care",
+        image_url: "https://images.unsplash.com/photo-1545173168-9f1947eebb7f?auto=format&fit=crop&w=600&q=80",
         sort_order: 1,
         is_visible: true
       },
       {
         id: "gal-2",
-        title: "Pelepasan Keberangkatan Bandara",
-        category: "Pelepasan",
-        image_url: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=600&q=80",
+        title: "Tim Crew Abadi Facility Service Sukabumi",
+        category: "Abadi Facility",
+        image_url: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=600&q=80",
         sort_order: 2,
         is_visible: true
       },
       {
         id: "gal-3",
-        title: "Simulasi Wawancara User Jepang",
-        category: "Mensetsu",
-        image_url: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=600&q=80",
+        title: "Kantor & Ruang Koordinasi Modern ABM",
+        category: "Kantor ABM",
+        image_url: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=600&q=80",
         sort_order: 3,
         is_visible: true
       }
@@ -748,12 +721,12 @@ CREATE TABLE IF NOT EXISTS public.landing_sections (
     const DEFAULT_SECTIONS = [
       {
         id: "sec-default-1",
-        slug: "promo-ssw-kaigo-2026",
-        badge_text: "PROGRAM UNGGULAN SSW",
-        title: "Penerimaan Kelas Khusus Tokutei Ginou Kaigo & Manufaktur",
-        body_text: "Bimbingan bahasa Jepang hingga lulus ujian JFT-Basic A2 & SSW, simulasi wawancara perusahaan Jepang, serta pendampingan visa resmi.",
-        image_url: "https://images.unsplash.com/photo-1542051841857-5f90071e7989?auto=format&fit=crop&w=800&q=80",
-        cta_text: "Daftar Member Sekarang",
+        slug: "abadi-facility-sukabumi",
+        badge_text: "ABADI FACILITY • SUKABUMI",
+        title: "Perawatan Rumah, Ruko & Fasilitas Properti Berbasis Aplikasi",
+        body_text: "Jadwal crew terukur, SOP kebersihan & perawatan berkala, serta pelaporan progres transparan untuk hunian dan ruang usaha di Sukabumi.",
+        image_url: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800&q=80",
+        cta_text: "Jadwalkan Crew Abadi",
         bg_theme: "navy",
         sort_order: 1,
         is_published: true
@@ -763,43 +736,43 @@ CREATE TABLE IF NOT EXISTS public.landing_sections (
     const DEFAULT_MEMBERS_DATA = [
       {
         id: "m-1",
-        member_code: "HPI-2026-001",
-        full_name: "Ahmad Fauzan Pratama",
-        email: "fauzan@gmail.com",
-        whatsapp: "081288901122",
-        program_choice: "Tokutei Ginou (SSW) - Kaigo",
-        status: "Pelatihan Bahasa",
-        progress_percent: 75,
-        created_at: "2026-11-12"
+        member_code: "ABM-2026-001",
+        full_name: "Raden Hendra Kusuma",
+        email: "hendra.smi@gmail.com",
+        whatsapp: "081563011223",
+        program_choice: "Angkasya Care - Laundry Kiloan & Express",
+        status: "Sedang Diproses",
+        progress_percent: 70,
+        created_at: "2026-12-08"
       },
       {
         id: "m-2",
-        member_code: "HPI-2026-002",
-        full_name: "Siti Nurhaliza Putri",
-        email: "sitinur@gmail.com",
-        whatsapp: "085722319090",
-        program_choice: "Pemagangan (Ginou Jisshusei) - Manufaktur",
-        status: "Siap Interview User",
-        progress_percent: 90,
-        created_at: "2026-10-20"
+        member_code: "ABM-2026-002",
+        full_name: "Ruko Sentra Cikole - Unit B4",
+        email: "ops.cikole@gmail.com",
+        whatsapp: "085860119988",
+        program_choice: "Abadi Facility - Maintenance Properti & Kantor",
+        status: "Pickup / Jadwal Crew",
+        progress_percent: 45,
+        created_at: "2026-12-09"
       },
       {
         id: "m-3",
-        member_code: "HPI-2026-003",
-        full_name: "Rizky Ramadhan",
-        email: "rizky99@gmail.com",
-        whatsapp: "082144556677",
-        program_choice: "Tokutei Ginou (SSW) - Pengolahan Makanan",
-        status: "Menunggu Verifikasi",
-        progress_percent: 20,
-        created_at: "2026-12-09"
+        member_code: "ABM-2026-003",
+        full_name: "Nadia Permatasari",
+        email: "nadia.sukabumi@gmail.com",
+        whatsapp: "082118877665",
+        program_choice: "Abadi Facility - Cleaning & House Care Sukabumi",
+        status: "Selesai",
+        progress_percent: 100,
+        created_at: "2026-12-10"
       }
     ];
 
-    let cmsSettings = JSON.parse(localStorage.getItem("hpi_cms_settings_v1")) || { ...DEFAULT_CMS };
-    let galleryItems = JSON.parse(localStorage.getItem("hpi_gallery_items_v1")) || [...DEFAULT_GALLERY];
-    let landingSections = JSON.parse(localStorage.getItem("hpi_landing_sections_v1")) || [...DEFAULT_SECTIONS];
-    let membersData = JSON.parse(localStorage.getItem("hpi_members_data_v1")) || [...DEFAULT_MEMBERS_DATA];
+    let cmsSettings = JSON.parse(localStorage.getItem("abm_cms_settings_v1")) || { ...DEFAULT_CMS };
+    let galleryItems = JSON.parse(localStorage.getItem("abm_gallery_items_v1")) || [...DEFAULT_GALLERY];
+    let landingSections = JSON.parse(localStorage.getItem("abm_landing_sections_v1")) || [...DEFAULT_SECTIONS];
+    let membersData = JSON.parse(localStorage.getItem("abm_members_data_v1")) || [...DEFAULT_MEMBERS_DATA];
 
     let activeAdminTab = "members";
     let previewTab = "home"; // 'home' | 'member'
@@ -829,10 +802,10 @@ CREATE TABLE IF NOT EXISTS public.landing_sections (
     }
 
     function persistLocal() {
-      localStorage.setItem("hpi_cms_settings_v1", JSON.stringify(cmsSettings));
-      localStorage.setItem("hpi_gallery_items_v1", JSON.stringify(galleryItems));
-      localStorage.setItem("hpi_landing_sections_v1", JSON.stringify(landingSections));
-      localStorage.setItem("hpi_members_data_v1", JSON.stringify(membersData));
+      localStorage.setItem("abm_cms_settings_v1", JSON.stringify(cmsSettings));
+      localStorage.setItem("abm_gallery_items_v1", JSON.stringify(galleryItems));
+      localStorage.setItem("abm_landing_sections_v1", JSON.stringify(landingSections));
+      localStorage.setItem("abm_members_data_v1", JSON.stringify(membersData));
       renderAllViews();
     }
 
@@ -878,7 +851,7 @@ CREATE TABLE IF NOT EXISTS public.landing_sections (
         url: normalizedUrl,
         anonKey: rawKey.trim()
       };
-      localStorage.setItem("hpi_admin_sb_config_v1", JSON.stringify(sbConfig));
+      localStorage.setItem("abm_admin_sb_config_v1", JSON.stringify(sbConfig));
       document.getElementById("sb-url-input").value = normalizedUrl;
       document.getElementById("sb-normalized-preview").textContent = `Base URL Aktif: ${normalizedUrl}`;
 
@@ -893,7 +866,7 @@ CREATE TABLE IF NOT EXISTS public.landing_sections (
 
       try {
         const { data, error } = await supabaseClient
-          .from("profiles")
+          .from("orders_members")
           .select("*")
           .limit(20);
 
@@ -901,7 +874,7 @@ CREATE TABLE IF NOT EXISTS public.landing_sections (
           updateConnectionUI(
             false,
             "Fallback LocalStorage",
-            `Endpoint terjangkau (${normalizedUrl}), namun query tabel profiles mengembalikan pesan: ${error.message}. Aplikasi tetap berjalan lancar menggunakan penyimpanan lokal.`
+            `Endpoint terjangkau (${normalizedUrl}), namun query tabel orders_members mengembalikan pesan: ${error.message}. Aplikasi tetap berjalan lancar menggunakan penyimpanan lokal.`
           );
           showToast("Terhubung ke endpoint; tabel/RLS pakai fallback lokal.", "warn");
           return;
@@ -909,16 +882,16 @@ CREATE TABLE IF NOT EXISTS public.landing_sections (
 
         if (Array.isArray(data) && data.length > 0) {
           membersData = data;
-          localStorage.setItem("hpi_members_data_v1", JSON.stringify(membersData));
+          localStorage.setItem("abm_members_data_v1", JSON.stringify(membersData));
         }
 
         updateConnectionUI(
           true,
           "Supabase Terhubung",
-          `Koneksi berhasil ke ${normalizedUrl}. Memuat ${membersData.length} data member.`
+          `Koneksi berhasil ke ${normalizedUrl}. Memuat ${membersData.length} data order/member.`
         );
         renderAllViews();
-        showToast("Koneksi Supabase berhasil & data member tersinkron!");
+        showToast("Koneksi Supabase berhasil & data tersinkron!");
       } catch (err) {
         updateConnectionUI(
           false,
@@ -938,12 +911,10 @@ CREATE TABLE IF NOT EXISTS public.landing_sections (
       }
 
       try {
-        // 1. Sync site_settings (row id=1)
         const { error: errSettings } = await supabaseClient
           .from("site_settings")
           .upsert([{ id: 1, ...cmsSettings }]);
 
-        // 2. Sync landing_sections
         for (const sec of landingSections) {
           await supabaseClient.from("landing_sections").upsert([sec], { onConflict: "slug" });
         }
@@ -987,20 +958,20 @@ CREATE TABLE IF NOT EXISTS public.landing_sections (
       try {
         const res = await fetch(cmsSettings.logo_url);
         const blob = await res.blob();
-        const fileName = `logo-hikari-${Date.now()}.png`;
+        const fileName = `logo-abm-${Date.now()}.png`;
         const { error } = await supabaseClient.storage
-          .from("lpk-media")
+          .from("abm-media")
           .upload(fileName, blob, { upsert: true });
 
         if (error) {
           showToast("Upload storage gagal/bucket belum aktif; logo tetap tersimpan lokal.", "warn");
           return;
         }
-        const { data: pubData } = supabaseClient.storage.from("lpk-media").getPublicUrl(fileName);
+        const { data: pubData } = supabaseClient.storage.from("abm-media").getPublicUrl(fileName);
         if (pubData && pubData.publicUrl) {
           cmsSettings.logo_url = pubData.publicUrl;
           persistLocal();
-          showToast("Logo berhasil diunggah ke Supabase Storage (lpk-media)!");
+          showToast("Logo berhasil diunggah ke Supabase Storage (abm-media)!");
         }
       } catch (e) {
         showToast("Logo tetap tersimpan di lokal.", "warn");
@@ -1028,8 +999,8 @@ CREATE TABLE IF NOT EXISTS public.landing_sections (
     function renderMembersStatsAndTable() {
       const total = membersData.length;
       const pending = membersData.filter(m => m.status === "Menunggu Verifikasi").length;
-      const training = membersData.filter(m => ["Lolos Administrasi", "Pelatihan Bahasa", "Siap Interview User"].includes(m.status)).length;
-      const ready = membersData.filter(m => ["Lolos Job / COE", "Berangkat ke Jepang"].includes(m.status)).length;
+      const training = membersData.filter(m => ["Pickup / Jadwal Crew", "Sedang Diproses", "QC & Siap Antar"].includes(m.status)).length;
+      const ready = membersData.filter(m => ["Selesai"].includes(m.status)).length;
 
       document.getElementById("badge-member-count").textContent = total;
       document.getElementById("stat-total-members").textContent = total;
@@ -1053,7 +1024,7 @@ CREATE TABLE IF NOT EXISTS public.landing_sections (
 
       const listEl = document.getElementById("members-list-container");
       if (filtered.length === 0) {
-        listEl.innerHTML = `<div class="p-6 text-center text-xs text-slate-500 bg-slate-50 rounded-2xl border border-dashed border-slate-200">Tidak ada data member yang cocok dengan filter.</div>`;
+        listEl.innerHTML = `<div class="p-6 text-center text-xs text-slate-500 bg-slate-50 rounded-2xl border border-dashed border-slate-200">Tidak ada data order atau member yang cocok dengan filter.</div>`;
         return;
       }
 
@@ -1063,7 +1034,7 @@ CREATE TABLE IF NOT EXISTS public.landing_sections (
             <div>
               <div class="flex items-center gap-2 flex-wrap">
                 <span class="text-[11px] font-mono font-extrabold text-[#0EA5E9]">${m.member_code}</span>
-                <span class="text-[10px] text-slate-400">• Daftar: ${m.created_at || "-"}</span>
+                <span class="text-[10px] text-slate-400">• Tanggal: ${m.created_at || "-"}</span>
               </div>
               <h4 class="font-extrabold text-sm text-slate-900 mt-0.5">${m.full_name}</h4>
               <p class="text-[11px] text-slate-500">${m.whatsapp} • ${m.email}</p>
@@ -1072,19 +1043,18 @@ CREATE TABLE IF NOT EXISTS public.landing_sections (
             <div class="flex items-center gap-2">
               <select onchange="updateMemberStatus('${m.id}', this.value)" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-white border border-slate-300 text-[#0F2557]">
                 <option value="Menunggu Verifikasi" ${m.status === "Menunggu Verifikasi" ? "selected" : ""}>Menunggu Verifikasi</option>
-                <option value="Lolos Administrasi" ${m.status === "Lolos Administrasi" ? "selected" : ""}>Lolos Administrasi</option>
-                <option value="Pelatihan Bahasa" ${m.status === "Pelatihan Bahasa" ? "selected" : ""}>Pelatihan Bahasa</option>
-                <option value="Siap Interview User" ${m.status === "Siap Interview User" ? "selected" : ""}>Siap Interview User</option>
-                <option value="Lolos Job / COE" ${m.status === "Lolos Job / COE" ? "selected" : ""}>Lolos Job / COE</option>
-                <option value="Berangkat ke Jepang" ${m.status === "Berangkat ke Jepang" ? "selected" : ""}>Berangkat ke Jepang</option>
+                <option value="Pickup / Jadwal Crew" ${m.status === "Pickup / Jadwal Crew" ? "selected" : ""}>Pickup / Jadwal Crew</option>
+                <option value="Sedang Diproses" ${m.status === "Sedang Diproses" ? "selected" : ""}>Sedang Diproses</option>
+                <option value="QC & Siap Antar" ${m.status === "QC & Siap Antar" ? "selected" : ""}>QC & Siap Antar</option>
+                <option value="Selesai" ${m.status === "Selesai" ? "selected" : ""}>Selesai</option>
               </select>
             </div>
           </div>
 
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-2 border-t border-slate-200/70">
             <div class="text-xs font-semibold text-slate-700">
-              Program: <span class="text-[#0F2557] font-bold">${m.program_choice}</span>
-              <span class="ml-2 text-[11px] text-emerald-700 font-bold">(Progres: ${m.progress_percent ?? 10}%)</span>
+              Layanan: <span class="text-[#0F2557] font-bold">${m.program_choice}</span>
+              <span class="ml-2 text-[11px] text-emerald-700 font-bold">(Progres: ${m.progress_percent ?? 15}%)</span>
             </div>
 
             <div class="flex items-center gap-2">
@@ -1094,7 +1064,7 @@ CREATE TABLE IF NOT EXISTS public.landing_sections (
               </button>
               <button onclick="deleteMemberRecord('${m.id}')" class="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white text-[11px] font-bold inline-flex items-center gap-1 transition-colors">
                 <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                <span>Hapus Member</span>
+                <span>Hapus</span>
               </button>
             </div>
           </div>
@@ -1111,23 +1081,23 @@ CREATE TABLE IF NOT EXISTS public.landing_sections (
       if (memberId) {
         const m = membersData.find(item => item.id === memberId);
         if (!m) return;
-        title.textContent = `Edit Member (${m.member_code})`;
+        title.textContent = `Edit Order / Member (${m.member_code})`;
         document.getElementById("edit-member-id").value = m.id;
         document.getElementById("m-form-name").value = m.full_name;
         document.getElementById("m-form-phone").value = m.whatsapp;
         document.getElementById("m-form-email").value = m.email;
         document.getElementById("m-form-program").value = m.program_choice;
         document.getElementById("m-form-status").value = m.status;
-        document.getElementById("m-form-progress").value = m.progress_percent ?? 10;
+        document.getElementById("m-form-progress").value = m.progress_percent ?? 15;
       } else {
-        title.textContent = "Tambah Member Baru";
+        title.textContent = "Tambah Order / Member Baru";
         document.getElementById("edit-member-id").value = "";
         document.getElementById("m-form-name").value = "";
         document.getElementById("m-form-phone").value = "";
         document.getElementById("m-form-email").value = "";
         document.getElementById("m-form-program").selectedIndex = 0;
         document.getElementById("m-form-status").value = "Menunggu Verifikasi";
-        document.getElementById("m-form-progress").value = 15;
+        document.getElementById("m-form-progress").value = 20;
       }
       lucide.createIcons();
     }
@@ -1160,9 +1130,9 @@ CREATE TABLE IF NOT EXISTS public.landing_sections (
         } : m);
         persistLocal();
         closeMemberFormModal();
-        showToast("Data member diperbarui!");
+        showToast("Data order / member diperbarui!");
       } else {
-        const newCode = `HPI-2026-${String(membersData.length + 1).padStart(3, "0")}`;
+        const newCode = `ABM-2026-${String(membersData.length + 1).padStart(3, "0")}`;
         const record = {
           id: `m-${Date.now()}`,
           member_code: newCode,
@@ -1180,7 +1150,7 @@ CREATE TABLE IF NOT EXISTS public.landing_sections (
         supabaseClient = buildSupabaseClient();
         if (supabaseClient) {
           try {
-            await supabaseClient.from("profiles").insert([{
+            await supabaseClient.from("orders_members").insert([{
               member_code: record.member_code,
               full_name: record.full_name,
               email: record.email,
@@ -1193,7 +1163,7 @@ CREATE TABLE IF NOT EXISTS public.landing_sections (
         }
 
         closeMemberFormModal();
-        showToast(`Member ${newCode} ditambahkan!`);
+        showToast(`Data ${newCode} ditambahkan!`);
       }
     }
 
@@ -1204,10 +1174,10 @@ CREATE TABLE IF NOT EXISTS public.landing_sections (
       supabaseClient = buildSupabaseClient();
       if (supabaseClient) {
         try {
-          await supabaseClient.from("profiles").update({ status: newStatus }).eq("id", id);
+          await supabaseClient.from("orders_members").update({ status: newStatus }).eq("id", id);
         } catch (_) {}
       }
-      showToast(`Status member diubah menjadi "${newStatus}"`);
+      showToast(`Status diubah menjadi "${newStatus}"`);
     }
 
     async function deleteMemberRecord(id) {
@@ -1218,10 +1188,10 @@ CREATE TABLE IF NOT EXISTS public.landing_sections (
       supabaseClient = buildSupabaseClient();
       if (supabaseClient && target) {
         try {
-          await supabaseClient.from("profiles").delete().eq("member_code", target.member_code);
+          await supabaseClient.from("orders_members").delete().eq("member_code", target.member_code);
         } catch (_) {}
       }
-      showToast(`Member ${target ? target.full_name : ""} dihapus.`);
+      showToast(`Data ${target ? target.full_name : ""} dihapus.`);
     }
 
     // ======================================================================
@@ -1295,7 +1265,7 @@ CREATE TABLE IF NOT EXISTS public.landing_sections (
 
     function liveUpdateCmsField(key, value) {
       cmsSettings[key] = value;
-      localStorage.setItem("hpi_cms_settings_v1", JSON.stringify(cmsSettings));
+      localStorage.setItem("abm_cms_settings_v1", JSON.stringify(cmsSettings));
       if (key === "hero_image_url") {
         document.getElementById("cms-hero-preview").src = value;
       }
@@ -1338,15 +1308,15 @@ CREATE TABLE IF NOT EXISTS public.landing_sections (
     function resetLogoToDefault() {
       cmsSettings.logo_url = "";
       persistLocal();
-      showToast("Logo dikembalikan ke SVG Hikari Pelangi Internasional.");
+      showToast("Logo dikembalikan ke SVG PT Angkasya Bangkit Mandiri.");
     }
 
     function addGalleryItem() {
       galleryItems.push({
         id: `gal-${Date.now()}`,
-        title: "Kegiatan Pelatihan & Budaya Jepang",
-        category: "Dokumentasi",
-        image_url: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=600&q=80",
+        title: "Dokumentasi Layanan Sukabumi",
+        category: "Operasional",
+        image_url: "https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&fit=crop&w=600&q=80",
         sort_order: galleryItems.length + 1,
         is_visible: true
       });
@@ -1380,12 +1350,12 @@ CREATE TABLE IF NOT EXISTS public.landing_sections (
       e.preventDefault();
       const title = document.getElementById("sec-title").value.trim();
       const rawSlug = document.getElementById("sec-slug").value.trim().toLowerCase().replace(/[^a-z0-9-]+/g, "-");
-      const badgeText = document.getElementById("sec-badge").value.trim() || "INFO TERBARU";
+      const badgeText = document.getElementById("sec-badge").value.trim() || "LAYANAN UNGGULAN";
       const bgTheme = document.getElementById("sec-theme").value;
       const sortOrder = parseInt(document.getElementById("sec-order").value, 10) || 1;
       const bodyText = document.getElementById("sec-body").value.trim();
       const imageUrl = document.getElementById("sec-image").value.trim();
-      const ctaText = document.getElementById("sec-cta").value.trim() || "Daftar Sekarang";
+      const ctaText = document.getElementById("sec-cta").value.trim() || "Pesan Sekarang";
       const isPublished = document.getElementById("sec-published").checked;
 
       landingSections.push({
@@ -1402,9 +1372,9 @@ CREATE TABLE IF NOT EXISTS public.landing_sections (
       });
 
       e.target.reset();
-      document.getElementById("sec-badge").value = "INFO TERBARU";
-      document.getElementById("sec-image").value = "https://images.unsplash.com/photo-1542051841857-5f90071e7989?auto=format&fit=crop&w=800&q=80";
-      document.getElementById("sec-cta").value = "Daftar Sekarang";
+      document.getElementById("sec-badge").value = "LAYANAN UNGGULAN";
+      document.getElementById("sec-image").value = "https://images.unsplash.com/photo-1582735689369-4fe89db7114c?auto=format&fit=crop&w=800&q=80";
+      document.getElementById("sec-cta").value = "Pesan Sekarang";
       document.getElementById("sec-published").checked = true;
 
       persistLocal();
@@ -1446,7 +1416,7 @@ CREATE TABLE IF NOT EXISTS public.landing_sections (
       const html = `
         <!-- Android Top Status Bar -->
         <div class="bg-[#0F2557] text-white/90 px-3.5 py-1 text-[10px] flex justify-between items-center shrink-0">
-          <span class="font-semibold">${cmsSettings.lpk_name}</span>
+          <span class="font-semibold truncate">${cmsSettings.company_name}</span>
           <span>5G • 100%</span>
         </div>
 
@@ -1455,13 +1425,13 @@ CREATE TABLE IF NOT EXISTS public.landing_sections (
           <div class="flex items-center gap-2 min-w-0">
             ${getBrandLogoHTML(cmsSettings.logo_url, "w-9 h-9")}
             <div class="min-w-0">
-              <div class="text-[11px] font-extrabold text-[#0F2557] truncate">HIKARI PELANGI</div>
-              <div class="text-[9px] font-jp font-bold text-amber-700">${cmsSettings.japanese_name}</div>
+              <div class="text-[11px] font-extrabold text-[#0F2557] truncate">ANGKASYA & ABADI</div>
+              <div class="text-[9px] font-mono font-bold text-amber-700">${cmsSettings.badge_code}</div>
             </div>
           </div>
           <div class="flex items-center gap-1 shrink-0">
-            <span class="px-2 py-1 rounded-lg bg-slate-100 text-[#0F2557] text-[10px] font-bold">Masuk</span>
-            <span class="px-2 py-1 rounded-lg bg-[#D9232E] text-white text-[10px] font-extrabold">Daftar</span>
+            <span class="px-2 py-1 rounded-lg bg-slate-100 text-[#0F2557] text-[10px] font-bold">Lacak</span>
+            <span class="px-2 py-1 rounded-lg bg-[#D9232E] text-white text-[10px] font-extrabold">Order</span>
           </div>
         </div>
 
@@ -1469,7 +1439,7 @@ CREATE TABLE IF NOT EXISTS public.landing_sections (
         <div class="flex-1 overflow-y-auto p-3 space-y-4">
           ${previewTab === "home" ? `
             <!-- Hero Preview -->
-            <div class="rounded-2xl bg-gradient-to-br from-[#0F2557] via-[#173679] to-[#0A193D] text-white p-3.5 shadow-sm jp-pattern space-y-2.5">
+            <div class="rounded-2xl bg-gradient-to-br from-[#0F2557] via-[#173679] to-[#0A193D] text-white p-3.5 shadow-sm grid-dot-pattern space-y-2.5">
               <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/15 text-amber-300 text-[9px] font-bold">
                 ${cmsSettings.hero_badge}
               </span>
@@ -1479,15 +1449,15 @@ CREATE TABLE IF NOT EXISTS public.landing_sections (
               <div class="grid grid-cols-3 gap-1.5 pt-1 text-center">
                 <div class="bg-white/10 rounded-lg p-1.5">
                   <div class="text-xs font-black text-amber-300">${cmsSettings.stat_alumni}</div>
-                  <div class="text-[8px] text-slate-200">Alumni</div>
+                  <div class="text-[8px] text-slate-200">Order Selesai</div>
                 </div>
                 <div class="bg-white/10 rounded-lg p-1.5">
                   <div class="text-xs font-black text-emerald-300">${cmsSettings.stat_visa_rate}</div>
-                  <div class="text-[8px] text-slate-200">Visa Sukses</div>
+                  <div class="text-[8px] text-slate-200">Ketepatan SLA</div>
                 </div>
                 <div class="bg-white/10 rounded-lg p-1.5">
                   <div class="text-xs font-black text-sky-300">${cmsSettings.stat_partners}</div>
-                  <div class="text-[8px] text-slate-200">Mitra Jepang</div>
+                  <div class="text-[8px] text-slate-200">Unit & Mitra</div>
                 </div>
               </div>
             </div>
@@ -1497,11 +1467,11 @@ CREATE TABLE IF NOT EXISTS public.landing_sections (
               <div class="rounded-2xl border overflow-hidden shadow-2xs ${themeClasses[sec.bg_theme] || themeClasses.navy}">
                 ${sec.image_url ? `<img src="${sec.image_url}" alt="${sec.title}" class="w-full h-24 object-cover" onerror="this.style.display='none'" />` : ""}
                 <div class="p-3 space-y-1.5">
-                  <span class="text-[9px] font-extrabold uppercase px-2 py-0.5 rounded bg-black/15 inline-block">${sec.badge_text || "PROMO"}</span>
+                  <span class="text-[9px] font-extrabold uppercase px-2 py-0.5 rounded bg-black/15 inline-block">${sec.badge_text || "LAYANAN"}</span>
                   <h4 class="text-xs font-extrabold leading-snug">${sec.title}</h4>
                   <p class="text-[10px] opacity-90 leading-relaxed">${sec.body_text}</p>
                   <div class="pt-1">
-                    <span class="inline-block px-3 py-1 rounded-lg bg-amber-400 text-[#0F2557] text-[10px] font-extrabold">${sec.cta_text || "Daftar"}</span>
+                    <span class="inline-block px-3 py-1 rounded-lg bg-amber-400 text-[#0F2557] text-[10px] font-extrabold">${sec.cta_text || "Pesan"}</span>
                   </div>
                 </div>
               </div>
@@ -1509,7 +1479,7 @@ CREATE TABLE IF NOT EXISTS public.landing_sections (
 
             <!-- Gallery Preview -->
             <div class="space-y-1.5">
-              <div class="text-[11px] font-extrabold text-[#0F2557]">Galeri Kegiatan</div>
+              <div class="text-[11px] font-extrabold text-[#0F2557]">Galeri Layanan & Operasional</div>
               <div class="grid grid-cols-2 gap-2">
                 ${galleryItems.filter(g => g.is_visible).map(g => `
                   <div class="bg-white rounded-xl overflow-hidden border border-slate-200">
@@ -1520,9 +1490,9 @@ CREATE TABLE IF NOT EXISTS public.landing_sections (
               </div>
             </div>
           ` : `
-            <!-- Member Preview inside Phone -->
+            <!-- Order & Member Preview inside Phone -->
             <div class="space-y-2">
-              <div class="text-xs font-extrabold text-[#0F2557]">Rekap Member Terdaftar (${membersData.length})</div>
+              <div class="text-xs font-extrabold text-[#0F2557]">Daftar Order & Member Aktif (${membersData.length})</div>
               ${membersData.map(m => `
                 <div class="bg-white p-2.5 rounded-xl border border-slate-200 space-y-1">
                   <div class="flex items-center justify-between">
@@ -1545,7 +1515,7 @@ CREATE TABLE IF NOT EXISTS public.landing_sections (
           </button>
           <button onclick="setPreviewTab('member')" class="flex flex-col items-center text-[10px] font-bold ${previewTab === 'member' ? 'text-[#0F2557]' : 'text-slate-400'}">
             <i data-lucide="users" class="w-4 h-4"></i>
-            <span>Member (${membersData.length})</span>
+            <span>Order (${membersData.length})</span>
           </button>
         </div>
       `;
@@ -1577,13 +1547,13 @@ CREATE TABLE IF NOT EXISTS public.landing_sections (
         site_settings: cmsSettings,
         gallery_items: galleryItems,
         landing_sections: landingSections,
-        members: membersData
+        orders_members: membersData
       };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `hikari-pelangi-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `angkasya-abadi-backup-${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       URL.revokeObjectURL(url);
       showToast("File backup JSON berhasil diunduh.");
