@@ -1,4 +1,29 @@
-fontFamily: {
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Super Admin Login & Dashboard — PT Angkasya Bangkit Mandiri (Angkasya Care & Abadi Facility)</title>
+
+  <!-- Tailwind CSS v3 CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Supabase JS v2 CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
             sans: ['"Plus Jakarta Sans"', 'sans-serif'],
             mono: ['"JetBrains Mono"', 'monospace'],
           },
@@ -39,7 +64,7 @@ fontFamily: {
   <!-- ======================================================================
        TOAST NOTIFICATION BANNER
        ====================================================================== -->
-  <div id="toast-wrapper" class="fixed top-4 right-4 z-[70] max-w-sm w-[calc(100%-2rem)] pointer-events-none hidden">
+  <div id="toast-wrapper" class="fixed top-4 right-4 z-[80] max-w-sm w-[calc(100%-2rem)] pointer-events-none hidden">
     <div id="toast-card" class="px-4 py-3 rounded-2xl shadow-xl border bg-[#0F2557] text-white border-sky-400/40 flex items-center gap-2.5 text-xs font-semibold">
       <i id="toast-icon" data-lucide="check-circle-2" class="w-4 h-4 text-amber-400 shrink-0"></i>
       <span id="toast-text">Tersimpan</span>
@@ -47,419 +72,494 @@ fontFamily: {
   </div>
 
   <!-- ======================================================================
-       TOP BAR SUPER ADMIN
+       LOGIN GATE (WAJIB LOGIN SEBELUM AKSES SUPER ADMIN)
+       Email Super Admin yang diizinkan: hpi@gmail.com
        ====================================================================== -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-2xs">
-    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <!-- Brand Identity -->
-      <div class="flex items-center gap-3 min-w-0">
-        <div id="admin-header-logo" class="w-11 h-11 shrink-0"></div>
+  <div id="login-gate" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-[#0F2557] via-[#132E6B] to-[#08132E] grid-dot-pattern">
+    <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden">
+      <!-- Gate Top Banner -->
+      <div class="bg-[#0F2557] px-6 py-5 text-white flex items-center gap-3.5 border-b border-white/10">
+        <div id="gate-logo" class="w-12 h-12 shrink-0"></div>
         <div class="min-w-0">
-          <div class="flex items-center gap-2">
-            <span class="font-extrabold text-sm sm:text-base text-[#0F2557] truncate">
-              Super Admin CMS
-            </span>
-            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 font-mono font-bold text-[10px]">
-              PT ABM • SUKABUMI
-            </span>
-          </div>
-          <p class="text-[11px] text-slate-500 font-medium truncate">
-            PT Angkasya Bangkit Mandiri • Angkasya Care & Abadi Facility
+          <span class="inline-block px-2 py-0.5 rounded bg-amber-400/20 text-amber-300 font-mono font-bold text-[10px] tracking-wider uppercase">
+            Akses Terkunci • Login Wajib
+          </span>
+          <h1 class="text-base font-extrabold leading-tight mt-0.5 truncate">
+            Super Admin PT ABM
+          </h1>
+          <p class="text-[11px] text-slate-300 truncate">
+            Angkasya Care & Abadi Facility • Sukabumi
           </p>
         </div>
       </div>
 
-      <!-- Connection Status & Quick Actions -->
-      <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
-        <div id="header-conn-pill" class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">
-          <span id="header-conn-dot" class="w-2 h-2 rounded-full bg-amber-500"></span>
-          <span id="header-conn-label">Menunggu Sinkronisasi</span>
+      <!-- Gate Login Form -->
+      <div class="p-6 space-y-4">
+        <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200 text-[11px] text-amber-950 flex items-start gap-2.5">
+          <i data-lucide="shield-alert" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
+          <div>
+            Dashboard Super Admin dikunci sebelum login. Hanya email <strong class="font-mono">hpi@gmail.com</strong> yang diizinkan membuka halaman manajemen.
+          </div>
         </div>
 
-        <button onclick="openPreviewModal()" class="xl:hidden px-3 py-2 rounded-xl bg-[#0EA5E9] hover:bg-sky-600 text-white text-xs font-bold flex items-center gap-1.5 shadow-xs transition-all">
-          <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
-          <span>Preview HP</span>
-        </button>
+        <form onsubmit="handleSuperAdminLogin(event)" class="space-y-3.5">
+          <div>
+            <label class="text-xs font-bold text-slate-700 block mb-1">Email Super Admin</label>
+            <div class="relative">
+              <i data-lucide="mail" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input type="email" id="login-email" required value="hpi@gmail.com" placeholder="hpi@gmail.com" class="w-full pl-10 pr-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-800 focus:outline-none focus:bg-white focus:border-[#0F2557]" />
+            </div>
+          </div>
 
-        <button onclick="syncAllToSupabase()" id="btn-top-sync" class="px-3 py-2 rounded-xl bg-[#0F2557] hover:bg-blue-950 text-amber-300 text-xs font-extrabold flex items-center gap-1.5 shadow-xs transition-all active:scale-95">
-          <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span class="hidden sm:inline">Sync Supabase</span>
-        </button>
+          <div>
+            <label class="text-xs font-bold text-slate-700 block mb-1">Password</label>
+            <div class="relative">
+              <i data-lucide="lock" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input type="password" id="login-password" required placeholder="Masukkan password Super Admin (default lokal: admin123)" class="w-full pl-10 pr-10 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-800 focus:outline-none focus:bg-white focus:border-[#0F2557]" />
+              <button type="button" onclick="togglePasswordVisibility()" class="text-slate-400 hover:text-slate-700 absolute right-3 top-1/2 -translate-y-1/2" aria-label="Tampilkan atau sembunyikan password">
+                <i id="login-eye-icon" data-lucide="eye" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <div id="login-error-box" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold flex items-start gap-2">
+            <i data-lucide="x-circle" class="w-4 h-4 shrink-0 mt-0.5"></i>
+            <span id="login-error-text"></span>
+          </div>
+
+          <button type="submit" id="btn-login-submit" class="w-full py-3 bg-[#0F2557] hover:bg-blue-950 text-amber-300 text-xs font-extrabold rounded-xl flex items-center justify-center gap-2 shadow-md transition-all active:scale-[0.99]">
+            <i data-lucide="log-in" class="w-4 h-4"></i>
+            <span>Login & Buka Dashboard</span>
+          </button>
+        </form>
+
+        <!-- Toggle Optional Supabase Auth Config Before Login -->
+        <div class="pt-2 border-t border-slate-100">
+          <button type="button" onclick="toggleGateSupabasePanel()" class="w-full text-[11px] font-bold text-slate-500 hover:text-[#0F2557] flex items-center justify-center gap-1.5">
+            <i data-lucide="settings-2" class="w-3.5 h-3.5"></i>
+            <span>Pengaturan Koneksi Supabase Auth (Opsional)</span>
+          </button>
+
+          <div id="gate-supabase-panel" class="hidden mt-3 p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+            <div>
+              <label class="text-[10px] font-bold text-slate-600 block mb-1">Supabase Project URL</label>
+              <input type="text" id="gate-sb-url" class="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-[11px] font-mono" />
+            </div>
+            <div>
+              <label class="text-[10px] font-bold text-slate-600 block mb-1">Supabase Anon / Publishable Key</label>
+              <input type="text" id="gate-sb-key" class="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-[11px] font-mono" />
+            </div>
+            <button type="button" onclick="saveGateSupabaseConfig()" class="w-full py-1.5 bg-slate-800 hover:bg-slate-900 text-white text-[11px] font-bold rounded-lg">
+              Simpan Konfigurasi Supabase
+            </button>
+          </div>
+        </div>
       </div>
     </div>
-  </header>
+  </div>
 
   <!-- ======================================================================
-       MAIN WORKSPACE (DASHBOARD CONTROLS + LIVE ANDROID PREVIEW)
+       PROTECTED SUPER ADMIN APP (HANYA TAMPIL SETELAH LOGIN hpi@gmail.com)
        ====================================================================== -->
-  <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-5 grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+  <div id="protected-admin-app" class="hidden">
 
-    <!-- LEFT / MAIN COLUMN: NAVIGATION TABS + MODULE CONTENT (8 COLS ON XL) -->
-    <main class="xl:col-span-8 space-y-5">
+    <!-- TOP BAR SUPER ADMIN -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-2xs">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+        <!-- Brand Identity -->
+        <div class="flex items-center gap-3 min-w-0">
+          <div id="admin-header-logo" class="w-11 h-11 shrink-0"></div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="font-extrabold text-sm sm:text-base text-[#0F2557] truncate">
+                Super Admin Dashboard
+              </span>
+              <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 font-mono font-bold text-[10px]">
+                PT ABM • SUKABUMI
+              </span>
+            </div>
+            <p class="text-[11px] text-slate-500 font-medium truncate">
+              Login: <span id="active-admin-email" class="font-mono font-bold text-[#0F2557]">hpi@gmail.com</span> • Angkasya Care & Abadi
+            </p>
+          </div>
+        </div>
 
-      <!-- MODULE TABS -->
-      <div class="bg-white p-1.5 rounded-2xl border border-slate-200 shadow-2xs grid grid-cols-2 sm:grid-cols-4 gap-1.5">
-        <button onclick="switchAdminTab('members')" id="tab-btn-members" class="py-2.5 px-3 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 transition-all bg-[#0F2557] text-amber-300 shadow-xs">
-          <i data-lucide="users" class="w-4 h-4"></i>
-          <span>Order & Member</span>
-          <span id="badge-member-count" class="px-1.5 py-0.5 rounded-full bg-white/15 text-white text-[10px]">0</span>
-        </button>
+        <!-- Connection Status & Quick Actions -->
+        <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+          <div id="header-conn-pill" class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">
+            <span id="header-conn-dot" class="w-2 h-2 rounded-full bg-amber-500"></span>
+            <span id="header-conn-label">Menunggu Sinkronisasi</span>
+          </div>
 
-        <button onclick="switchAdminTab('cms')" id="tab-btn-cms" class="py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all text-slate-600 hover:bg-slate-100">
-          <i data-lucide="layout-template" class="w-4 h-4"></i>
-          <span>Branding & Landing</span>
-        </button>
+          <button onclick="openPreviewModal()" class="xl:hidden px-3 py-2 rounded-xl bg-[#0EA5E9] hover:bg-sky-600 text-white text-xs font-bold flex items-center gap-1.5 shadow-xs transition-all">
+            <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
+            <span>Preview HP</span>
+          </button>
 
-        <button onclick="switchAdminTab('sections')" id="tab-btn-sections" class="py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all text-slate-600 hover:bg-slate-100">
-          <i data-lucide="layers-plus" class="w-4 h-4"></i>
-          <span>Buat Section Baru</span>
-        </button>
+          <button onclick="syncAllToSupabase()" id="btn-top-sync" class="px-3 py-2 rounded-xl bg-[#0F2557] hover:bg-blue-950 text-amber-300 text-xs font-extrabold flex items-center gap-1.5 shadow-xs transition-all active:scale-95">
+            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+            <span class="hidden sm:inline">Sync Supabase</span>
+          </button>
 
-        <button onclick="switchAdminTab('supabase')" id="tab-btn-supabase" class="py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all text-slate-600 hover:bg-slate-100">
-          <i data-lucide="database" class="w-4 h-4"></i>
-          <span>Supabase & Data</span>
-        </button>
+          <button onclick="handleSuperAdminLogout()" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white border border-rose-200 text-xs font-extrabold flex items-center gap-1.5 transition-all" title="Keluar / Logout">
+            <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+            <span class="hidden sm:inline">Logout</span>
+          </button>
+        </div>
       </div>
+    </header>
 
-      <!-- ====================================================================
-           TAB 1: MANAJEMEN ORDER & MEMBER (ANGKASYA CARE & ABADI FACILITY)
-           ==================================================================== -->
-      <section id="panel-members" class="space-y-4">
-        <!-- Summary Metrics -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-2xs">
-            <div class="text-[11px] font-semibold text-slate-500">Total Order / Member</div>
-            <div id="stat-total-members" class="text-xl font-black text-[#0F2557] mt-0.5">0</div>
-          </div>
-          <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-2xs">
-            <div class="text-[11px] font-semibold text-slate-500">Menunggu Verifikasi</div>
-            <div id="stat-pending-members" class="text-xl font-black text-amber-600 mt-0.5">0</div>
-          </div>
-          <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-2xs">
-            <div class="text-[11px] font-semibold text-slate-500">Diproses / Crew Jalan</div>
-            <div id="stat-training-members" class="text-xl font-black text-[#0EA5E9] mt-0.5">0</div>
-          </div>
-          <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-2xs">
-            <div class="text-[11px] font-semibold text-slate-500">Selesai / Terkirim</div>
-            <div id="stat-ready-members" class="text-xl font-black text-emerald-600 mt-0.5">0</div>
-          </div>
+    <!-- MAIN WORKSPACE (DASHBOARD CONTROLS + LIVE ANDROID PREVIEW) -->
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-5 grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+
+      <!-- LEFT / MAIN COLUMN: NAVIGATION TABS + MODULE CONTENT (8 COLS ON XL) -->
+      <main class="xl:col-span-8 space-y-5">
+
+        <!-- MODULE TABS -->
+        <div class="bg-white p-1.5 rounded-2xl border border-slate-200 shadow-2xs grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+          <button onclick="switchAdminTab('members')" id="tab-btn-members" class="py-2.5 px-3 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 transition-all bg-[#0F2557] text-amber-300 shadow-xs">
+            <i data-lucide="users" class="w-4 h-4"></i>
+            <span>Order & Member</span>
+            <span id="badge-member-count" class="px-1.5 py-0.5 rounded-full bg-white/15 text-white text-[10px]">0</span>
+          </button>
+
+          <button onclick="switchAdminTab('cms')" id="tab-btn-cms" class="py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all text-slate-600 hover:bg-slate-100">
+            <i data-lucide="layout-template" class="w-4 h-4"></i>
+            <span>Branding & Landing</span>
+          </button>
+
+          <button onclick="switchAdminTab('sections')" id="tab-btn-sections" class="py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all text-slate-600 hover:bg-slate-100">
+            <i data-lucide="layers-plus" class="w-4 h-4"></i>
+            <span>Buat Section Baru</span>
+          </button>
+
+          <button onclick="switchAdminTab('supabase')" id="tab-btn-supabase" class="py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all text-slate-600 hover:bg-slate-100">
+            <i data-lucide="database" class="w-4 h-4"></i>
+            <span>Supabase & Data</span>
+          </button>
         </div>
 
-        <!-- Search, Filter & Add Order/Member Bar -->
-        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs space-y-3">
-          <div class="flex flex-col sm:flex-row gap-2.5">
-            <div class="relative flex-1">
-              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-              <input type="text" id="member-search" oninput="renderMembersTable()" placeholder="Cari nama, kode order/member, email, WhatsApp, atau layanan..." class="w-full pl-9 pr-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:bg-white focus:border-[#0F2557]" />
+        <!-- ====================================================================
+             TAB 1: MANAJEMEN ORDER & MEMBER (ANGKASYA CARE & ABADI FACILITY)
+             ==================================================================== -->
+        <section id="panel-members" class="space-y-4">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-2xs">
+              <div class="text-[11px] font-semibold text-slate-500">Total Order / Member</div>
+              <div id="stat-total-members" class="text-xl font-black text-[#0F2557] mt-0.5">0</div>
             </div>
-
-            <select id="member-status-filter" onchange="renderMembersTable()" class="px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-700 focus:outline-none focus:border-[#0F2557]">
-              <option value="ALL">Semua Status Layanan</option>
-              <option value="Menunggu Verifikasi">Menunggu Verifikasi</option>
-              <option value="Pickup / Jadwal Crew">Pickup / Jadwal Crew</option>
-              <option value="Sedang Diproses">Sedang Diproses</option>
-              <option value="QC & Siap Antar">QC & Siap Antar</option>
-              <option value="Selesai">Selesai</option>
-            </select>
-
-            <button onclick="openMemberFormModal(null)" class="px-4 py-2.5 bg-[#D9232E] hover:bg-rose-700 text-white text-xs font-extrabold rounded-xl flex items-center justify-center gap-1.5 shadow-xs shrink-0 transition-all active:scale-95">
-              <i data-lucide="user-plus" class="w-4 h-4"></i>
-              <span>Tambah Order / Member</span>
-            </button>
+            <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-2xs">
+              <div class="text-[11px] font-semibold text-slate-500">Menunggu Verifikasi</div>
+              <div id="stat-pending-members" class="text-xl font-black text-amber-600 mt-0.5">0</div>
+            </div>
+            <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-2xs">
+              <div class="text-[11px] font-semibold text-slate-500">Diproses / Crew Jalan</div>
+              <div id="stat-training-members" class="text-xl font-black text-[#0EA5E9] mt-0.5">0</div>
+            </div>
+            <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-2xs">
+              <div class="text-[11px] font-semibold text-slate-500">Selesai / Terkirim</div>
+              <div id="stat-ready-members" class="text-xl font-black text-emerald-600 mt-0.5">0</div>
+            </div>
           </div>
 
-          <!-- Members / Orders Table / List -->
-          <div id="members-list-container" class="space-y-2.5 pt-1">
-            <!-- Rendered by JS -->
-          </div>
-        </div>
-      </section>
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs space-y-3">
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <div class="relative flex-1">
+                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <input type="text" id="member-search" oninput="renderMembersStatsAndTable()" placeholder="Cari nama, kode order/member, email, WhatsApp, atau layanan..." class="w-full pl-9 pr-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:bg-white focus:border-[#0F2557]" />
+              </div>
 
-      <!-- ====================================================================
-           TAB 2: BRANDING LOGO, HERO BANNER, STATISTIK & GALERI FOTO CMS
-           ==================================================================== -->
-      <section id="panel-cms" class="hidden space-y-4">
+              <select id="member-status-filter" onchange="renderMembersStatsAndTable()" class="px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-700 focus:outline-none focus:border-[#0F2557]">
+                <option value="ALL">Semua Status Layanan</option>
+                <option value="Menunggu Verifikasi">Menunggu Verifikasi</option>
+                <option value="Pickup / Jadwal Crew">Pickup / Jadwal Crew</option>
+                <option value="Sedang Diproses">Sedang Diproses</option>
+                <option value="QC & Siap Antar">QC & Siap Antar</option>
+                <option value="Selesai">Selesai</option>
+              </select>
 
-        <!-- 1. GANTI LOGO PT ANGKASYA BANGKIT MANDIRI -->
-        <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-2xs space-y-4">
-          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-            <div>
-              <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#D9232E]">Identitas Perusahaan</span>
-              <h2 class="text-sm sm:text-base font-extrabold text-[#0F2557]">1. Ganti Logo PT Angkasya Bangkit Mandiri (Angkasya Care & Abadi)</h2>
-            </div>
-            <button onclick="resetLogoToDefault()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center gap-1">
-              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
-              <span>Logo SVG Asli</span>
-            </button>
-          </div>
-
-          <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
-            <div class="p-3 bg-slate-50 rounded-2xl border border-slate-200 flex items-center justify-center shrink-0">
-              <div id="cms-logo-preview" class="w-20 h-20"></div>
+              <button onclick="openMemberFormModal(null)" class="px-4 py-2.5 bg-[#D9232E] hover:bg-rose-700 text-white text-xs font-extrabold rounded-xl flex items-center justify-center gap-1.5 shadow-xs shrink-0 transition-all active:scale-95">
+                <i data-lucide="user-plus" class="w-4 h-4"></i>
+                <span>Tambah Order / Member</span>
+              </button>
             </div>
 
-            <div class="flex-1 w-full space-y-2.5">
-              <div class="flex flex-wrap gap-2">
-                <label class="px-3.5 py-2 bg-[#0F2557] hover:bg-blue-950 text-white text-xs font-bold rounded-xl cursor-pointer inline-flex items-center gap-1.5 transition-all">
-                  <i data-lucide="upload" class="w-3.5 h-3.5"></i>
-                  <span>Upload File Logo (PNG/JPG/SVG)</span>
-                  <input type="file" accept="image/*" onchange="handleMediaFileInput(event, 'logo')" class="hidden" />
+            <div id="members-list-container" class="space-y-2.5 pt-1"></div>
+          </div>
+        </section>
+
+        <!-- ====================================================================
+             TAB 2: BRANDING LOGO, HERO BANNER, STATISTIK & GALERI FOTO CMS
+             ==================================================================== -->
+        <section id="panel-cms" class="hidden space-y-4">
+          <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-2xs space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+              <div>
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#D9232E]">Identitas Perusahaan</span>
+                <h2 class="text-sm sm:text-base font-extrabold text-[#0F2557]">1. Ganti Logo PT Angkasya Bangkit Mandiri (Angkasya Care & Abadi)</h2>
+              </div>
+              <button onclick="resetLogoToDefault()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center gap-1">
+                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                <span>Logo SVG Asli</span>
+              </button>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+              <div class="p-3 bg-slate-50 rounded-2xl border border-slate-200 flex items-center justify-center shrink-0">
+                <div id="cms-logo-preview" class="w-20 h-20"></div>
+              </div>
+
+              <div class="flex-1 w-full space-y-2.5">
+                <div class="flex flex-wrap gap-2">
+                  <label class="px-3.5 py-2 bg-[#0F2557] hover:bg-blue-950 text-white text-xs font-bold rounded-xl cursor-pointer inline-flex items-center gap-1.5 transition-all">
+                    <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                    <span>Upload File Logo (PNG/JPG/SVG)</span>
+                    <input type="file" accept="image/*" onchange="handleMediaFileInput(event, 'logo')" class="hidden" />
+                  </label>
+
+                  <button type="button" onclick="uploadCurrentLogoToStorage()" class="px-3 py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold rounded-xl inline-flex items-center gap-1.5">
+                    <i data-lucide="cloud-upload" class="w-3.5 h-3.5"></i>
+                    <span>Simpan ke Storage abm-media</span>
+                  </button>
+                </div>
+
+                <div>
+                  <label class="text-[11px] font-bold text-slate-600 block mb-1">Atau Masukkan URL Gambar Logo</label>
+                  <div class="flex gap-2">
+                    <input type="text" id="cms-logo-url-input" placeholder="https://... atau data:image/..." class="flex-1 px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-[#0F2557]" />
+                    <button type="button" onclick="applyLogoUrl()" class="px-3.5 py-2 bg-[#0EA5E9] hover:bg-sky-600 text-white text-xs font-bold rounded-xl">
+                      Terapkan
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-2xs space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+              <div>
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#0EA5E9]">Halaman Utama (Hero)</span>
+                <h2 class="text-sm sm:text-base font-extrabold text-[#0F2557]">2. Foto Hero Banner, Headline & Statistik Sukabumi</h2>
+              </div>
+              <button type="button" onclick="saveCmsSettings()" class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold rounded-xl flex items-center gap-1.5 shadow-xs">
+                <i data-lucide="save" class="w-3.5 h-3.5"></i>
+                <span>Simpan Tampilan</span>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+              <div class="md:col-span-5 space-y-2">
+                <div class="relative rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 aspect-video md:aspect-[4/3]">
+                  <img id="cms-hero-preview" src="" alt="Hero Banner" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/600x400/0F2557/FFFFFF?text=Hero+Banner'" />
+                  <label class="absolute bottom-2.5 right-2.5 px-3 py-1.5 bg-black/80 hover:bg-black text-white text-[11px] font-bold rounded-xl cursor-pointer inline-flex items-center gap-1.5 backdrop-blur-xs">
+                    <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+                    <span>Ganti Foto Hero</span>
+                    <input type="file" accept="image/*" onchange="handleMediaFileInput(event, 'hero')" class="hidden" />
+                  </label>
+                </div>
+                <input type="text" id="cms-hero-url" oninput="liveUpdateCmsField('hero_image_url', this.value)" placeholder="URL Foto Hero Banner..." class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-[11px] focus:outline-none focus:border-[#0F2557]" />
+              </div>
+
+              <div class="md:col-span-7 space-y-3">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div>
+                    <label class="text-[11px] font-bold text-slate-600 block mb-1">Badge Hero</label>
+                    <input type="text" id="cms-hero-badge" oninput="liveUpdateCmsField('hero_badge', this.value)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold focus:outline-none focus:border-[#0F2557]" />
+                  </div>
+                  <div>
+                    <label class="text-[11px] font-bold text-slate-600 block mb-1">WhatsApp Admin (628...)</label>
+                    <input type="text" id="cms-wa-admin" oninput="liveUpdateCmsField('whatsapp_admin', this.value)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-mono focus:outline-none focus:border-[#0F2557]" />
+                  </div>
+                </div>
+
+                <div>
+                  <label class="text-[11px] font-bold text-slate-600 block mb-1">Judul Utama (Headline)</label>
+                  <input type="text" id="cms-hero-title" oninput="liveUpdateCmsField('hero_title', this.value)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold focus:outline-none focus:border-[#0F2557]" />
+                </div>
+
+                <div>
+                  <label class="text-[11px] font-bold text-slate-600 block mb-1">Subjudul / Deskripsi Singkat</label>
+                  <textarea id="cms-hero-subtitle" rows="2" oninput="liveUpdateCmsField('hero_subtitle', this.value)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-[#0F2557]"></textarea>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2">
+                  <div>
+                    <label class="text-[10px] font-bold text-slate-600 block mb-1">Stat Order Selesai</label>
+                    <input type="text" id="cms-stat-alumni" oninput="liveUpdateCmsField('stat_alumni', this.value)" class="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-extrabold text-[#0F2557]" />
+                  </div>
+                  <div>
+                    <label class="text-[10px] font-bold text-slate-600 block mb-1">Ketepatan SLA</label>
+                    <input type="text" id="cms-stat-visa" oninput="liveUpdateCmsField('stat_visa_rate', this.value)" class="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-extrabold text-[#D9232E]" />
+                  </div>
+                  <div>
+                    <label class="text-[10px] font-bold text-slate-600 block mb-1">Unit & Mitra</label>
+                    <input type="text" id="cms-stat-partners" oninput="liveUpdateCmsField('stat_partners', this.value)" class="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-extrabold text-[#0EA5E9]" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-2xs space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+              <div>
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-600">Dokumentasi Visual</span>
+                <h2 class="text-sm sm:text-base font-extrabold text-[#0F2557]">3. Kelola Galeri Foto Angkasya Care & Abadi Facility</h2>
+              </div>
+              <button type="button" onclick="addGalleryItem()" class="px-3.5 py-2 bg-[#0F2557] hover:bg-blue-950 text-white text-xs font-bold rounded-xl inline-flex items-center gap-1.5 self-start sm:self-auto">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                <span>Tambah Foto Galeri</span>
+              </button>
+            </div>
+
+            <div id="cms-gallery-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+          </div>
+        </section>
+
+        <!-- ====================================================================
+             TAB 3: BUAT SECTION / LANDING PAGE BARU
+             ==================================================================== -->
+        <section id="panel-sections" class="hidden space-y-4">
+          <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-2xs space-y-4">
+            <div class="border-b border-slate-100 pb-3">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#D9232E]">Landing Page Builder</span>
+              <h2 class="text-sm sm:text-base font-extrabold text-[#0F2557]">Buat Section / Halaman Promo atau Layanan Baru</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Tambahkan blok promosi antar-jemput laundry Angkasya Care, paket facility service Abadi di Sukabumi, atau pengumuman operasional.</p>
+            </div>
+
+            <form onsubmit="handleCreateLandingSection(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+              <div>
+                <label class="text-[11px] font-bold text-slate-700 block mb-1">Judul Section / Halaman *</label>
+                <input type="text" id="sec-title" required placeholder="Contoh: Antar-Jemput Gratis Area Sukabumi Kota" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold focus:outline-none focus:border-[#0F2557]" />
+              </div>
+
+              <div>
+                <label class="text-[11px] font-bold text-slate-700 block mb-1">Slug Halaman / Penanda *</label>
+                <input type="text" id="sec-slug" required placeholder="contoh: promo-sukabumi-care" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-mono focus:outline-none focus:border-[#0F2557]" />
+              </div>
+
+              <div>
+                <label class="text-[11px] font-bold text-slate-700 block mb-1">Badge Label</label>
+                <input type="text" id="sec-badge" value="LAYANAN UNGGULAN" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-semibold focus:outline-none focus:border-[#0F2557]" />
+              </div>
+
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="text-[11px] font-bold text-slate-700 block mb-1">Tema Warna</label>
+                  <select id="sec-theme" class="w-full px-2.5 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-700">
+                    <option value="navy">Biru Navy (ABM)</option>
+                    <option value="crimson">Merah Aksen</option>
+                    <option value="gold">Emas / Amber</option>
+                    <option value="white">Putih Bersih</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="text-[11px] font-bold text-slate-700 block mb-1">Urutan Tampil</label>
+                  <input type="number" id="sec-order" value="1" min="1" class="w-full px-2.5 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold" />
+                </div>
+              </div>
+
+              <div class="sm:col-span-2">
+                <label class="text-[11px] font-bold text-slate-700 block mb-1">Isi Teks / Penawaran *</label>
+                <textarea id="sec-body" rows="2" required placeholder="Tuliskan detail layanan laundry express, jadwal crew Abadi, atau tarif paket..." class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-[#0F2557]"></textarea>
+              </div>
+
+              <div>
+                <label class="text-[11px] font-bold text-slate-700 block mb-1">URL Gambar atau Upload</label>
+                <div class="flex gap-1.5">
+                  <input type="text" id="sec-image" value="https://images.unsplash.com/photo-1582735689369-4fe89db7114c?auto=format&fit=crop&w=800&q=80" class="flex-1 px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs" />
+                  <label class="px-2.5 py-2 bg-slate-200 hover:bg-slate-300 text-slate-800 rounded-xl text-xs font-bold cursor-pointer flex items-center" title="Upload Gambar Section">
+                    <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                    <input type="file" accept="image/*" onchange="handleNewSectionFileUpload(event)" class="hidden" />
+                  </label>
+                </div>
+              </div>
+
+              <div>
+                <label class="text-[11px] font-bold text-slate-700 block mb-1">Teks Tombol CTA</label>
+                <input type="text" id="sec-cta" value="Pesan Sekarang" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold" />
+              </div>
+
+              <div class="sm:col-span-2 flex items-center justify-between pt-1">
+                <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer">
+                  <input type="checkbox" id="sec-published" checked class="rounded text-[#0F2557] focus:ring-[#0F2557]" />
+                  <span>Langsung Publikasikan ke Landing Page</span>
                 </label>
 
-                <button type="button" onclick="uploadCurrentLogoToStorage()" class="px-3 py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold rounded-xl inline-flex items-center gap-1.5">
-                  <i data-lucide="cloud-upload" class="w-3.5 h-3.5"></i>
-                  <span>Simpan ke Storage abm-media</span>
+                <button type="submit" class="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold rounded-xl flex items-center gap-1.5 shadow-xs">
+                  <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                  <span>Tambahkan Section</span>
+                </button>
+              </div>
+            </form>
+
+            <div id="sections-list-container" class="space-y-2.5"></div>
+          </div>
+        </section>
+
+        <!-- ====================================================================
+             TAB 4: KONFIGURASI SUPABASE, EXPORT JSON & SQL HELPER
+             ==================================================================== -->
+        <section id="panel-supabase" class="hidden space-y-4">
+          <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-2xs space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+              <div>
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-600">Cloud Database</span>
+                <h2 class="text-sm sm:text-base font-extrabold text-[#0F2557]">Konfigurasi Koneksi Supabase</h2>
+              </div>
+              <span id="sb-status-badge" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600">
+                Siap Diuji
+              </span>
+            </div>
+
+            <div class="space-y-3">
+              <div>
+                <label class="text-[11px] font-bold text-slate-700 block mb-1">Supabase Project URL (Otomatis menormalkan /rest/v1/)</label>
+                <input type="text" id="sb-url-input" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-mono focus:outline-none focus:border-[#0F2557]" />
+                <p id="sb-normalized-preview" class="text-[10px] text-emerald-700 font-mono mt-1"></p>
+              </div>
+
+              <div>
+                <label class="text-[11px] font-bold text-slate-700 block mb-1">Supabase Publishable / Anon Key</label>
+                <input type="text" id="sb-key-input" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-mono focus:outline-none focus:border-[#0F2557]" />
+              </div>
+
+              <div class="flex flex-wrap gap-2 pt-1">
+                <button type="button" onclick="saveSupabaseConfigAndTest()" class="px-4 py-2.5 bg-[#0F2557] hover:bg-blue-950 text-amber-300 text-xs font-extrabold rounded-xl flex items-center gap-1.5">
+                  <i data-lucide="plug" class="w-3.5 h-3.5"></i>
+                  <span>Simpan & Test Koneksi</span>
+                </button>
+
+                <button type="button" onclick="syncAllToSupabase()" class="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold rounded-xl flex items-center gap-1.5">
+                  <i data-lucide="cloud-sync" class="w-3.5 h-3.5"></i>
+                  <span>Sinkronisasi Semua Data</span>
+                </button>
+
+                <button type="button" onclick="exportJsonBackup()" class="px-3.5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl flex items-center gap-1.5">
+                  <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                  <span>Export JSON</span>
                 </button>
               </div>
 
+              <div id="sb-diagnostic-box" class="p-3 rounded-xl bg-slate-900 text-slate-200 text-[11px] font-mono leading-relaxed">
+                Status: Menunggu pengujian koneksi ke Supabase...
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-2xs space-y-3">
+            <div class="flex items-center justify-between">
               <div>
-                <label class="text-[11px] font-bold text-slate-600 block mb-1">Atau Masukkan URL Gambar Logo</label>
-                <div class="flex gap-2">
-                  <input type="text" id="cms-logo-url-input" placeholder="https://... atau data:image/..." class="flex-1 px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-[#0F2557]" />
-                  <button type="button" onclick="applyLogoUrl()" class="px-3.5 py-2 bg-[#0EA5E9] hover:bg-sky-600 text-white text-xs font-bold rounded-xl">
-                    Terapkan
-                  </button>
-                </div>
+                <h3 class="text-xs sm:text-sm font-extrabold text-[#0F2557]">SQL Helper Tabel Supabase</h3>
+                <p class="text-[11px] text-slate-500">Salin dan jalankan di Supabase SQL Editor bila tabel belum dibuat.</p>
               </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 2. GANTI FOTO HERO BANNER, TEKS & STATISTIK -->
-        <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-2xs space-y-4">
-          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-            <div>
-              <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#0EA5E9]">Halaman Utama (Hero)</span>
-              <h2 class="text-sm sm:text-base font-extrabold text-[#0F2557]">2. Foto Hero Banner, Headline & Statistik Sukabumi</h2>
-            </div>
-            <button type="button" onclick="saveCmsSettings()" class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold rounded-xl flex items-center gap-1.5 shadow-xs">
-              <i data-lucide="save" class="w-3.5 h-3.5"></i>
-              <span>Simpan Tampilan</span>
-            </button>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
-            <!-- Hero Image Box -->
-            <div class="md:col-span-5 space-y-2">
-              <div class="relative rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 aspect-video md:aspect-[4/3]">
-                <img id="cms-hero-preview" src="" alt="Hero Banner" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/600x400/0F2557/FFFFFF?text=Hero+Banner'" />
-                <label class="absolute bottom-2.5 right-2.5 px-3 py-1.5 bg-black/80 hover:bg-black text-white text-[11px] font-bold rounded-xl cursor-pointer inline-flex items-center gap-1.5 backdrop-blur-xs">
-                  <i data-lucide="camera" class="w-3.5 h-3.5"></i>
-                  <span>Ganti Foto Hero</span>
-                  <input type="file" accept="image/*" onchange="handleMediaFileInput(event, 'hero')" class="hidden" />
-                </label>
-              </div>
-              <input type="text" id="cms-hero-url" oninput="liveUpdateCmsField('hero_image_url', this.value)" placeholder="URL Foto Hero Banner..." class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-[11px] focus:outline-none focus:border-[#0F2557]" />
-            </div>
-
-            <!-- Hero Copy & Stats -->
-            <div class="md:col-span-7 space-y-3">
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <div>
-                  <label class="text-[11px] font-bold text-slate-600 block mb-1">Badge Hero</label>
-                  <input type="text" id="cms-hero-badge" oninput="liveUpdateCmsField('hero_badge', this.value)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold focus:outline-none focus:border-[#0F2557]" />
-                </div>
-                <div>
-                  <label class="text-[11px] font-bold text-slate-600 block mb-1">WhatsApp Admin (628...)</label>
-                  <input type="text" id="cms-wa-admin" oninput="liveUpdateCmsField('whatsapp_admin', this.value)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-mono focus:outline-none focus:border-[#0F2557]" />
-                </div>
-              </div>
-
-              <div>
-                <label class="text-[11px] font-bold text-slate-600 block mb-1">Judul Utama (Headline)</label>
-                <input type="text" id="cms-hero-title" oninput="liveUpdateCmsField('hero_title', this.value)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold focus:outline-none focus:border-[#0F2557]" />
-              </div>
-
-              <div>
-                <label class="text-[11px] font-bold text-slate-600 block mb-1">Subjudul / Deskripsi Singkat</label>
-                <textarea id="cms-hero-subtitle" rows="2" oninput="liveUpdateCmsField('hero_subtitle', this.value)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-[#0F2557]"></textarea>
-              </div>
-
-              <div class="grid grid-cols-3 gap-2">
-                <div>
-                  <label class="text-[10px] font-bold text-slate-600 block mb-1">Stat Order Selesai</label>
-                  <input type="text" id="cms-stat-alumni" oninput="liveUpdateCmsField('stat_alumni', this.value)" class="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-extrabold text-[#0F2557]" />
-                </div>
-                <div>
-                  <label class="text-[10px] font-bold text-slate-600 block mb-1">Ketepatan SLA</label>
-                  <input type="text" id="cms-stat-visa" oninput="liveUpdateCmsField('stat_visa_rate', this.value)" class="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-extrabold text-[#D9232E]" />
-                </div>
-                <div>
-                  <label class="text-[10px] font-bold text-slate-600 block mb-1">Unit & Mitra</label>
-                  <input type="text" id="cms-stat-partners" oninput="liveUpdateCmsField('stat_partners', this.value)" class="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-extrabold text-[#0EA5E9]" />
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 3. KELOLA GALERI FOTO LANDING PAGE -->
-        <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-2xs space-y-4">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
-            <div>
-              <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-600">Dokumentasi Visual</span>
-              <h2 class="text-sm sm:text-base font-extrabold text-[#0F2557]">3. Kelola Galeri Foto Angkasya Care & Abadi Facility</h2>
-            </div>
-            <button type="button" onclick="addGalleryItem()" class="px-3.5 py-2 bg-[#0F2557] hover:bg-blue-950 text-white text-xs font-bold rounded-xl inline-flex items-center gap-1.5 self-start sm:self-auto">
-              <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-              <span>Tambah Foto Galeri</span>
-            </button>
-          </div>
-
-          <div id="cms-gallery-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <!-- Rendered by JS -->
-          </div>
-        </div>
-      </section>
-
-      <!-- ====================================================================
-           TAB 3: BUAT SECTION / LANDING PAGE BARU (DYNAMIC LANDING BUILDER)
-           ==================================================================== -->
-      <section id="panel-sections" class="hidden space-y-4">
-        <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-2xs space-y-4">
-          <div class="border-b border-slate-100 pb-3">
-            <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#D9232E]">Landing Page Builder</span>
-            <h2 class="text-sm sm:text-base font-extrabold text-[#0F2557]">Buat Section / Halaman Promo atau Layanan Baru</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Tambahkan blok promosi antar-jemput laundry Angkasya Care, paket facility service Abadi di Sukabumi, atau pengumuman operasional.</p>
-          </div>
-
-          <form onsubmit="handleCreateLandingSection(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
-            <div>
-              <label class="text-[11px] font-bold text-slate-700 block mb-1">Judul Section / Halaman *</label>
-              <input type="text" id="sec-title" required placeholder="Contoh: Antar-Jemput Gratis Area Sukabumi Kota" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold focus:outline-none focus:border-[#0F2557]" />
-            </div>
-
-            <div>
-              <label class="text-[11px] font-bold text-slate-700 block mb-1">Slug Halaman / Penanda *</label>
-              <input type="text" id="sec-slug" required placeholder="contoh: promo-sukabumi-care" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-mono focus:outline-none focus:border-[#0F2557]" />
-            </div>
-
-            <div>
-              <label class="text-[11px] font-bold text-slate-700 block mb-1">Badge Label</label>
-              <input type="text" id="sec-badge" value="LAYANAN UNGGULAN" placeholder="Contoh: GRATIS ANTAR JEMPUT" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-semibold focus:outline-none focus:border-[#0F2557]" />
-            </div>
-
-            <div class="grid grid-cols-2 gap-2">
-              <div>
-                <label class="text-[11px] font-bold text-slate-700 block mb-1">Tema Warna</label>
-                <select id="sec-theme" class="w-full px-2.5 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-700">
-                  <option value="navy">Biru Navy (ABM)</option>
-                  <option value="crimson">Merah Aksen</option>
-                  <option value="gold">Emas / Amber</option>
-                  <option value="white">Putih Bersih</option>
-                </select>
-              </div>
-              <div>
-                <label class="text-[11px] font-bold text-slate-700 block mb-1">Urutan Tampil</label>
-                <input type="number" id="sec-order" value="1" min="1" class="w-full px-2.5 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold" />
-              </div>
-            </div>
-
-            <div class="sm:col-span-2">
-              <label class="text-[11px] font-bold text-slate-700 block mb-1">Isi Teks / Penawaran *</label>
-              <textarea id="sec-body" rows="2" required placeholder="Tuliskan detail layanan laundry express, jadwal crew Abadi, atau tarif paket..." class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-[#0F2557]"></textarea>
-            </div>
-
-            <div>
-              <label class="text-[11px] font-bold text-slate-700 block mb-1">URL Gambar atau Upload</label>
-              <div class="flex gap-1.5">
-                <input type="text" id="sec-image" value="https://images.unsplash.com/photo-1582735689369-4fe89db7114c?auto=format&fit=crop&w=800&q=80" class="flex-1 px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs" />
-                <label class="px-2.5 py-2 bg-slate-200 hover:bg-slate-300 text-slate-800 rounded-xl text-xs font-bold cursor-pointer flex items-center" title="Upload Gambar Section">
-                  <i data-lucide="upload" class="w-3.5 h-3.5"></i>
-                  <input type="file" accept="image/*" onchange="handleNewSectionFileUpload(event)" class="hidden" />
-                </label>
-              </div>
-            </div>
-
-            <div>
-              <label class="text-[11px] font-bold text-slate-700 block mb-1">Teks Tombol CTA</label>
-              <input type="text" id="sec-cta" value="Pesan Sekarang" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold" />
-            </div>
-
-            <div class="sm:col-span-2 flex items-center justify-between pt-1">
-              <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer">
-                <input type="checkbox" id="sec-published" checked class="rounded text-[#0F2557] focus:ring-[#0F2557]" />
-                <span>Langsung Publikasikan ke Landing Page</span>
-              </label>
-
-              <button type="submit" class="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold rounded-xl flex items-center gap-1.5 shadow-xs">
-                <i data-lucide="plus-circle" class="w-4 h-4"></i>
-                <span>Tambahkan Section</span>
+              <button type="button" onclick="copySqlHelper()" class="px-3 py-1.5 bg-[#0F2557] text-white text-xs font-bold rounded-xl flex items-center gap-1">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                <span>Salin SQL</span>
               </button>
             </div>
-          </form>
-
-          <!-- Daftar Section Terbuat -->
-          <div id="sections-list-container" class="space-y-2.5">
-            <!-- Rendered by JS -->
-          </div>
-        </div>
-      </section>
-
-      <!-- ====================================================================
-           TAB 4: KONFIGURASI SUPABASE, EXPORT JSON & SQL HELPER
-           ==================================================================== -->
-      <section id="panel-supabase" class="hidden space-y-4">
-        <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-2xs space-y-4">
-          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-            <div>
-              <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-600">Cloud Database</span>
-              <h2 class="text-sm sm:text-base font-extrabold text-[#0F2557]">Konfigurasi Koneksi Supabase</h2>
-            </div>
-            <span id="sb-status-badge" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600">
-              Siap Diuji
-            </span>
-          </div>
-
-          <div class="space-y-3">
-            <div>
-              <label class="text-[11px] font-bold text-slate-700 block mb-1">Supabase Project URL (Otomatis menormalkan /rest/v1/)</label>
-              <input type="text" id="sb-url-input" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-mono focus:outline-none focus:border-[#0F2557]" />
-              <p id="sb-normalized-preview" class="text-[10px] text-emerald-700 font-mono mt-1"></p>
-            </div>
-
-            <div>
-              <label class="text-[11px] font-bold text-slate-700 block mb-1">Supabase Publishable / Anon Key</label>
-              <input type="text" id="sb-key-input" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-mono focus:outline-none focus:border-[#0F2557]" />
-            </div>
-
-            <div class="flex flex-wrap gap-2 pt-1">
-              <button type="button" onclick="saveSupabaseConfigAndTest()" class="px-4 py-2.5 bg-[#0F2557] hover:bg-blue-950 text-amber-300 text-xs font-extrabold rounded-xl flex items-center gap-1.5">
-                <i data-lucide="plug" class="w-3.5 h-3.5"></i>
-                <span>Simpan & Test Koneksi</span>
-              </button>
-
-              <button type="button" onclick="syncAllToSupabase()" class="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold rounded-xl flex items-center gap-1.5">
-                <i data-lucide="cloud-sync" class="w-3.5 h-3.5"></i>
-                <span>Sinkronisasi Semua Data</span>
-              </button>
-
-              <button type="button" onclick="exportJsonBackup()" class="px-3.5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl flex items-center gap-1.5">
-                <i data-lucide="download" class="w-3.5 h-3.5"></i>
-                <span>Export JSON</span>
-              </button>
-            </div>
-
-            <!-- Connection Diagnostic Log -->
-            <div id="sb-diagnostic-box" class="p-3 rounded-xl bg-slate-900 text-slate-200 text-[11px] font-mono leading-relaxed">
-              Status: Menunggu pengujian koneksi ke Supabase...
-            </div>
-          </div>
-        </div>
-
-        <!-- SQL Setup Helper for Supabase -->
-        <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-2xs space-y-3">
-          <div class="flex items-center justify-between">
-            <div>
-              <h3 class="text-xs sm:text-sm font-extrabold text-[#0F2557]">SQL Helper Tabel Supabase</h3>
-              <p class="text-[11px] text-slate-500">Salin dan jalankan di Supabase SQL Editor bila tabel belum dibuat.</p>
-            </div>
-            <button type="button" onclick="copySqlHelper()" class="px-3 py-1.5 bg-[#0F2557] text-white text-xs font-bold rounded-xl flex items-center gap-1">
-              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-              <span>Salin SQL</span>
-            </button>
-          </div>
-          <textarea id="sql-helper-code" readonly rows="9" class="w-full bg-slate-900 text-emerald-300 p-3 rounded-xl text-[10px] font-mono leading-relaxed focus:outline-none">CREATE TABLE IF NOT EXISTS public.orders_members (
+            <textarea id="sql-helper-code" readonly rows="8" class="w-full bg-slate-900 text-emerald-300 p-3 rounded-xl text-[10px] font-mono leading-relaxed focus:outline-none">CREATE TABLE IF NOT EXISTS public.orders_members (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   member_code TEXT UNIQUE NOT NULL,
   full_name TEXT NOT NULL,
@@ -487,143 +587,110 @@ CREATE TABLE IF NOT EXISTS public.site_settings (
   updated_at TIMESTAMPTZ DEFAULT NOW()
 );
 
-INSERT INTO public.site_settings (id) VALUES (1) ON CONFLICT (id) DO NOTHING;
+INSERT INTO public.site_settings (id) VALUES (1) ON CONFLICT (id) DO NOTHING;</textarea>
+          </div>
+        </section>
 
-CREATE TABLE IF NOT EXISTS public.gallery_items (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  title TEXT NOT NULL,
-  category TEXT DEFAULT 'Operasional',
-  image_url TEXT NOT NULL,
-  sort_order INT DEFAULT 0,
-  is_visible BOOLEAN DEFAULT TRUE
-);
+      </main>
 
-CREATE TABLE IF NOT EXISTS public.landing_sections (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  slug TEXT UNIQUE NOT NULL,
-  badge_text TEXT,
-  title TEXT NOT NULL,
-  body_text TEXT,
-  image_url TEXT,
-  cta_text TEXT DEFAULT 'Pesan Sekarang',
-  bg_theme TEXT DEFAULT 'navy',
-  sort_order INT DEFAULT 1,
-  is_published BOOLEAN DEFAULT TRUE
-);</textarea>
+      <!-- RIGHT COLUMN: LIVE PREVIEW ANDROID / MOBILE FRAME (4 COLS ON XL) -->
+      <aside id="desktop-preview-col" class="hidden xl:block xl:col-span-4 sticky top-20">
+        <div class="bg-slate-900 rounded-[36px] p-3 shadow-2xl border-4 border-slate-800 max-w-[390px] mx-auto">
+          <div class="w-24 h-1.5 bg-slate-700 rounded-full mx-auto mb-2"></div>
+          <div id="preview-frame-desktop" class="bg-slate-50 rounded-[26px] overflow-hidden h-[720px] flex flex-col"></div>
         </div>
-      </section>
+      </aside>
 
-    </main>
+    </div>
 
-    <!-- ======================================================================
-         RIGHT COLUMN: LIVE PREVIEW ANDROID / MOBILE FRAME (4 COLS ON XL)
-         ====================================================================== -->
-    <aside id="desktop-preview-col" class="hidden xl:block xl:col-span-4 sticky top-20">
-      <div class="bg-slate-900 rounded-[36px] p-3 shadow-2xl border-4 border-slate-800 max-w-[390px] mx-auto">
-        <!-- Phone Speaker Notch -->
-        <div class="w-24 h-1.5 bg-slate-700 rounded-full mx-auto mb-2"></div>
-
-        <!-- Mobile Screen Mount Target -->
-        <div id="preview-frame-desktop" class="bg-slate-50 rounded-[26px] overflow-hidden h-[720px] flex flex-col">
-          <!-- Rendered by renderAndroidPreview() -->
+    <!-- MODAL LIVE PREVIEW FOR MOBILE / TABLET (< XL SCREENS) -->
+    <div id="preview-modal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs hidden items-center justify-center p-3">
+      <div class="bg-slate-900 rounded-[34px] p-3 w-full max-w-[395px] border-4 border-slate-700 shadow-2xl flex flex-col max-h-[92vh]">
+        <div class="flex items-center justify-between px-3 py-1.5 text-white text-xs">
+          <span class="font-bold flex items-center gap-1.5 text-amber-300">
+            <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
+            Live Preview Aplikasi Android
+          </span>
+          <button onclick="closePreviewModal()" class="p-1 rounded-full bg-white/10 hover:bg-white/20">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
         </div>
-      </div>
-    </aside>
-
-  </div>
-
-  <!-- ======================================================================
-       MODAL LIVE PREVIEW FOR MOBILE / TABLET (< XL SCREENS)
-       ====================================================================== -->
-  <div id="preview-modal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs hidden items-center justify-center p-3">
-    <div class="bg-slate-900 rounded-[34px] p-3 w-full max-w-[395px] border-4 border-slate-700 shadow-2xl flex flex-col max-h-[92vh]">
-      <div class="flex items-center justify-between px-3 py-1.5 text-white text-xs">
-        <span class="font-bold flex items-center gap-1.5 text-amber-300">
-          <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
-          Live Preview Aplikasi Android
-        </span>
-        <button onclick="closePreviewModal()" class="p-1 rounded-full bg-white/10 hover:bg-white/20">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
-      </div>
-      <div id="preview-frame-modal" class="bg-slate-50 rounded-[24px] overflow-hidden flex-1 flex flex-col min-h-[540px]">
-        <!-- Rendered by renderAndroidPreview() -->
+        <div id="preview-frame-modal" class="bg-slate-50 rounded-[24px] overflow-hidden flex-1 flex flex-col min-h-[540px]"></div>
       </div>
     </div>
-  </div>
 
-  <!-- ======================================================================
-       MODAL TAMBAH / EDIT ORDER & MEMBER
-       ====================================================================== -->
-  <div id="member-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs hidden items-center justify-center p-4">
-    <div class="bg-white w-full max-w-md rounded-3xl p-5 shadow-2xl space-y-3.5">
-      <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
-        <h3 id="member-modal-title" class="text-sm font-extrabold text-[#0F2557]">Tambah Data Order / Member</h3>
-        <button onclick="closeMemberFormModal()" class="p-1.5 rounded-full bg-slate-100 text-slate-500">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
-      </div>
-
-      <form onsubmit="handleSaveMemberForm(event)" class="space-y-3">
-        <input type="hidden" id="edit-member-id" />
-
-        <div>
-          <label class="text-[11px] font-bold text-slate-700 block mb-1">Nama Pelanggan / Member *</label>
-          <input type="text" id="m-form-name" required placeholder="Nama lengkap atau unit properti" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs font-semibold" />
+    <!-- MODAL TAMBAH / EDIT ORDER & MEMBER -->
+    <div id="member-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs hidden items-center justify-center p-4">
+      <div class="bg-white w-full max-w-md rounded-3xl p-5 shadow-2xl space-y-3.5">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+          <h3 id="member-modal-title" class="text-sm font-extrabold text-[#0F2557]">Tambah Data Order / Member</h3>
+          <button onclick="closeMemberFormModal()" class="p-1.5 rounded-full bg-slate-100 text-slate-500">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
         </div>
 
-        <div class="grid grid-cols-2 gap-2.5">
+        <form onsubmit="handleSaveMemberForm(event)" class="space-y-3">
+          <input type="hidden" id="edit-member-id" />
+
           <div>
-            <label class="text-[11px] font-bold text-slate-700 block mb-1">No. WhatsApp *</label>
-            <input type="text" id="m-form-phone" required placeholder="0812..." class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs" />
+            <label class="text-[11px] font-bold text-slate-700 block mb-1">Nama Pelanggan / Member *</label>
+            <input type="text" id="m-form-name" required placeholder="Nama lengkap atau unit properti" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs font-semibold" />
           </div>
-          <div>
-            <label class="text-[11px] font-bold text-slate-700 block mb-1">Email *</label>
-            <input type="email" id="m-form-email" required placeholder="pelanggan@email.com" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs" />
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="text-[11px] font-bold text-slate-700 block mb-1">No. WhatsApp *</label>
+              <input type="text" id="m-form-phone" required placeholder="0812..." class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs" />
+            </div>
+            <div>
+              <label class="text-[11px] font-bold text-slate-700 block mb-1">Email *</label>
+              <input type="email" id="m-form-email" required placeholder="pelanggan@email.com" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs" />
+            </div>
           </div>
-        </div>
 
-        <div>
-          <label class="text-[11px] font-bold text-slate-700 block mb-1">Layanan Pilihan *</label>
-          <select id="m-form-program" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs bg-white font-semibold">
-            <option value="Angkasya Care - Laundry Kiloan & Express">Angkasya Care - Laundry Kiloan & Express</option>
-            <option value="Angkasya Care - Cuci Sepatu, Tas & Bedcover">Angkasya Care - Cuci Sepatu, Tas & Bedcover</option>
-            <option value="Abadi Facility - Cleaning & House Care Sukabumi">Abadi Facility - Cleaning & House Care Sukabumi</option>
-            <option value="Abadi Facility - Maintenance Properti & Kantor">Abadi Facility - Maintenance Properti & Kantor</option>
-          </select>
-        </div>
-
-        <div class="grid grid-cols-2 gap-2.5">
           <div>
-            <label class="text-[11px] font-bold text-slate-700 block mb-1">Status Layanan</label>
-            <select id="m-form-status" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs bg-white font-bold">
-              <option value="Menunggu Verifikasi">Menunggu Verifikasi</option>
-              <option value="Pickup / Jadwal Crew">Pickup / Jadwal Crew</option>
-              <option value="Sedang Diproses">Sedang Diproses</option>
-              <option value="QC & Siap Antar">QC & Siap Antar</option>
-              <option value="Selesai">Selesai</option>
+            <label class="text-[11px] font-bold text-slate-700 block mb-1">Layanan Pilihan *</label>
+            <select id="m-form-program" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs bg-white font-semibold">
+              <option value="Angkasya Care - Laundry Kiloan & Express">Angkasya Care - Laundry Kiloan & Express</option>
+              <option value="Angkasya Care - Cuci Sepatu, Tas & Bedcover">Angkasya Care - Cuci Sepatu, Tas & Bedcover</option>
+              <option value="Abadi Facility - Cleaning & House Care Sukabumi">Abadi Facility - Cleaning & House Care Sukabumi</option>
+              <option value="Abadi Facility - Maintenance Properti & Kantor">Abadi Facility - Maintenance Properti & Kantor</option>
             </select>
           </div>
-          <div>
-            <label class="text-[11px] font-bold text-slate-700 block mb-1">Progres Pengerjaan (%)</label>
-            <input type="number" id="m-form-progress" min="0" max="100" value="20" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs font-bold" />
-          </div>
-        </div>
 
-        <button type="submit" class="w-full py-2.5 bg-[#0F2557] hover:bg-blue-950 text-white text-xs font-extrabold rounded-xl shadow">
-          Simpan Data Order / Member
-        </button>
-      </form>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="text-[11px] font-bold text-slate-700 block mb-1">Status Layanan</label>
+              <select id="m-form-status" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs bg-white font-bold">
+                <option value="Menunggu Verifikasi">Menunggu Verifikasi</option>
+                <option value="Pickup / Jadwal Crew">Pickup / Jadwal Crew</option>
+                <option value="Sedang Diproses">Sedang Diproses</option>
+                <option value="QC & Siap Antar">QC & Siap Antar</option>
+                <option value="Selesai">Selesai</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-[11px] font-bold text-slate-700 block mb-1">Progres Pengerjaan (%)</label>
+              <input type="number" id="m-form-progress" min="0" max="100" value="20" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs font-bold" />
+            </div>
+          </div>
+
+          <button type="submit" class="w-full py-2.5 bg-[#0F2557] hover:bg-blue-950 text-white text-xs font-extrabold rounded-xl shadow">
+            Simpan Data Order / Member
+          </button>
+        </form>
+      </div>
     </div>
+
   </div>
 
   <!-- ======================================================================
-       JAVASCRIPT: SUPABASE CLIENT, CMS STATE & LIVE ANDROID PREVIEW
+       JAVASCRIPT: STRICT AUTH GATE (hpi@gmail.com), SUPABASE & CMS STATE
        ====================================================================== -->
   <script>
-    // ======================================================================
-    // 1. KONFIGURASI DEFAULT SUPABASE (NORMALISASI OTOMATIS TANPA /rest/v1/)
-    // ======================================================================
+    const ALLOWED_SUPER_ADMIN_EMAIL = "hpi@gmail.com";
+    const SESSION_STORAGE_KEY = "abm_superadmin_session_v1";
+
     const RAW_DEFAULT_SB_URL = "https://xwouwfxsxkpqiveixqqq.supabase.co/rest/v1/";
     const DEFAULT_SB_KEY = "sb_publishable_Crr0K7NB9GnMAftGsz2Sqw_sTlpDkwx";
 
@@ -642,11 +709,16 @@ CREATE TABLE IF NOT EXISTS public.landing_sections (
     sbConfig.url = normalizeSupabaseUrl(sbConfig.url || RAW_DEFAULT_SB_URL);
 
     let supabaseClient = null;
-    let isSupabaseConnected = false;
+    let isAuthenticatedAdmin = false;
+    let activeAdminEmail = "";
 
-    // ======================================================================
-    // 2. LOGO BAWAAN PT ANGKASYA BANGKIT MANDIRI (ANGKASYA CARE & ABADI)
-    // ======================================================================
+    function buildSupabaseClient() {
+      const url = normalizeSupabaseUrl(sbConfig.url);
+      const key = (sbConfig.anonKey || "").trim();
+      if (!url || !key || !window.supabase) return null;
+      return window.supabase.createClient(url, key);
+    }
+
     function getBrandLogoHTML(customUrl, sizeClass = "w-11 h-11") {
       if (customUrl && customUrl.trim() !== "") {
         return `<img src="${customUrl}" alt="Logo PT Angkasya Bangkit Mandiri" class="${sizeClass} rounded-full object-cover border-2 border-[#0F2557] bg-white shadow-2xs" onerror="this.onerror=null;this.src='https://placehold.co/120x120/0F2557/FFFFFF?text=ABM'" />`;
@@ -674,9 +746,6 @@ CREATE TABLE IF NOT EXISTS public.landing_sections (
       `;
     }
 
-    // ======================================================================
-    // 3. DATA AWAL (PT ANGKASYA BANGKIT MANDIRI • ANGKASYA CARE & ABADI)
-    // ======================================================================
     const DEFAULT_CMS = {
       company_name: "PT Angkasya Bangkit Mandiri",
       badge_code: "ABM • SUKABUMI",
@@ -775,11 +844,144 @@ CREATE TABLE IF NOT EXISTS public.landing_sections (
     let membersData = JSON.parse(localStorage.getItem("abm_members_data_v1")) || [...DEFAULT_MEMBERS_DATA];
 
     let activeAdminTab = "members";
-    let previewTab = "home"; // 'home' | 'member'
+    let previewTab = "home";
 
-    // ======================================================================
-    // 4. NOTIFIKASI & PERSISTENCE
-    // ======================================================================
+    function showLoginError(msg) {
+      const box = document.getElementById("login-error-box");
+      const text = document.getElementById("login-error-text");
+      text.textContent = msg;
+      box.classList.remove("hidden");
+    }
+
+    function hideLoginError() {
+      document.getElementById("login-error-box").classList.add("hidden");
+    }
+
+    function togglePasswordVisibility() {
+      const inp = document.getElementById("login-password");
+      const icon = document.getElementById("login-eye-icon");
+      if (inp.type === "password") {
+        inp.type = "text";
+        icon.setAttribute("data-lucide", "eye-off");
+      } else {
+        inp.type = "password";
+        icon.setAttribute("data-lucide", "eye");
+      }
+      lucide.createIcons();
+    }
+
+    function toggleGateSupabasePanel() {
+      document.getElementById("gate-supabase-panel").classList.toggle("hidden");
+    }
+
+    function saveGateSupabaseConfig() {
+      const rawUrl = document.getElementById("gate-sb-url").value;
+      const rawKey = document.getElementById("gate-sb-key").value;
+      sbConfig = {
+        url: normalizeSupabaseUrl(rawUrl),
+        anonKey: rawKey.trim()
+      };
+      localStorage.setItem("abm_admin_sb_config_v1", JSON.stringify(sbConfig));
+      document.getElementById("gate-sb-url").value = sbConfig.url;
+      showToast("Konfigurasi Supabase disimpan.");
+    }
+
+    function applyAuthGateState(authenticated, email = "") {
+      const cleanEmail = (email || "").trim().toLowerCase();
+      isAuthenticatedAdmin = Boolean(authenticated && cleanEmail === ALLOWED_SUPER_ADMIN_EMAIL);
+      activeAdminEmail = isAuthenticatedAdmin ? ALLOWED_SUPER_ADMIN_EMAIL : "";
+
+      const gateEl = document.getElementById("login-gate");
+      const appEl = document.getElementById("protected-admin-app");
+
+      if (isAuthenticatedAdmin) {
+        gateEl.classList.add("hidden");
+        appEl.classList.remove("hidden");
+        document.getElementById("active-admin-email").textContent = activeAdminEmail;
+        renderAllViews();
+      } else {
+        appEl.classList.add("hidden");
+        gateEl.classList.remove("hidden");
+        document.getElementById("gate-logo").innerHTML = getBrandLogoHTML(cmsSettings.logo_url, "w-12 h-12");
+        lucide.createIcons();
+      }
+    }
+
+    async function handleSuperAdminLogin(e) {
+      e.preventDefault();
+      hideLoginError();
+
+      const emailInput = document.getElementById("login-email").value.trim().toLowerCase();
+      const passwordInput = document.getElementById("login-password").value;
+
+      if (emailInput !== ALLOWED_SUPER_ADMIN_EMAIL) {
+        showLoginError(`Akses ditolak! Hanya email ${ALLOWED_SUPER_ADMIN_EMAIL} yang terdaftar sebagai Super Admin.`);
+        return;
+      }
+
+      if (!passwordInput || passwordInput.trim().length < 4) {
+        showLoginError("Masukkan password Super Admin terlebih dahulu.");
+        return;
+      }
+
+      const btn = document.getElementById("btn-login-submit");
+      btn.disabled = true;
+      btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>Memverifikasi...</span>`;
+      lucide.createIcons();
+
+      supabaseClient = buildSupabaseClient();
+      let loginOk = false;
+
+      if (supabaseClient && supabaseClient.auth) {
+        try {
+          const { data, error } = await supabaseClient.auth.signInWithPassword({
+            email: emailInput,
+            password: passwordInput
+          });
+          if (!error && data && data.user && (data.user.email || "").toLowerCase() === ALLOWED_SUPER_ADMIN_EMAIL) {
+            loginOk = true;
+          }
+        } catch (_) {}
+      }
+
+      if (!loginOk) {
+        const savedPass = localStorage.getItem("abm_superadmin_pass_v1") || "admin123";
+        if (passwordInput === savedPass) {
+          loginOk = true;
+        }
+      }
+
+      btn.disabled = false;
+      btn.innerHTML = `<i data-lucide="log-in" class="w-4 h-4"></i><span>Login & Buka Dashboard</span>`;
+
+      if (!loginOk) {
+        showLoginError("Email atau password Super Admin tidak sesuai.");
+        lucide.createIcons();
+        return;
+      }
+
+      sessionStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify({
+        email: ALLOWED_SUPER_ADMIN_EMAIL,
+        loggedInAt: Date.now()
+      }));
+
+      document.getElementById("login-password").value = "";
+      applyAuthGateState(true, ALLOWED_SUPER_ADMIN_EMAIL);
+      showToast(`Login berhasil sebagai ${ALLOWED_SUPER_ADMIN_EMAIL}`);
+      saveSupabaseConfigAndTest();
+    }
+
+    async function handleSuperAdminLogout() {
+      sessionStorage.removeItem(SESSION_STORAGE_KEY);
+      if (supabaseClient && supabaseClient.auth) {
+        try {
+          await supabaseClient.auth.signOut();
+        } catch (_) {}
+      }
+      applyAuthGateState(false, "");
+      showToast("Anda telah keluar dari dashboard Super Admin.");
+    }
+
     function showToast(message, type = "success") {
       const wrapper = document.getElementById("toast-wrapper");
       const card = document.getElementById("toast-card");
@@ -802,6 +1004,7 @@ CREATE TABLE IF NOT EXISTS public.landing_sections (
     }
 
     function persistLocal() {
+      if (!isAuthenticatedAdmin) return;
       localStorage.setItem("abm_cms_settings_v1", JSON.stringify(cmsSettings));
       localStorage.setItem("abm_gallery_items_v1", JSON.stringify(galleryItems));
       localStorage.setItem("abm_landing_sections_v1", JSON.stringify(landingSections));
@@ -809,18 +1012,8 @@ CREATE TABLE IF NOT EXISTS public.landing_sections (
       renderAllViews();
     }
 
-    // ======================================================================
-    // 5. INTEGRASI SUPABASE (TEST KONEKSI & SINKRONISASI DENGAN FALLBACK AMAN)
-    // ======================================================================
-    function buildSupabaseClient() {
-      const url = normalizeSupabaseUrl(sbConfig.url);
-      const key = (sbConfig.anonKey || "").trim();
-      if (!url || !key || !window.supabase) return null;
-      return window.supabase.createClient(url, key);
-    }
-
     function updateConnectionUI(connected, statusLabel, detailText) {
-      isSupabaseConnected = connected;
+      if (!isAuthenticatedAdmin) return;
       const pill = document.getElementById("header-conn-pill");
       const dot = document.getElementById("header-conn-dot");
       const label = document.getElementById("header-conn-label");
@@ -843,6 +1036,7 @@ CREATE TABLE IF NOT EXISTS public.landing_sections (
     }
 
     async function saveSupabaseConfigAndTest() {
+      if (!isAuthenticatedAdmin) return;
       const rawUrl = document.getElementById("sb-url-input").value;
       const rawKey = document.getElementById("sb-key-input").value;
       const normalizedUrl = normalizeSupabaseUrl(rawUrl);
@@ -858,7 +1052,6 @@ CREATE TABLE IF NOT EXISTS public.landing_sections (
       supabaseClient = buildSupabaseClient();
       if (!supabaseClient) {
         updateConnectionUI(false, "Konfigurasi Kosong", "URL atau Key belum valid. Menggunakan penyimpanan lokal (localStorage).");
-        showToast("URL atau Key Supabase belum lengkap.", "error");
         return;
       }
 
@@ -874,9 +1067,8 @@ CREATE TABLE IF NOT EXISTS public.landing_sections (
           updateConnectionUI(
             false,
             "Fallback LocalStorage",
-            `Endpoint terjangkau (${normalizedUrl}), namun query tabel orders_members mengembalikan pesan: ${error.message}. Aplikasi tetap berjalan lancar menggunakan penyimpanan lokal.`
+            `Endpoint terjangkau (${normalizedUrl}), namun query tabel orders_members mengembalikan: ${error.message}. Menggunakan penyimpanan lokal.`
           );
-          showToast("Terhubung ke endpoint; tabel/RLS pakai fallback lokal.", "warn");
           return;
         }
 
@@ -891,22 +1083,21 @@ CREATE TABLE IF NOT EXISTS public.landing_sections (
           `Koneksi berhasil ke ${normalizedUrl}. Memuat ${membersData.length} data order/member.`
         );
         renderAllViews();
-        showToast("Koneksi Supabase berhasil & data tersinkron!");
       } catch (err) {
         updateConnectionUI(
           false,
           "Mode Lokal Aktif",
           `Gagal menjangkau server Supabase (${err.message || err}). Menggunakan localStorage sebagai fallback aman.`
         );
-        showToast("Mode lokal aktif (fallback aman).", "warn");
       }
     }
 
     async function syncAllToSupabase() {
+      if (!isAuthenticatedAdmin) return;
       supabaseClient = buildSupabaseClient();
       if (!supabaseClient) {
         persistLocal();
-        showToast("Tersimpan di localStorage (Supabase belum dikonfigurasi).", "warn");
+        showToast("Tersimpan di localStorage.", "warn");
         return;
       }
 
@@ -921,34 +1112,23 @@ CREATE TABLE IF NOT EXISTS public.landing_sections (
 
         if (errSettings) {
           persistLocal();
-          updateConnectionUI(
-            false,
-            "Tersimpan Lokal",
-            `Data tersimpan di localStorage. Catatan Supabase: ${errSettings.message}`
-          );
-          showToast("Tersimpan lokal (cek tabel/RLS di Supabase).", "warn");
+          updateConnectionUI(false, "Tersimpan Lokal", `Tersimpan di localStorage. Catatan Supabase: ${errSettings.message}`);
+          showToast("Tersimpan lokal (cek tabel/RLS Supabase).", "warn");
           return;
         }
 
         persistLocal();
-        updateConnectionUI(
-          true,
-          "Tersinkron ke Supabase",
-          `Sinkronisasi sukses ke ${sbConfig.url} pada ${new Date().toLocaleTimeString("id-ID")}.`
-        );
+        updateConnectionUI(true, "Tersinkron ke Supabase", `Sinkronisasi sukses ke ${sbConfig.url} pada ${new Date().toLocaleTimeString("id-ID")}.`);
         showToast("Semua perubahan berhasil disinkronkan!");
       } catch (err) {
         persistLocal();
-        updateConnectionUI(false, "Fallback Lokal", `Sinkronisasi cloud tertunda (${err.message}). Data aman di browser.`);
+        updateConnectionUI(false, "Fallback Lokal", `Sinkronisasi tertunda (${err.message}). Data aman di browser.`);
         showToast("Data disimpan di penyimpanan lokal.", "warn");
       }
     }
 
     async function uploadCurrentLogoToStorage() {
-      if (!cmsSettings.logo_url) {
-        showToast("Pilih atau upload logo terlebih dahulu.", "warn");
-        return;
-      }
+      if (!isAuthenticatedAdmin || !cmsSettings.logo_url) return;
       supabaseClient = buildSupabaseClient();
       if (!supabaseClient || !cmsSettings.logo_url.startsWith("data:")) {
         showToast("Logo sudah aktif di tampilan CMS & Preview.", "success");
@@ -964,24 +1144,22 @@ CREATE TABLE IF NOT EXISTS public.landing_sections (
           .upload(fileName, blob, { upsert: true });
 
         if (error) {
-          showToast("Upload storage gagal/bucket belum aktif; logo tetap tersimpan lokal.", "warn");
+          showToast("Upload storage belum aktif; logo tetap tersimpan lokal.", "warn");
           return;
         }
         const { data: pubData } = supabaseClient.storage.from("abm-media").getPublicUrl(fileName);
         if (pubData && pubData.publicUrl) {
           cmsSettings.logo_url = pubData.publicUrl;
           persistLocal();
-          showToast("Logo berhasil diunggah ke Supabase Storage (abm-media)!");
+          showToast("Logo berhasil diunggah ke abm-media!");
         }
-      } catch (e) {
+      } catch (_) {
         showToast("Logo tetap tersimpan di lokal.", "warn");
       }
     }
 
-    // ======================================================================
-    // 6. TAB SWITCHING & RENDERERS
-    // ======================================================================
     function switchAdminTab(tabName) {
+      if (!isAuthenticatedAdmin) return;
       activeAdminTab = tabName;
       const tabs = ["members", "cms", "sections", "supabase"];
       tabs.forEach(t => {
@@ -997,6 +1175,7 @@ CREATE TABLE IF NOT EXISTS public.landing_sections (
     }
 
     function renderMembersStatsAndTable() {
+      if (!isAuthenticatedAdmin) return;
       const total = membersData.length;
       const pending = membersData.filter(m => m.status === "Menunggu Verifikasi").length;
       const training = membersData.filter(m => ["Pickup / Jadwal Crew", "Sedang Diproses", "QC & Siap Antar"].includes(m.status)).length;
@@ -1073,6 +1252,7 @@ CREATE TABLE IF NOT EXISTS public.landing_sections (
     }
 
     function openMemberFormModal(memberId) {
+      if (!isAuthenticatedAdmin) return;
       const modal = document.getElementById("member-modal");
       const title = document.getElementById("member-modal-title");
       modal.classList.remove("hidden");
@@ -1110,6 +1290,7 @@ CREATE TABLE IF NOT EXISTS public.landing_sections (
 
     async function handleSaveMemberForm(e) {
       e.preventDefault();
+      if (!isAuthenticatedAdmin) return;
       const editId = document.getElementById("edit-member-id").value;
       const fullName = document.getElementById("m-form-name").value.trim();
       const whatsapp = document.getElementById("m-form-phone").value.trim();
@@ -1168,6 +1349,7 @@ CREATE TABLE IF NOT EXISTS public.landing_sections (
     }
 
     async function updateMemberStatus(id, newStatus) {
+      if (!isAuthenticatedAdmin) return;
       membersData = membersData.map(m => m.id === id ? { ...m, status: newStatus } : m);
       persistLocal();
 
@@ -1181,6 +1363,7 @@ CREATE TABLE IF NOT EXISTS public.landing_sections (
     }
 
     async function deleteMemberRecord(id) {
+      if (!isAuthenticatedAdmin) return;
       const target = membersData.find(m => m.id === id);
       membersData = membersData.filter(m => m.id !== id);
       persistLocal();
@@ -1194,10 +1377,8 @@ CREATE TABLE IF NOT EXISTS public.landing_sections (
       showToast(`Data ${target ? target.full_name : ""} dihapus.`);
     }
 
-    // ======================================================================
-    // 7. CMS BRANDING, HERO, GALERI & SECTION BARU
-    // ======================================================================
     function syncCmsInputsFromState() {
+      if (!isAuthenticatedAdmin) return;
       document.getElementById("cms-logo-preview").innerHTML = getBrandLogoHTML(cmsSettings.logo_url, "w-20 h-20");
       document.getElementById("cms-logo-url-input").value = cmsSettings.logo_url || "";
       document.getElementById("cms-hero-preview").src = cmsSettings.hero_image_url || "";
@@ -1264,6 +1445,7 @@ CREATE TABLE IF NOT EXISTS public.landing_sections (
     }
 
     function liveUpdateCmsField(key, value) {
+      if (!isAuthenticatedAdmin) return;
       cmsSettings[key] = value;
       localStorage.setItem("abm_cms_settings_v1", JSON.stringify(cmsSettings));
       if (key === "hero_image_url") {
@@ -1273,11 +1455,13 @@ CREATE TABLE IF NOT EXISTS public.landing_sections (
     }
 
     function saveCmsSettings() {
+      if (!isAuthenticatedAdmin) return;
       persistLocal();
       showToast("Pengaturan branding & landing page tersimpan!");
     }
 
     function handleMediaFileInput(event, targetType, itemId = null) {
+      if (!isAuthenticatedAdmin) return;
       const file = event.target.files?.[0];
       if (!file) return;
       const reader = new FileReader();
@@ -1299,6 +1483,7 @@ CREATE TABLE IF NOT EXISTS public.landing_sections (
     }
 
     function applyLogoUrl() {
+      if (!isAuthenticatedAdmin) return;
       const url = document.getElementById("cms-logo-url-input").value.trim();
       cmsSettings.logo_url = url;
       persistLocal();
@@ -1306,12 +1491,14 @@ CREATE TABLE IF NOT EXISTS public.landing_sections (
     }
 
     function resetLogoToDefault() {
+      if (!isAuthenticatedAdmin) return;
       cmsSettings.logo_url = "";
       persistLocal();
       showToast("Logo dikembalikan ke SVG PT Angkasya Bangkit Mandiri.");
     }
 
     function addGalleryItem() {
+      if (!isAuthenticatedAdmin) return;
       galleryItems.push({
         id: `gal-${Date.now()}`,
         title: "Dokumentasi Layanan Sukabumi",
@@ -1325,17 +1512,20 @@ CREATE TABLE IF NOT EXISTS public.landing_sections (
     }
 
     function updateGalleryField(id, field, val) {
+      if (!isAuthenticatedAdmin) return;
       galleryItems = galleryItems.map(g => g.id === id ? { ...g, [field]: val } : g);
       persistLocal();
     }
 
     function deleteGalleryItem(id) {
+      if (!isAuthenticatedAdmin) return;
       galleryItems = galleryItems.filter(g => g.id !== id);
       persistLocal();
       showToast("Foto galeri dihapus.");
     }
 
     function handleNewSectionFileUpload(event) {
+      if (!isAuthenticatedAdmin) return;
       const file = event.target.files?.[0];
       if (!file) return;
       const reader = new FileReader();
@@ -1348,6 +1538,7 @@ CREATE TABLE IF NOT EXISTS public.landing_sections (
 
     function handleCreateLandingSection(e) {
       e.preventDefault();
+      if (!isAuthenticatedAdmin) return;
       const title = document.getElementById("sec-title").value.trim();
       const rawSlug = document.getElementById("sec-slug").value.trim().toLowerCase().replace(/[^a-z0-9-]+/g, "-");
       const badgeText = document.getElementById("sec-badge").value.trim() || "LAYANAN UNGGULAN";
@@ -1382,26 +1573,26 @@ CREATE TABLE IF NOT EXISTS public.landing_sections (
     }
 
     function toggleSectionPublish(id) {
+      if (!isAuthenticatedAdmin) return;
       landingSections = landingSections.map(s => s.id === id ? { ...s, is_published: !s.is_published } : s);
       persistLocal();
       showToast("Status publikasi section diperbarui.");
     }
 
     function deleteLandingSection(id) {
+      if (!isAuthenticatedAdmin) return;
       landingSections = landingSections.filter(s => s.id !== id);
       persistLocal();
       showToast("Section dihapus.");
     }
 
-    // ======================================================================
-    // 8. LIVE PREVIEW ANDROID / MOBILE FRAME RENDERER
-    // ======================================================================
     function setPreviewTab(tab) {
       previewTab = tab;
       renderAndroidPreview();
     }
 
     function renderAndroidPreview() {
+      if (!isAuthenticatedAdmin) return;
       const publishedSections = landingSections
         .filter(s => s.is_published)
         .sort((a, b) => (a.sort_order || 1) - (b.sort_order || 1));
@@ -1414,13 +1605,11 @@ CREATE TABLE IF NOT EXISTS public.landing_sections (
       };
 
       const html = `
-        <!-- Android Top Status Bar -->
         <div class="bg-[#0F2557] text-white/90 px-3.5 py-1 text-[10px] flex justify-between items-center shrink-0">
           <span class="font-semibold truncate">${cmsSettings.company_name}</span>
           <span>5G • 100%</span>
         </div>
 
-        <!-- Mobile App Header -->
         <div class="bg-white border-b border-slate-200 px-3 py-2 flex items-center justify-between shrink-0">
           <div class="flex items-center gap-2 min-w-0">
             ${getBrandLogoHTML(cmsSettings.logo_url, "w-9 h-9")}
@@ -1435,10 +1624,8 @@ CREATE TABLE IF NOT EXISTS public.landing_sections (
           </div>
         </div>
 
-        <!-- Scrollable Mobile Content -->
         <div class="flex-1 overflow-y-auto p-3 space-y-4">
           ${previewTab === "home" ? `
-            <!-- Hero Preview -->
             <div class="rounded-2xl bg-gradient-to-br from-[#0F2557] via-[#173679] to-[#0A193D] text-white p-3.5 shadow-sm grid-dot-pattern space-y-2.5">
               <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/15 text-amber-300 text-[9px] font-bold">
                 ${cmsSettings.hero_badge}
@@ -1462,7 +1649,6 @@ CREATE TABLE IF NOT EXISTS public.landing_sections (
               </div>
             </div>
 
-            <!-- Custom Sections Preview -->
             ${publishedSections.map(sec => `
               <div class="rounded-2xl border overflow-hidden shadow-2xs ${themeClasses[sec.bg_theme] || themeClasses.navy}">
                 ${sec.image_url ? `<img src="${sec.image_url}" alt="${sec.title}" class="w-full h-24 object-cover" onerror="this.style.display='none'" />` : ""}
@@ -1477,7 +1663,6 @@ CREATE TABLE IF NOT EXISTS public.landing_sections (
               </div>
             `).join("")}
 
-            <!-- Gallery Preview -->
             <div class="space-y-1.5">
               <div class="text-[11px] font-extrabold text-[#0F2557]">Galeri Layanan & Operasional</div>
               <div class="grid grid-cols-2 gap-2">
@@ -1490,7 +1675,6 @@ CREATE TABLE IF NOT EXISTS public.landing_sections (
               </div>
             </div>
           ` : `
-            <!-- Order & Member Preview inside Phone -->
             <div class="space-y-2">
               <div class="text-xs font-extrabold text-[#0F2557]">Daftar Order & Member Aktif (${membersData.length})</div>
               ${membersData.map(m => `
@@ -1507,7 +1691,6 @@ CREATE TABLE IF NOT EXISTS public.landing_sections (
           `}
         </div>
 
-        <!-- Mobile Bottom Nav -->
         <div class="bg-white border-t border-slate-200 px-3 py-1.5 flex items-center justify-around shrink-0">
           <button onclick="setPreviewTab('home')" class="flex flex-col items-center text-[10px] font-bold ${previewTab === 'home' ? 'text-[#0F2557]' : 'text-slate-400'}">
             <i data-lucide="home" class="w-4 h-4"></i>
@@ -1528,6 +1711,7 @@ CREATE TABLE IF NOT EXISTS public.landing_sections (
     }
 
     function openPreviewModal() {
+      if (!isAuthenticatedAdmin) return;
       const modal = document.getElementById("preview-modal");
       modal.classList.remove("hidden");
       modal.classList.add("flex");
@@ -1541,8 +1725,10 @@ CREATE TABLE IF NOT EXISTS public.landing_sections (
     }
 
     function exportJsonBackup() {
+      if (!isAuthenticatedAdmin) return;
       const payload = {
         exported_at: new Date().toISOString(),
+        admin_email: ALLOWED_SUPER_ADMIN_EMAIL,
         supabase_config: { url: sbConfig.url },
         site_settings: cmsSettings,
         gallery_items: galleryItems,
@@ -1560,16 +1746,15 @@ CREATE TABLE IF NOT EXISTS public.landing_sections (
     }
 
     function copySqlHelper() {
+      if (!isAuthenticatedAdmin) return;
       const el = document.getElementById("sql-helper-code");
       el.select();
       document.execCommand("copy");
       showToast("SQL Helper berhasil disalin ke clipboard!");
     }
 
-    // ======================================================================
-    // 9. MASTER RENDER & INITIALIZATION
-    // ======================================================================
     function renderAllViews() {
+      if (!isAuthenticatedAdmin) return;
       document.getElementById("admin-header-logo").innerHTML = getBrandLogoHTML(cmsSettings.logo_url, "w-11 h-11");
       renderMembersStatsAndTable();
       syncCmsInputsFromState();
@@ -1578,11 +1763,19 @@ CREATE TABLE IF NOT EXISTS public.landing_sections (
     }
 
     window.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("gate-sb-url").value = sbConfig.url;
+      document.getElementById("gate-sb-key").value = sbConfig.anonKey;
       document.getElementById("sb-url-input").value = sbConfig.url;
       document.getElementById("sb-key-input").value = sbConfig.anonKey;
       document.getElementById("sb-normalized-preview").textContent = `Base URL Aktif: ${sbConfig.url}`;
-      renderAllViews();
-      saveSupabaseConfigAndTest();
+
+      const savedSession = JSON.parse(sessionStorage.getItem(SESSION_STORAGE_KEY) || "null");
+      if (savedSession && (savedSession.email || "").toLowerCase() === ALLOWED_SUPER_ADMIN_EMAIL) {
+        applyAuthGateState(true, ALLOWED_SUPER_ADMIN_EMAIL);
+        saveSupabaseConfigAndTest();
+      } else {
+        applyAuthGateState(false, "");
+      }
     });
   </script>
 </body>
