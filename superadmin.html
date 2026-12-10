@@ -3,13 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PT Angkasya Bangkit Mandiri — Portal Super Admin, Angkasya Care & Abadi Facility</title>
+  <title>Super Admin — PT Angkasya Bangkit Mandiri (Angkasya Care & Abadi Facility)</title>
+
+  <!-- Tailwind CSS v3 CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons CDN -->
   <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Supabase JS v2 CDN -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
   <script>
     tailwind.config = {
       theme: {
@@ -19,271 +28,516 @@
             mono: ['"JetBrains Mono"', 'monospace'],
           },
           colors: {
-            brand: {
-              navy: '#0F2557',
-              red: '#D9232E',
-              gold: '#F59E0B',
-              surface: '#F4F6FA',
-            }
+            brandNavy: '#0F2557',
+            brandCrimson: '#D9232E',
+            brandSky: '#0EA5E9',
+            brandGold: '#F59E0B',
           }
         }
       }
     };
   </script>
+
   <style>
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #f1f5f9; }
-    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    .grid-dot-pattern {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
   </style>
 </head>
-<body class="bg-slate-950 text-slate-800 font-sans antialiased selection:bg-brand-navy selection:text-white min-h-screen">
+<body class="bg-slate-100 text-slate-800 font-sans antialiased min-h-screen selection:bg-sky-500 selection:text-white">
 
-  <!-- GLOBAL TOAST -->
-  <div id="toast-box" class="fixed top-4 right-4 z-[95] hidden max-w-sm">
-    <div id="toast-inner" class="px-4 py-3 rounded-2xl shadow-2xl text-xs font-bold text-white bg-brand-navy border border-sky-400/40 flex items-center gap-2">
-      <i data-lucide="info" class="w-4 h-4 text-amber-300 shrink-0"></i>
-      <span id="toast-text">Pesan sistem</span>
+  <!-- ======================================================================
+       TOAST NOTIFICATION BANNER
+       ====================================================================== -->
+  <div id="toast-wrapper" class="fixed top-4 right-4 z-[80] max-w-sm w-[calc(100%-2rem)] pointer-events-none hidden">
+    <div id="toast-card" class="px-4 py-3 rounded-2xl shadow-xl border bg-[#0F2557] text-white border-sky-400/40 flex items-center gap-2.5 text-xs font-semibold">
+      <i id="toast-icon" data-lucide="check-circle-2" class="w-4 h-4 text-amber-400 shrink-0"></i>
+      <span id="toast-text">Tersimpan</span>
     </div>
   </div>
 
   <!-- ======================================================================
-       1. HALAMAN LOGIN SUPER ADMIN (TAMPIL PERTAMA KALI SEBELUM DASHBOARD)
+       LOGIN GATE (WAJIB LOGIN SEBELUM AKSES SUPER ADMIN)
+       Email Super Admin yang diizinkan: hpi@gmail.com
        ====================================================================== -->
-  <section id="auth-screen" class="min-h-screen flex items-center justify-center p-4 sm:p-6 bg-gradient-to-br from-[#071126] via-[#0F2557] to-[#16367A]">
+  <div id="login-gate" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-[#0F2557] via-[#132E6B] to-[#08132E] grid-dot-pattern">
     <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden">
-      <div class="bg-brand-navy px-6 py-5 text-white flex items-center gap-3.5">
-        <div class="w-12 h-12 rounded-2xl bg-amber-400/20 border border-amber-300/40 flex items-center justify-center text-amber-300 shrink-0">
-          <i data-lucide="shield-lock" class="w-6 h-6"></i>
-        </div>
-        <div>
-          <span class="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-400/20 text-amber-300">
-            Super Admin • Login Wajib
+      <!-- Gate Top Banner -->
+      <div class="bg-[#0F2557] px-6 py-5 text-white flex items-center gap-3.5 border-b border-white/10">
+        <div id="gate-logo" class="w-12 h-12 shrink-0"></div>
+        <div class="min-w-0">
+          <span class="inline-block px-2 py-0.5 rounded bg-amber-400/20 text-amber-300 font-mono font-bold text-[10px] tracking-wider uppercase">
+            Akses Terkunci • Wajib Login
           </span>
-          <h1 class="text-base font-extrabold mt-1">Login Super Admin PT ABM</h1>
-          <p class="text-[11px] text-slate-300">Angkasya Care & Abadi Facility • Sukabumi</p>
+          <h1 class="text-base font-extrabold leading-tight mt-0.5 truncate">
+            Super Admin PT ABM
+          </h1>
+          <p class="text-[11px] text-slate-300 truncate">
+            Angkasya Care & Abadi Facility • Sukabumi
+          </p>
         </div>
       </div>
 
+      <!-- Gate Login Form -->
       <div class="p-6 space-y-4">
-        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 text-[11px] text-slate-600 leading-relaxed">
-          Masuk menggunakan akun Super Admin <strong class="font-mono text-brand-navy">hpi@gmail.com</strong> untuk mengakses Dashboard Super Admin, Layanan & Order, Crew Lapangan, serta SOP & KPI.
+        <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200 text-[11px] text-amber-950 flex items-start gap-2.5">
+          <i data-lucide="shield-alert" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
+          <div>
+            Dashboard tidak dapat diakses sebelum login. Hanya akun Super Admin <strong class="font-mono">hpi@gmail.com</strong> yang diizinkan masuk.
+          </div>
         </div>
 
-        <form id="login-form" onsubmit="submitLogin(event)" class="space-y-3.5">
+        <form onsubmit="handleSuperAdminLogin(event)" class="space-y-3.5">
           <div>
-            <label for="auth-email" class="block text-xs font-bold text-slate-700 mb-1">Email Super Admin</label>
-            <input
-              type="email"
-              id="auth-email"
-              name="email"
-              value="hpi@gmail.com"
-              required
-              autocomplete="username"
-              placeholder="hpi@gmail.com"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-xs font-semibold text-slate-900 focus:outline-none focus:bg-white focus:border-brand-navy"
-            />
+            <label class="text-xs font-bold text-slate-700 block mb-1">Email Super Admin</label>
+            <div class="relative">
+              <i data-lucide="mail" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input type="email" id="login-email" required value="hpi@gmail.com" placeholder="hpi@gmail.com" class="w-full pl-10 pr-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-800 focus:outline-none focus:bg-white focus:border-[#0F2557]" />
+            </div>
           </div>
 
           <div>
-            <label for="auth-password" class="block text-xs font-bold text-slate-700 mb-1">Password</label>
+            <label class="text-xs font-bold text-slate-700 block mb-1">Password</label>
             <div class="relative">
-              <input
-                type="password"
-                id="auth-password"
-                name="password"
-                required
-                autocomplete="current-password"
-                placeholder="Masukkan password Super Admin"
-                class="w-full px-3.5 py-2.5 pr-10 rounded-xl bg-slate-50 border border-slate-300 text-xs font-semibold text-slate-900 focus:outline-none focus:bg-white focus:border-brand-navy"
-              />
-              <button
-                type="button"
-                onclick="togglePass()"
-                aria-label="Lihat atau sembunyikan password"
-                class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-800"
-              >
-                <i id="pass-eye" data-lucide="eye" class="w-4 h-4"></i>
+              <i data-lucide="lock" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input type="password" id="login-password" required placeholder="Masukkan password Super Admin" class="w-full pl-10 pr-10 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-800 focus:outline-none focus:bg-white focus:border-[#0F2557]" />
+              <button type="button" onclick="togglePasswordVisibility()" class="text-slate-400 hover:text-slate-700 absolute right-3 top-1/2 -translate-y-1/2" aria-label="Tampilkan atau sembunyikan password">
+                <i id="login-eye-icon" data-lucide="eye" class="w-4 h-4"></i>
               </button>
             </div>
           </div>
 
-          <div id="auth-error" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold"></div>
+          <div id="login-error-box" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold flex items-start gap-2">
+            <i data-lucide="x-circle" class="w-4 h-4 shrink-0 mt-0.5"></i>
+            <span id="login-error-text"></span>
+          </div>
 
-          <button
-            type="submit"
-            id="auth-submit-btn"
-            class="w-full py-3 rounded-xl bg-brand-navy hover:bg-blue-950 text-amber-300 text-xs font-extrabold flex items-center justify-center gap-2 shadow-md transition-all"
-          >
+          <button type="submit" id="btn-login-submit" class="w-full py-3 bg-[#0F2557] hover:bg-blue-950 text-amber-300 text-xs font-extrabold rounded-xl flex items-center justify-center gap-2 shadow-md transition-all active:scale-[0.99]">
             <i data-lucide="log-in" class="w-4 h-4"></i>
-            <span>Login Super Admin</span>
+            <span>Masuk ke Super Admin</span>
           </button>
         </form>
       </div>
     </div>
-  </section>
+  </div>
 
   <!-- ======================================================================
-       2. DASHBOARD & APLIKASI UTAMA (TERKUNCI SEBELUM LOGIN BERHASIL)
+       PROTECTED SUPER ADMIN APP (HANYA TAMPIL SETELAH LOGIN hpi@gmail.com)
+       Tanpa tab/panel Database di tampilan dashboard
        ====================================================================== -->
-  <div id="app-shell" class="hidden min-h-screen bg-brand-surface">
+  <div id="protected-admin-app" class="hidden">
 
-    <!-- TOP NAVIGATION BAR -->
-    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200/80 shadow-sm">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-
+    <!-- TOP BAR SUPER ADMIN -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-2xs">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
         <!-- Brand Identity -->
         <div class="flex items-center gap-3 min-w-0">
-          <div class="w-10 h-10 rounded-xl bg-brand-navy flex items-center justify-center text-white font-extrabold text-sm shadow-sm shrink-0">
-            ABM
-          </div>
+          <div id="admin-header-logo" class="w-11 h-11 shrink-0"></div>
           <div class="min-w-0">
             <div class="flex items-center gap-2">
-              <span class="font-extrabold text-sm sm:text-base tracking-tight text-brand-navy truncate">
-                PT Angkasya Bangkit Mandiri
+              <span class="font-extrabold text-sm sm:text-base text-[#0F2557] truncate">
+                Super Admin CMS
               </span>
-              <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">
-                Sukabumi • Aktif
+              <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 font-mono font-bold text-[10px]">
+                PT ABM • SUKABUMI
               </span>
             </div>
-            <p class="text-[11px] text-slate-500 truncate">
-              Super Admin: <span id="session-email-label" class="font-mono font-bold text-brand-navy">hpi@gmail.com</span>
+            <p class="text-[11px] text-slate-500 font-medium truncate">
+              Login: <span id="active-admin-email" class="font-mono font-bold text-[#0F2557]">hpi@gmail.com</span> • Angkasya Care & Abadi
             </p>
           </div>
         </div>
 
-        <!-- Primary Mode Switcher -->
-        <nav class="hidden lg:flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200/70">
-          <button onclick="switchMainView('superadmin')" id="nav-superadmin" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-brand-navy text-amber-300 shadow-sm">
-            Super Admin
+        <!-- Quick Actions + Logout -->
+        <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+          <button onclick="openPreviewModal()" class="xl:hidden px-3 py-2 rounded-xl bg-[#0EA5E9] hover:bg-sky-600 text-white text-xs font-bold flex items-center gap-1.5 shadow-xs transition-all">
+            <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
+            <span>Preview HP</span>
           </button>
-          <button onclick="switchMainView('customer')" id="nav-customer" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-600 hover:text-brand-navy">
-            Layanan & Order
-          </button>
-          <button onclick="switchMainView('crew')" id="nav-crew" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-600 hover:text-brand-navy">
-            Crew Lapangan
-          </button>
-          <button onclick="switchMainView('blueprint')" id="nav-blueprint" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-600 hover:text-brand-navy">
-            SOP & KPI
-          </button>
-        </nav>
 
-        <!-- Actions -->
-        <div class="flex items-center gap-2 shrink-0">
-          <button onclick="openRegisterModal('Angkasya Care - Laundry Kiloan & Express')" class="px-3.5 py-2 rounded-xl bg-brand-red hover:bg-rose-700 text-white text-xs font-bold shadow-sm transition-all flex items-center gap-1.5">
-            <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i>
-            <span class="hidden sm:inline">Order / Daftar</span>
-            <span class="sm:hidden">Order</span>
+          <button onclick="syncAllToSupabase()" id="btn-top-sync" class="px-3 py-2 rounded-xl bg-[#0F2557] hover:bg-blue-950 text-amber-300 text-xs font-extrabold flex items-center gap-1.5 shadow-xs transition-all active:scale-95">
+            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+            <span class="hidden sm:inline">Simpan & Sinkron</span>
           </button>
-          <button onclick="logoutSuperAdmin()" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white border border-rose-200 text-xs font-extrabold transition-all flex items-center gap-1.5">
+
+          <button onclick="handleSuperAdminLogout()" id="btn-header-logout" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold flex items-center gap-1.5 shadow-xs transition-all active:scale-95" title="Keluar dari Super Admin">
             <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
             <span>Logout</span>
           </button>
         </div>
       </div>
-
-      <!-- Mobile Sub-Navigation -->
-      <div class="flex lg:hidden border-t border-slate-100 bg-white px-2 py-1.5 gap-1 overflow-x-auto">
-        <button onclick="switchMainView('superadmin')" id="mnav-superadmin" class="mnav-btn flex-1 py-1.5 px-2.5 rounded-lg text-[11px] font-bold whitespace-nowrap bg-brand-navy text-amber-300">
-          Super Admin
-        </button>
-        <button onclick="switchMainView('customer')" id="mnav-customer" class="mnav-btn flex-1 py-1.5 px-2.5 rounded-lg text-[11px] font-bold whitespace-nowrap text-slate-600">
-          Layanan & Order
-        </button>
-        <button onclick="switchMainView('crew')" id="mnav-crew" class="mnav-btn flex-1 py-1.5 px-2.5 rounded-lg text-[11px] font-bold whitespace-nowrap text-slate-600">
-          Crew
-        </button>
-        <button onclick="switchMainView('blueprint')" id="mnav-blueprint" class="mnav-btn flex-1 py-1.5 px-2.5 rounded-lg text-[11px] font-bold whitespace-nowrap text-slate-600">
-          SOP & KPI
-        </button>
-      </div>
     </header>
 
-    <!-- MAIN CONTENT -->
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+    <!-- MAIN WORKSPACE (DASHBOARD CONTROLS + LIVE ANDROID PREVIEW) -->
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-5 grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
 
-      <!-- ====================================================================
-           VIEW A: SUPER ADMIN DASHBOARD
-           ==================================================================== -->
-      <section id="view-superadmin" class="space-y-6">
-        <div class="bg-gradient-to-r from-brand-navy via-[#153275] to-[#1E408A] rounded-3xl p-6 text-white shadow-lg flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-          <div class="space-y-1.5 max-w-2xl">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-semibold text-amber-300">
-              <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
-              <span>Pusat Kendali Super Admin • PT Angkasya Bangkit Mandiri</span>
-            </div>
-            <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">
-              Operasional Terpadu Angkasya Care & Abadi Facility
-            </h2>
-            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
-              Pantau order laundry harian, jadwal teknisi/cleaning properti Sukabumi, status progres lapangan, dan ubah status langsung.
-            </p>
-          </div>
-          <div class="flex flex-wrap gap-2.5 shrink-0">
-            <button onclick="fetchAllData()" class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold flex items-center gap-1.5 shadow">
-              <i data-lucide="refresh-cw" class="w-4 h-4"></i>
-              <span>Sinkronkan Data</span>
-            </button>
-            <button onclick="openRegisterModal('Abadi Facility - Cleaning & House Care Sukabumi')" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-bold flex items-center gap-1.5">
-              <i data-lucide="user-plus" class="w-4 h-4"></i>
-              <span>Input Order / Member</span>
-            </button>
-          </div>
+      <!-- LEFT / MAIN COLUMN: NAVIGATION TABS + MODULE CONTENT (8 COLS ON XL) -->
+      <main class="xl:col-span-8 space-y-5">
+
+        <!-- MODULE TABS (3 TAB UTAMA: ORDER & MEMBER, BRANDING & LANDING, BUAT SECTION BARU) -->
+        <div class="bg-white p-1.5 rounded-2xl border border-slate-200 shadow-2xs grid grid-cols-3 gap-1.5">
+          <button onclick="switchAdminTab('members')" id="tab-btn-members" class="py-2.5 px-3 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 transition-all bg-[#0F2557] text-amber-300 shadow-xs">
+            <i data-lucide="users" class="w-4 h-4"></i>
+            <span>Order & Member</span>
+            <span id="badge-member-count" class="px-1.5 py-0.5 rounded-full bg-white/15 text-white text-[10px]">0</span>
+          </button>
+
+          <button onclick="switchAdminTab('cms')" id="tab-btn-cms" class="py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all text-slate-600 hover:bg-slate-100">
+            <i data-lucide="layout-template" class="w-4 h-4"></i>
+            <span>Branding & Landing</span>
+          </button>
+
+          <button onclick="switchAdminTab('sections')" id="tab-btn-sections" class="py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all text-slate-600 hover:bg-slate-100">
+            <i data-lucide="layers-plus" class="w-4 h-4"></i>
+            <span>Buat Section Baru</span>
+          </button>
         </div>
 
-        <!-- KPI Summary Cards -->
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
-            <div class="flex items-center justify-between text-slate-500 text-xs font-semibold">
-              <span>Total Order / Member</span>
-              <i data-lucide="users" class="w-4 h-4 text-brand-navy"></i>
+        <!-- ====================================================================
+             TAB 1: MANAJEMEN ORDER & MEMBER (ANGKASYA CARE & ABADI FACILITY)
+             ==================================================================== -->
+        <section id="panel-members" class="space-y-4">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-2xs">
+              <div class="text-[11px] font-semibold text-slate-500">Total Order / Member</div>
+              <div id="stat-total-members" class="text-xl font-black text-[#0F2557] mt-0.5">0</div>
             </div>
-            <div id="kpi-total-members" class="text-2xl sm:text-3xl font-extrabold text-brand-navy mt-2">0</div>
-            <div class="text-[11px] text-emerald-600 font-medium mt-1">Tersinkronisasi</div>
+            <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-2xs">
+              <div class="text-[11px] font-semibold text-slate-500">Menunggu Verifikasi</div>
+              <div id="stat-pending-members" class="text-xl font-black text-amber-600 mt-0.5">0</div>
+            </div>
+            <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-2xs">
+              <div class="text-[11px] font-semibold text-slate-500">Diproses / Crew Jalan</div>
+              <div id="stat-training-members" class="text-xl font-black text-[#0EA5E9] mt-0.5">0</div>
+            </div>
+            <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-2xs">
+              <div class="text-[11px] font-semibold text-slate-500">Selesai / Terkirim</div>
+              <div id="stat-ready-members" class="text-xl font-black text-emerald-600 mt-0.5">0</div>
+            </div>
           </div>
 
-          <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
-            <div class="flex items-center justify-between text-slate-500 text-xs font-semibold">
-              <span>Menunggu Verifikasi</span>
-              <i data-lucide="clock" class="w-4 h-4 text-amber-500"></i>
-            </div>
-            <div id="kpi-pending" class="text-2xl sm:text-3xl font-extrabold text-amber-600 mt-2">0</div>
-            <div class="text-[11px] text-slate-400 mt-1">Perlu konfirmasi jadwal</div>
-          </div>
-
-          <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
-            <div class="flex items-center justify-between text-slate-500 text-xs font-semibold">
-              <span>Sedang Berjalan</span>
-              <i data-lucide="activity" class="w-4 h-4 text-sky-600"></i>
-            </div>
-            <div id="kpi-active" class="text-2xl sm:text-3xl font-extrabold text-sky-700 mt-2">0</div>
-            <div class="text-[11px] text-slate-400 mt-1">Pickup, cuci & job properti</div>
-          </div>
-
-          <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
-            <div class="flex items-center justify-between text-slate-500 text-xs font-semibold">
-              <span>Selesai</span>
-              <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i>
-            </div>
-            <div id="kpi-completed" class="text-2xl sm:text-3xl font-extrabold text-emerald-600 mt-2">0</div>
-            <div class="text-[11px] text-slate-400 mt-1">Order & pekerjaan tuntas</div>
-          </div>
-        </div>
-
-        <!-- Filter & Table -->
-        <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden">
-          <div class="p-5 border-b border-slate-100 flex flex-col md:flex-row md:items-center justify-between gap-3">
-            <div>
-              <h3 class="font-extrabold text-base text-brand-navy">Daftar Order & Member (Angkasya Care & Abadi)</h3>
-              <p class="text-xs text-slate-500">Kelola status, progres pekerjaan, dan detail pelanggan secara real-time.</p>
-            </div>
-            <div class="flex flex-wrap items-center gap-2">
-              <div class="relative">
-                <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-                <input id="admin-search" oninput="renderAdminTable()" type="text" placeholder="Cari nama, kode, WA..." class="pl-8 pr-3 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-brand-navy w-52" />
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs space-y-3">
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <div class="relative flex-1">
+                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <input type="text" id="member-search" oninput="renderMembersStatsAndTable()" placeholder="Cari nama, kode order/member, email, WhatsApp, atau layanan..." class="w-full pl-9 pr-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:bg-white focus:border-[#0F2557]" />
               </div>
-              <select id="admin-filter-status" onchange="renderAdminTable()" class="px-3 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50 font-semibold text-slate-700 focus:outline-none">
-                <option value="ALL">Semua Status</option>
+
+              <select id="member-status-filter" onchange="renderMembersStatsAndTable()" class="px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-700 focus:outline-none focus:border-[#0F2557]">
+                <option value="ALL">Semua Status Layanan</option>
+                <option value="Menunggu Verifikasi">Menunggu Verifikasi</option>
+                <option value="Pickup / Jadwal Crew">Pickup / Jadwal Crew</option>
+                <option value="Sedang Diproses">Sedang Diproses</option>
+                <option value="QC & Siap Antar">QC & Siap Antar</option>
+                <option value="Selesai">Selesai</option>
+              </select>
+
+              <button onclick="openMemberFormModal(null)" class="px-4 py-2.5 bg-[#D9232E] hover:bg-rose-700 text-white text-xs font-extrabold rounded-xl flex items-center justify-center gap-1.5 shadow-xs shrink-0 transition-all active:scale-95">
+                <i data-lucide="user-plus" class="w-4 h-4"></i>
+                <span>Tambah Order / Member</span>
+              </button>
+            </div>
+
+            <div id="members-list-container" class="space-y-2.5 pt-1"></div>
+          </div>
+        </section>
+
+        <!-- ====================================================================
+             TAB 2: BRANDING LOGO, HERO BANNER, STATISTIK & GALERI FOTO CMS
+             ==================================================================== -->
+        <section id="panel-cms" class="hidden space-y-4">
+          <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-2xs space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+              <div>
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#D9232E]">Identitas Perusahaan</span>
+                <h2 class="text-sm sm:text-base font-extrabold text-[#0F2557]">1. Ganti Logo PT Angkasya Bangkit Mandiri (Angkasya Care & Abadi)</h2>
+              </div>
+              <button onclick="resetLogoToDefault()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center gap-1">
+                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                <span>Logo SVG Asli</span>
+              </button>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+              <div class="p-3 bg-slate-50 rounded-2xl border border-slate-200 flex items-center justify-center shrink-0">
+                <div id="cms-logo-preview" class="w-20 h-20"></div>
+              </div>
+
+              <div class="flex-1 w-full space-y-2.5">
+                <div class="flex flex-wrap gap-2">
+                  <label class="px-3.5 py-2 bg-[#0F2557] hover:bg-blue-950 text-white text-xs font-bold rounded-xl cursor-pointer inline-flex items-center gap-1.5 transition-all">
+                    <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                    <span>Upload File Logo (PNG/JPG/SVG)</span>
+                    <input type="file" accept="image/*" onchange="handleMediaFileInput(event, 'logo')" class="hidden" />
+                  </label>
+
+                  <button type="button" onclick="uploadCurrentLogoToStorage()" class="px-3 py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold rounded-xl inline-flex items-center gap-1.5">
+                    <i data-lucide="cloud-upload" class="w-3.5 h-3.5"></i>
+                    <span>Simpan Media Logo</span>
+                  </button>
+                </div>
+
+                <div>
+                  <label class="text-[11px] font-bold text-slate-600 block mb-1">Atau Masukkan URL Gambar Logo</label>
+                  <div class="flex gap-2">
+                    <input type="text" id="cms-logo-url-input" placeholder="https://... atau data:image/..." class="flex-1 px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-[#0F2557]" />
+                    <button type="button" onclick="applyLogoUrl()" class="px-3.5 py-2 bg-[#0EA5E9] hover:bg-sky-600 text-white text-xs font-bold rounded-xl">
+                      Terapkan
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-2xs space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+              <div>
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#0EA5E9]">Halaman Utama (Hero)</span>
+                <h2 class="text-sm sm:text-base font-extrabold text-[#0F2557]">2. Foto Hero Banner, Headline & Statistik Sukabumi</h2>
+              </div>
+              <button type="button" onclick="saveCmsSettings()" class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold rounded-xl flex items-center gap-1.5 shadow-xs">
+                <i data-lucide="save" class="w-3.5 h-3.5"></i>
+                <span>Simpan Tampilan</span>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+              <div class="md:col-span-5 space-y-2">
+                <div class="relative rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 aspect-video md:aspect-[4/3]">
+                  <img id="cms-hero-preview" src="" alt="Hero Banner" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/600x400/0F2557/FFFFFF?text=Hero+Banner'" />
+                  <label class="absolute bottom-2.5 right-2.5 px-3 py-1.5 bg-black/80 hover:bg-black text-white text-[11px] font-bold rounded-xl cursor-pointer inline-flex items-center gap-1.5 backdrop-blur-xs">
+                    <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+                    <span>Ganti Foto Hero</span>
+                    <input type="file" accept="image/*" onchange="handleMediaFileInput(event, 'hero')" class="hidden" />
+                  </label>
+                </div>
+                <input type="text" id="cms-hero-url" oninput="liveUpdateCmsField('hero_image_url', this.value)" placeholder="URL Foto Hero Banner..." class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-[11px] focus:outline-none focus:border-[#0F2557]" />
+              </div>
+
+              <div class="md:col-span-7 space-y-3">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div>
+                    <label class="text-[11px] font-bold text-slate-600 block mb-1">Badge Hero</label>
+                    <input type="text" id="cms-hero-badge" oninput="liveUpdateCmsField('hero_badge', this.value)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold focus:outline-none focus:border-[#0F2557]" />
+                  </div>
+                  <div>
+                    <label class="text-[11px] font-bold text-slate-600 block mb-1">WhatsApp Admin (628...)</label>
+                    <input type="text" id="cms-wa-admin" oninput="liveUpdateCmsField('whatsapp_admin', this.value)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-mono focus:outline-none focus:border-[#0F2557]" />
+                  </div>
+                </div>
+
+                <div>
+                  <label class="text-[11px] font-bold text-slate-600 block mb-1">Judul Utama (Headline)</label>
+                  <input type="text" id="cms-hero-title" oninput="liveUpdateCmsField('hero_title', this.value)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold focus:outline-none focus:border-[#0F2557]" />
+                </div>
+
+                <div>
+                  <label class="text-[11px] font-bold text-slate-600 block mb-1">Subjudul / Deskripsi Singkat</label>
+                  <textarea id="cms-hero-subtitle" rows="2" oninput="liveUpdateCmsField('hero_subtitle', this.value)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-[#0F2557]"></textarea>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2">
+                  <div>
+                    <label class="text-[10px] font-bold text-slate-600 block mb-1">Stat Order Selesai</label>
+                    <input type="text" id="cms-stat-alumni" oninput="liveUpdateCmsField('stat_alumni', this.value)" class="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-extrabold text-[#0F2557]" />
+                  </div>
+                  <div>
+                    <label class="text-[10px] font-bold text-slate-600 block mb-1">Ketepatan SLA</label>
+                    <input type="text" id="cms-stat-visa" oninput="liveUpdateCmsField('stat_visa_rate', this.value)" class="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-extrabold text-[#D9232E]" />
+                  </div>
+                  <div>
+                    <label class="text-[10px] font-bold text-slate-600 block mb-1">Unit & Mitra</label>
+                    <input type="text" id="cms-stat-partners" oninput="liveUpdateCmsField('stat_partners', this.value)" class="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-extrabold text-[#0EA5E9]" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-2xs space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+              <div>
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-600">Dokumentasi Visual</span>
+                <h2 class="text-sm sm:text-base font-extrabold text-[#0F2557]">3. Kelola Galeri Foto Angkasya Care & Abadi Facility</h2>
+              </div>
+              <button type="button" onclick="addGalleryItem()" class="px-3.5 py-2 bg-[#0F2557] hover:bg-blue-950 text-white text-xs font-bold rounded-xl inline-flex items-center gap-1.5 self-start sm:self-auto">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                <span>Tambah Foto Galeri</span>
+              </button>
+            </div>
+
+            <div id="cms-gallery-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+          </div>
+        </section>
+
+        <!-- ====================================================================
+             TAB 3: BUAT SECTION / LANDING PAGE BARU
+             ==================================================================== -->
+        <section id="panel-sections" class="hidden space-y-4">
+          <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-2xs space-y-4">
+            <div class="border-b border-slate-100 pb-3">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#D9232E]">Landing Page Builder</span>
+              <h2 class="text-sm sm:text-base font-extrabold text-[#0F2557]">Buat Section / Halaman Promo atau Layanan Baru</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Tambahkan blok promosi antar-jemput laundry Angkasya Care, paket facility service Abadi di Sukabumi, atau pengumuman operasional.</p>
+            </div>
+
+            <form onsubmit="handleCreateLandingSection(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+              <div>
+                <label class="text-[11px] font-bold text-slate-700 block mb-1">Judul Section / Halaman *</label>
+                <input type="text" id="sec-title" required placeholder="Contoh: Antar-Jemput Gratis Area Sukabumi Kota" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold focus:outline-none focus:border-[#0F2557]" />
+              </div>
+
+              <div>
+                <label class="text-[11px] font-bold text-slate-700 block mb-1">Slug Halaman / Penanda *</label>
+                <input type="text" id="sec-slug" required placeholder="contoh: promo-sukabumi-care" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-mono focus:outline-none focus:border-[#0F2557]" />
+              </div>
+
+              <div>
+                <label class="text-[11px] font-bold text-slate-700 block mb-1">Badge Label</label>
+                <input type="text" id="sec-badge" value="LAYANAN UNGGULAN" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-semibold focus:outline-none focus:border-[#0F2557]" />
+              </div>
+
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="text-[11px] font-bold text-slate-700 block mb-1">Tema Warna</label>
+                  <select id="sec-theme" class="w-full px-2.5 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-700">
+                    <option value="navy">Biru Navy (ABM)</option>
+                    <option value="crimson">Merah Aksen</option>
+                    <option value="gold">Emas / Amber</option>
+                    <option value="white">Putih Bersih</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="text-[11px] font-bold text-slate-700 block mb-1">Urutan Tampil</label>
+                  <input type="number" id="sec-order" value="1" min="1" class="w-full px-2.5 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold" />
+                </div>
+              </div>
+
+              <div class="sm:col-span-2">
+                <label class="text-[11px] font-bold text-slate-700 block mb-1">Isi Teks / Penawaran *</label>
+                <textarea id="sec-body" rows="2" required placeholder="Tuliskan detail layanan laundry express, jadwal crew Abadi, atau tarif paket..." class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-[#0F2557]"></textarea>
+              </div>
+
+              <div>
+                <label class="text-[11px] font-bold text-slate-700 block mb-1">URL Gambar atau Upload</label>
+                <div class="flex gap-1.5">
+                  <input type="text" id="sec-image" value="https://images.unsplash.com/photo-1582735689369-4fe89db7114c?auto=format&fit=crop&w=800&q=80" class="flex-1 px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs" />
+                  <label class="px-2.5 py-2 bg-slate-200 hover:bg-slate-300 text-slate-800 rounded-xl text-xs font-bold cursor-pointer flex items-center" title="Upload Gambar Section">
+                    <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                    <input type="file" accept="image/*" onchange="handleNewSectionFileUpload(event)" class="hidden" />
+                  </label>
+                </div>
+              </div>
+
+              <div>
+                <label class="text-[11px] font-bold text-slate-700 block mb-1">Teks Tombol CTA</label>
+                <input type="text" id="sec-cta" value="Pesan Sekarang" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold" />
+              </div>
+
+              <div class="sm:col-span-2 flex items-center justify-between pt-1">
+                <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer">
+                  <input type="checkbox" id="sec-published" checked class="rounded text-[#0F2557] focus:ring-[#0F2557]" />
+                  <span>Langsung Publikasikan ke Landing Page</span>
+                </label>
+
+                <button type="submit" class="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold rounded-xl flex items-center gap-1.5 shadow-xs">
+                  <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                  <span>Tambahkan Section</span>
+                </button>
+              </div>
+            </form>
+
+            <div id="sections-list-container" class="space-y-2.5"></div>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- RIGHT COLUMN: LIVE PREVIEW ANDROID / MOBILE FRAME (4 COLS ON XL) -->
+      <aside id="desktop-preview-col" class="hidden xl:block xl:col-span-4 sticky top-20">
+        <div class="bg-slate-900 rounded-[36px] p-3 shadow-2xl border-4 border-slate-800 max-w-[390px] mx-auto">
+          <div class="w-24 h-1.5 bg-slate-700 rounded-full mx-auto mb-2"></div>
+          <div id="preview-frame-desktop" class="bg-slate-50 rounded-[26px] overflow-hidden h-[720px] flex flex-col"></div>
+        </div>
+      </aside>
+
+    </div>
+
+    <!-- MODAL LIVE PREVIEW FOR MOBILE / TABLET (< XL SCREENS) -->
+    <div id="preview-modal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs hidden items-center justify-center p-3">
+      <div class="bg-slate-900 rounded-[34px] p-3 w-full max-w-[395px] border-4 border-slate-700 shadow-2xl flex flex-col max-h-[92vh]">
+        <div class="flex items-center justify-between px-3 py-1.5 text-white text-xs">
+          <span class="font-bold flex items-center gap-1.5 text-amber-300">
+            <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
+            Live Preview Aplikasi Android
+          </span>
+          <button onclick="closePreviewModal()" class="p-1 rounded-full bg-white/10 hover:bg-white/20">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <div id="preview-frame-modal" class="bg-slate-50 rounded-[24px] overflow-hidden flex-1 flex flex-col min-h-[540px]"></div>
+      </div>
+    </div>
+
+    <!-- MODAL TAMBAH / EDIT ORDER & MEMBER -->
+    <div id="member-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs hidden items-center justify-center p-4">
+      <div class="bg-white w-full max-w-md rounded-3xl p-5 shadow-2xl space-y-3.5">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+          <h3 id="member-modal-title" class="text-sm font-extrabold text-[#0F2557]">Tambah Data Order / Member</h3>
+          <button onclick="closeMemberFormModal()" class="p-1.5 rounded-full bg-slate-100 text-slate-500">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <form onsubmit="handleSaveMemberForm(event)" class="space-y-3">
+          <input type="hidden" id="edit-member-id" />
+
+          <div>
+            <label class="text-[11px] font-bold text-slate-700 block mb-1">Nama Pelanggan / Member *</label>
+            <input type="text" id="m-form-name" required placeholder="Nama lengkap atau unit properti" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs font-semibold" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="text-[11px] font-bold text-slate-700 block mb-1">No. WhatsApp *</label>
+              <input type="text" id="m-form-phone" required placeholder="0812..." class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs" />
+            </div>
+            <div>
+              <label class="text-[11px] font-bold text-slate-700 block mb-1">Email *</label>
+              <input type="email" id="m-form-email" required placeholder="pelanggan@email.com" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs" />
+            </div>
+          </div>
+
+          <div>
+            <label class="text-[11px] font-bold text-slate-700 block mb-1">Layanan Pilihan *</label>
+            <select id="m-form-program" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs bg-white font-semibold">
+              <option value="Angkasya Care - Laundry Kiloan & Express">Angkasya Care - Laundry Kiloan & Express</option>
+              <option value="Angkasya Care - Cuci Sepatu, Tas & Bedcover">Angkasya Care - Cuci Sepatu, Tas & Bedcover</option>
+              <option value="Abadi Facility - Cleaning & House Care Sukabumi">Abadi Facility - Cleaning & House Care Sukabumi</option>
+              <option value="Abadi Facility - Maintenance Properti & Kantor">Abadi Facility - Maintenance Properti & Kantor</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="text-[11px] font-bold text-slate-700 block mb-1">Status Layanan</label>
+              <select id="m-form-status" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs bg-white font-bold">
                 <option value="Menunggu Verifikasi">Menunggu Verifikasi</option>
                 <option value="Pickup / Jadwal Crew">Pickup / Jadwal Crew</option>
                 <option value="Sedang Diproses">Sedang Diproses</option>
@@ -291,761 +545,1018 @@
                 <option value="Selesai">Selesai</option>
               </select>
             </div>
+            <div>
+              <label class="text-[11px] font-bold text-slate-700 block mb-1">Progres Pengerjaan (%)</label>
+              <input type="number" id="m-form-progress" min="0" max="100" value="20" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs font-bold" />
+            </div>
           </div>
 
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse">
-              <thead>
-                <tr class="bg-slate-50/90 border-b border-slate-200/70 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                  <th class="py-3.5 px-4">Kode</th>
-                  <th class="py-3.5 px-4">Pelanggan / Properti</th>
-                  <th class="py-3.5 px-4">Layanan</th>
-                  <th class="py-3.5 px-4">Progres</th>
-                  <th class="py-3.5 px-4">Status</th>
-                  <th class="py-3.5 px-4 text-right">Aksi</th>
-                </tr>
-              </thead>
-              <tbody id="admin-table-body" class="divide-y divide-slate-100 text-xs"></tbody>
-            </table>
-          </div>
-          <div id="admin-empty-state" class="hidden p-10 text-center">
-            <p class="text-sm font-bold text-slate-600">Belum ada data yang cocok dengan filter.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- ====================================================================
-           VIEW B: LAYANAN & ORDER (ANGKASYA CARE + ABADI FACILITY)
-           ==================================================================== -->
-      <section id="view-customer" class="hidden space-y-6">
-        <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div class="space-y-1.5 max-w-2xl">
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-50 text-sky-800 text-[11px] font-bold">
-              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-              <span>Katalog Layanan • PT Angkasya Bangkit Mandiri</span>
-            </span>
-            <h2 class="text-xl sm:text-2xl font-extrabold text-brand-navy">
-              Laundry Antar-Jemput & Perawatan Properti Sukabumi
-            </h2>
-            <p class="text-xs sm:text-sm text-slate-600">
-              Pilih layanan <strong>Angkasya Care</strong> atau <strong>Abadi Property Facility</strong> untuk membuat order baru.
-            </p>
-          </div>
-          <div class="flex bg-slate-100 p-1 rounded-2xl border border-slate-200 self-start">
-            <button onclick="filterCatalog('ALL')" id="cat-btn-ALL" class="cat-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-brand-navy text-white">Semua</button>
-            <button onclick="filterCatalog('Angkasya Care')" id="cat-btn-Angkasya Care" class="cat-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold text-slate-600">Angkasya Care</button>
-            <button onclick="filterCatalog('Abadi Facility')" id="cat-btn-Abadi Facility" class="cat-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold text-slate-600">Abadi Facility</button>
-          </div>
-        </div>
-
-        <div id="catalog-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
-      </section>
-
-      <!-- ====================================================================
-           VIEW C: CREW LAPANGAN (PICKUP LAUNDRY & TEKNISI ABADI)
-           ==================================================================== -->
-      <section id="view-crew" class="hidden space-y-6">
-        <div class="bg-brand-navy text-white rounded-3xl p-6 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <span class="text-[11px] font-mono uppercase tracking-wider text-amber-300 font-bold">Crew & Teknisi Lapangan</span>
-            <h2 class="text-xl font-extrabold mt-1">Antrean Tugas Pickup & Properti Sukabumi</h2>
-            <p class="text-xs text-slate-300 mt-0.5">Perbarui status tugas lapangan secara langsung.</p>
-          </div>
-          <button onclick="fetchAllData()" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold flex items-center gap-2 self-start">
-            <i data-lucide="rotate-cw" class="w-4 h-4"></i>
-            <span>Refresh Tugas</span>
+          <button type="submit" class="w-full py-2.5 bg-[#0F2557] hover:bg-blue-950 text-white text-xs font-extrabold rounded-xl shadow">
+            Simpan Data Order / Member
           </button>
-        </div>
-        <div id="crew-task-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-      </section>
+        </form>
+      </div>
+    </div>
 
-      <!-- ====================================================================
-           VIEW D: SOP & KPI OPERASIONAL
-           ==================================================================== -->
-      <section id="view-blueprint" class="hidden space-y-6">
-        <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm">
-          <h2 class="text-xl font-extrabold text-brand-navy">Standar Operasional (SOP) & Target KPI</h2>
-          <p class="text-xs text-slate-500 mt-1">Acuan mutu layanan PT Angkasya Bangkit Mandiri di wilayah Sukabumi.</p>
-
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-5">
-            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-              <div class="text-xs font-extrabold text-brand-navy">1. Pickup & Respon Cepat</div>
-              <p class="text-xs text-slate-600">Konfirmasi order maksimal 15 menit dan penjemputan sesuai slot waktu pelanggan.</p>
-            </div>
-            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-              <div class="text-xs font-extrabold text-brand-navy">2. Quality Control (QC)</div>
-              <p class="text-xs text-slate-600">Pemeriksaan kebersihan, kerapian, dan kelengkapan sebelum serah terima.</p>
-            </div>
-            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-              <div class="text-xs font-extrabold text-brand-navy">3. Target Kepuasan (KPI)</div>
-              <p class="text-xs text-slate-600">On-time delivery ≥ 95%, tingkat repeat order tinggi, dan zero komplain berulang.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-    </main>
   </div>
 
   <!-- ======================================================================
-       MODAL FORM ORDER / PENDAFTARAN MEMBER
+       JAVASCRIPT: STRICT AUTH GATE (hpi@gmail.com), LOGOUT & CMS STATE
        ====================================================================== -->
-  <div id="register-modal" class="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs hidden items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 space-y-4 max-h-[90vh] overflow-y-auto">
-      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-        <div>
-          <span class="text-[10px] font-mono uppercase font-bold text-brand-red">Form Order & Member</span>
-          <h3 class="text-base font-extrabold text-brand-navy">Input Order / Pendaftaran Layanan</h3>
-        </div>
-        <button onclick="closeRegisterModal()" class="p-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
-      </div>
-
-      <form id="register-form" onsubmit="submitRegistration(event)" class="space-y-3.5">
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Nama Lengkap / Nama Properti *</label>
-          <input type="text" id="reg-name" required placeholder="Contoh: Budi Santoso / Kost Selabintana" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-medium focus:outline-none focus:border-brand-navy" />
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Nomor WhatsApp *</label>
-            <input type="tel" id="reg-wa" required placeholder="0812xxxxxxxx" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-medium focus:outline-none focus:border-brand-navy" />
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Email *</label>
-            <input type="email" id="reg-email" required placeholder="nama@email.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-medium focus:outline-none focus:border-brand-navy" />
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Pilih Layanan *</label>
-          <select id="reg-program" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold bg-white focus:outline-none focus:border-brand-navy">
-            <option value="Angkasya Care - Laundry Kiloan & Express">Angkasya Care — Laundry Kiloan & Express</option>
-            <option value="Angkasya Care - Cuci Sepatu, Tas & Karpet">Angkasya Care — Cuci Sepatu, Tas & Karpet</option>
-            <option value="Abadi Facility - Cleaning & House Care Sukabumi">Abadi Facility — Cleaning & House Care Sukabumi</option>
-            <option value="Abadi Facility - Maintenance Properti & Kantor">Abadi Facility — Maintenance Properti & Kantor</option>
-            <option value="Abadi Facility - Kontrak Facility Bulanan">Abadi Facility — Kontrak Facility Bulanan</option>
-          </select>
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Alamat Lengkap (Area Sukabumi) *</label>
-          <textarea id="reg-address" rows="2" required placeholder="Jl. Pelabuhan II / Cikole / Warudoyong, Kota/Kab. Sukabumi" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-medium focus:outline-none focus:border-brand-navy"></textarea>
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Catatan Tambahan</label>
-          <input type="text" id="reg-notes" placeholder="Contoh: Jemput jam 16.00, cek AC ruang tamu" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-medium focus:outline-none focus:border-brand-navy" />
-        </div>
-
-        <div class="pt-2 flex items-center justify-end gap-2">
-          <button type="button" onclick="closeRegisterModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">
-            Batal
-          </button>
-          <button type="submit" id="reg-submit-btn" class="px-5 py-2.5 rounded-xl bg-brand-navy hover:bg-blue-950 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm">
-            <i data-lucide="send" class="w-3.5 h-3.5"></i>
-            <span>Simpan Order</span>
-          </button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- MODAL DETAIL ORDER -->
-  <div id="detail-modal" class="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs hidden items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
-      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-        <h3 class="text-base font-extrabold text-brand-navy">Detail Order / Member</h3>
-        <button onclick="closeDetailModal()" class="p-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
-      </div>
-      <div id="detail-modal-body" class="space-y-2.5 text-xs"></div>
-      <div class="pt-2 flex justify-end">
-        <button onclick="closeDetailModal()" class="px-4 py-2 rounded-xl bg-brand-navy text-white text-xs font-bold">Tutup</button>
-      </div>
-    </div>
-  </div>
-
   <script>
-    const ADMIN_EMAIL = "hpi@gmail.com";
-    const AUTH_SESSION_KEY = "abm_superadmin_session_v2";
-    const SB_URL = "https://xwouwfxsxkpqiveixqqq.supabase.co";
-    const SB_KEY = "sb_publishable_Crr0K7NB9GnMAftGsz2Sqw_sTlpDkwx";
+    // ======================================================================
+    // 1. KONFIGURASI AKUN SUPER ADMIN & BACKEND CLIENT
+    // ======================================================================
+    const ALLOWED_SUPER_ADMIN_EMAIL = "hpi@gmail.com";
+    const SESSION_STORAGE_KEY = "abm_superadmin_session_v1";
+
+    const RAW_DEFAULT_SB_URL = "https://xwouwfxsxkpqiveixqqq.supabase.co/rest/v1/";
+    const DEFAULT_SB_KEY = "sb_publishable_Crr0K7NB9GnMAftGsz2Sqw_sTlpDkwx";
+
+    function normalizeSupabaseUrl(rawUrl) {
+      if (!rawUrl) return "";
+      let clean = rawUrl.trim();
+      clean = clean.replace(/\/rest\/v1\/?$/i, "");
+      clean = clean.replace(/\/+$/, "");
+      return clean;
+    }
+
+    let sbConfig = JSON.parse(localStorage.getItem("abm_admin_sb_config_v1")) || {
+      url: normalizeSupabaseUrl(RAW_DEFAULT_SB_URL),
+      anonKey: DEFAULT_SB_KEY
+    };
+    sbConfig.url = normalizeSupabaseUrl(sbConfig.url || RAW_DEFAULT_SB_URL);
 
     let supabaseClient = null;
-    let isAuthenticated = false;
-    let activeCatalogFilter = "ALL";
+    let isAuthenticatedAdmin = false;
+    let activeAdminEmail = "";
 
-    const SERVICES_CATALOG = [
+    function buildSupabaseClient() {
+      const url = normalizeSupabaseUrl(sbConfig.url);
+      const key = (sbConfig.anonKey || "").trim();
+      if (!url || !key || !window.supabase) return null;
+      return window.supabase.createClient(url, key);
+    }
+
+    // ======================================================================
+    // 2. LOGO BAWAAN PT ANGKASYA BANGKIT MANDIRI
+    // ======================================================================
+    function getBrandLogoHTML(customUrl, sizeClass = "w-11 h-11") {
+      if (customUrl && customUrl.trim() !== "") {
+        return `<img src="${customUrl}" alt="Logo PT Angkasya Bangkit Mandiri" class="${sizeClass} rounded-full object-cover border-2 border-[#0F2557] bg-white shadow-2xs" onerror="this.onerror=null;this.src='https://placehold.co/120x120/0F2557/FFFFFF?text=ABM'" />`;
+      }
+      return `
+        <svg viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg" class="${sizeClass} drop-shadow-2xs">
+          <circle cx="110" cy="110" r="105" fill="#FFFFFF" stroke="#0F2557" stroke-width="6"/>
+          <path d="M 22 115 A 88 88 0 0 1 198 115" stroke="#0EA5E9" stroke-width="11" stroke-linecap="round" fill="none"/>
+          <defs>
+            <path id="adminLogoArc" d="M 32,112 A 78,78 0 1,1 188,112" />
+          </defs>
+          <text fill="#0F2557" font-size="11.2" font-weight="800" letter-spacing="0.8" font-family="Plus Jakarta Sans, sans-serif">
+            <textPath href="#adminLogoArc" startOffset="50%" text-anchor="middle">
+              ANGKASYA BANGKIT MANDIRI
+            </textPath>
+          </text>
+          <circle cx="110" cy="72" r="21" fill="#D9232E"/>
+          <path d="M 110 124 C 88 112, 56 108, 30 116 L 38 131 C 62 124, 90 128, 110 138 C 130 128, 158 124, 182 131 L 190 116 C 164 108, 132 112, 110 124 Z" fill="#F59E0B"/>
+          <path d="M 110 112 C 90 98, 66 91, 46 95 L 53 108 C 72 105, 92 110, 110 121 C 128 110, 148 105, 167 108 L 174 95 C 154 91, 130 98, 110 112 Z" fill="#F59E0B"/>
+          <path d="M 110 100 C 95 85, 79 77, 64 77 L 70 89 C 83 90, 96 96, 110 107 C 124 96, 137 90, 150 89 L 156 77 C 141 77, 125 85, 110 100 Z" fill="#F59E0B"/>
+          <text x="110" y="159" text-anchor="middle" fill="#0F2557" font-size="16" font-weight="900" font-family="Plus Jakarta Sans, sans-serif" letter-spacing="1.5">ABM CARE</text>
+          <path d="M 32 138 C 28 168, 54 196, 104 202 L 104 189 C 69 183, 52 166, 50 146 C 65 159, 82 168, 102 172 L 102 161 C 80 155, 56 144, 32 138 Z" fill="#0F2557"/>
+          <path d="M 188 138 C 192 168, 166 196, 116 202 L 116 189 C 151 183, 168 166, 170 146 C 155 159, 138 168, 118 172 L 118 161 C 140 155, 164 144, 188 138 Z" fill="#0F2557"/>
+        </svg>
+      `;
+    }
+
+    // ======================================================================
+    // 3. DATA AWAL (PT ANGKASYA BANGKIT MANDIRI • ANGKASYA CARE & ABADI)
+    // ======================================================================
+    const DEFAULT_CMS = {
+      company_name: "PT Angkasya Bangkit Mandiri",
+      badge_code: "ABM • SUKABUMI",
+      logo_url: "",
+      hero_badge: "Platform Layanan Terpadu Sukabumi • angkasyacare.com & Abadi",
+      hero_title: "Solusi Laundry Online & Property Facility Service Berbasis Aplikasi",
+      hero_subtitle: "Kelola pesanan laundry antar-jemput Angkasya Care dan perawatan properti terstandar Abadi di Sukabumi dengan SOP & pemantauan real-time.",
+      hero_image_url: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=900&q=80",
+      whatsapp_admin: "6285798001234",
+      stat_alumni: "1.250+",
+      stat_visa_rate: "99%",
+      stat_partners: "35+"
+    };
+
+    const DEFAULT_GALLERY = [
       {
-        unit: "Angkasya Care",
-        title: "Laundry Kiloan & Express Antar-Jemput",
-        price: "Mulai Rp 7.000 / kg",
-        sla: "Reguler 24–48 Jam • Express 6 Jam",
-        desc: "Cuci bersih, higienis, pewangi tahan lama, setrika rapi, dan gratis antar-jemput area Sukabumi.",
-        badge: "Laundry Harian"
+        id: "gal-1",
+        title: "Operasional Laundry & QC Angkasya Care",
+        category: "Angkasya Care",
+        image_url: "https://images.unsplash.com/photo-1545173168-9f1947eebb7f?auto=format&fit=crop&w=600&q=80",
+        sort_order: 1,
+        is_visible: true
       },
       {
-        unit: "Angkasya Care",
-        title: "Cuci Sepatu, Tas, Boneka & Karpet",
-        price: "Mulai Rp 25.000 / item",
-        sla: "Deep Cleaning 2–3 Hari",
-        desc: "Perawatan khusus berbasis bahan dan warna agar serat kain serta sol tetap awet.",
-        badge: "Special Care"
+        id: "gal-2",
+        title: "Tim Crew Abadi Facility Service Sukabumi",
+        category: "Abadi Facility",
+        image_url: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=600&q=80",
+        sort_order: 2,
+        is_visible: true
       },
       {
-        unit: "Abadi Facility",
-        title: "Cleaning & House Care Properti Sukabumi",
-        price: "Mulai Rp 150.000 / sesi",
-        sla: "Jadwal Harian / Mingguan",
-        desc: "Pembersihan menyeluruh rumah tinggal, kost, ruko, dan hunian dengan checklist standar.",
-        badge: "Property Care"
-      },
-      {
-        unit: "Abadi Facility",
-        title: "Maintenance Ringan Properti & Kantor",
-        price: "Sesuai Survey / Paket",
-        sla: "Respon Cepat Teknisi",
-        desc: "Perawatan rutin instalasi air, kelistrikan ringan, pengecatan minor, dan pengecekan fasilitas.",
-        badge: "Maintenance"
-      },
-      {
-        unit: "Abadi Facility",
-        title: "Kontrak Facility Bulanan B2B / Gedung",
-        price: "Paket Kontrak Bulanan",
-        sla: "SLA Terukur & Laporan Berkala",
-        desc: "Layanan terpadu kebersihan dan pemeliharaan gedung, kantor, atau kawasan usaha di Sukabumi.",
-        badge: "Kontrak B2B"
+        id: "gal-3",
+        title: "Kantor & Ruang Koordinasi Modern ABM",
+        category: "Kantor ABM",
+        image_url: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=600&q=80",
+        sort_order: 3,
+        is_visible: true
       }
     ];
 
-    const SEED_ORDERS = [
+    const DEFAULT_SECTIONS = [
       {
-        id: "seed-1",
+        id: "sec-default-1",
+        slug: "abadi-facility-sukabumi",
+        badge_text: "ABADI FACILITY • SUKABUMI",
+        title: "Perawatan Rumah, Ruko & Fasilitas Properti Berbasis Aplikasi",
+        body_text: "Jadwal crew terukur, SOP kebersihan & perawatan berkala, serta pelaporan progres transparan untuk hunian dan ruang usaha di Sukabumi.",
+        image_url: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800&q=80",
+        cta_text: "Jadwalkan Crew Abadi",
+        bg_theme: "navy",
+        sort_order: 1,
+        is_published: true
+      }
+    ];
+
+    const DEFAULT_MEMBERS_DATA = [
+      {
+        id: "m-1",
         member_code: "ABM-2026-001",
         full_name: "Raden Hendra Kusuma",
-        whatsapp: "081563011223",
         email: "hendra.smi@gmail.com",
+        whatsapp: "081563011223",
         program_choice: "Angkasya Care - Laundry Kiloan & Express",
-        address: "Jl. Siliwangi No. 48, Cikole, Kota Sukabumi",
-        notes: "Express 6 jam, pakaian kerja & kemeja",
         status: "Sedang Diproses",
-        progress_percent: 65,
-        created_at: "2026-12-10T08:15:00Z"
+        progress_percent: 70,
+        created_at: "2026-12-08"
       },
       {
-        id: "seed-2",
+        id: "m-2",
         member_code: "ABM-2026-002",
-        full_name: "Ruko Cikole Business Center",
-        whatsapp: "085860119988",
+        full_name: "Ruko Sentra Cikole - Unit B4",
         email: "ops.cikole@gmail.com",
+        whatsapp: "085860119988",
         program_choice: "Abadi Facility - Maintenance Properti & Kantor",
-        address: "Jl. Jenderal Sudirman No. 112, Gunungpuyuh, Sukabumi",
-        notes: "Cek saluran air lantai 2 & lampu koridor",
         status: "Pickup / Jadwal Crew",
-        progress_percent: 35,
-        created_at: "2026-12-10T09:00:00Z"
+        progress_percent: 45,
+        created_at: "2026-12-09"
       },
       {
-        id: "seed-3",
+        id: "m-3",
         member_code: "ABM-2026-003",
-        full_name: "Nadia Permata Sari",
-        whatsapp: "081320445566",
-        email: "nadia.permata@gmail.com",
-        program_choice: "Angkasya Care - Cuci Sepatu, Tas & Karpet",
-        address: "Jl. Pelabuhan II KM 4, Lembursitu, Sukabumi",
-        notes: "2 pasang sneakers putih & 1 karpet ruang tamu",
-        status: "Menunggu Verifikasi",
-        progress_percent: 15,
-        created_at: "2026-12-10T10:10:00Z"
+        full_name: "Nadia Permatasari",
+        email: "nadia.sukabumi@gmail.com",
+        whatsapp: "082118877665",
+        program_choice: "Abadi Facility - Cleaning & House Care Sukabumi",
+        status: "Selesai",
+        progress_percent: 100,
+        created_at: "2026-12-10"
       }
     ];
 
-    let ordersData = loadCachedOrders();
+    let cmsSettings = JSON.parse(localStorage.getItem("abm_cms_settings_v1")) || { ...DEFAULT_CMS };
+    let galleryItems = JSON.parse(localStorage.getItem("abm_gallery_items_v1")) || [...DEFAULT_GALLERY];
+    let landingSections = JSON.parse(localStorage.getItem("abm_landing_sections_v1")) || [...DEFAULT_SECTIONS];
+    let membersData = JSON.parse(localStorage.getItem("abm_members_data_v1")) || [...DEFAULT_MEMBERS_DATA];
 
-    function loadCachedOrders() {
-      try {
-        const raw = localStorage.getItem("abm_orders_cache_v2");
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-        }
-      } catch (_) {}
-      return [...SEED_ORDERS];
-    }
+    let activeAdminTab = "members";
+    let previewTab = "home";
 
-    function saveCachedOrders() {
-      try {
-        localStorage.setItem("abm_orders_cache_v2", JSON.stringify(ordersData));
-      } catch (_) {}
-    }
-
-    function getSupabase() {
-      if (!supabaseClient && window.supabase) {
-        supabaseClient = window.supabase.createClient(SB_URL, SB_KEY);
-      }
-      return supabaseClient;
-    }
-
-    function showToast(message, isError = false) {
-      const box = document.getElementById("toast-box");
-      const inner = document.getElementById("toast-inner");
-      const text = document.getElementById("toast-text");
-      text.textContent = message;
-      inner.className = isError
-        ? "px-4 py-3 rounded-2xl shadow-2xl text-xs font-bold text-white bg-rose-600 flex items-center gap-2"
-        : "px-4 py-3 rounded-2xl shadow-2xl text-xs font-bold text-white bg-brand-navy border border-sky-400/40 flex items-center gap-2";
+    // ======================================================================
+    // 4. LOGIKA LOGIN & LOGOUT SUPER ADMIN (hpi@gmail.com)
+    // ======================================================================
+    function showLoginError(msg) {
+      const box = document.getElementById("login-error-box");
+      const text = document.getElementById("login-error-text");
+      text.textContent = msg;
       box.classList.remove("hidden");
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => box.classList.add("hidden"), 3200);
     }
 
-    function togglePass() {
-      const inp = document.getElementById("auth-password");
-      const eye = document.getElementById("pass-eye");
+    function hideLoginError() {
+      document.getElementById("login-error-box").classList.add("hidden");
+    }
+
+    function togglePasswordVisibility() {
+      const inp = document.getElementById("login-password");
+      const icon = document.getElementById("login-eye-icon");
       if (inp.type === "password") {
         inp.type = "text";
-        eye.setAttribute("data-lucide", "eye-off");
+        icon.setAttribute("data-lucide", "eye-off");
       } else {
         inp.type = "password";
-        eye.setAttribute("data-lucide", "eye");
+        icon.setAttribute("data-lucide", "eye");
       }
       lucide.createIcons();
     }
 
-    function showAuthError(msg) {
-      const el = document.getElementById("auth-error");
-      el.textContent = msg;
-      el.classList.remove("hidden");
-    }
+    function applyAuthGateState(authenticated, email = "") {
+      const cleanEmail = (email || "").trim().toLowerCase();
+      isAuthenticatedAdmin = Boolean(authenticated && cleanEmail === ALLOWED_SUPER_ADMIN_EMAIL);
+      activeAdminEmail = isAuthenticatedAdmin ? ALLOWED_SUPER_ADMIN_EMAIL : "";
 
-    function applyAuthGate(loggedIn, email = "") {
-      isAuthenticated = Boolean(loggedIn && (email || "").trim().toLowerCase() === ADMIN_EMAIL);
-      const authScreen = document.getElementById("auth-screen");
-      const appShell = document.getElementById("app-shell");
+      const gateEl = document.getElementById("login-gate");
+      const appEl = document.getElementById("protected-admin-app");
 
-      if (isAuthenticated) {
-        authScreen.classList.add("hidden");
-        appShell.classList.remove("hidden");
-        document.getElementById("session-email-label").textContent = ADMIN_EMAIL;
-        switchMainView("superadmin");
-        renderCatalog();
+      if (isAuthenticatedAdmin) {
+        gateEl.classList.add("hidden");
+        appEl.classList.remove("hidden");
+        document.getElementById("active-admin-email").textContent = activeAdminEmail;
         renderAllViews();
       } else {
-        appShell.classList.add("hidden");
-        authScreen.classList.remove("hidden");
+        appEl.classList.add("hidden");
+        gateEl.classList.remove("hidden");
+        document.getElementById("gate-logo").innerHTML = getBrandLogoHTML(cmsSettings.logo_url, "w-12 h-12");
         lucide.createIcons();
       }
     }
 
-    async function submitLogin(e) {
+    async function handleSuperAdminLogin(e) {
       e.preventDefault();
-      document.getElementById("auth-error").classList.add("hidden");
+      hideLoginError();
 
-      const email = document.getElementById("auth-email").value.trim().toLowerCase();
-      const password = document.getElementById("auth-password").value;
+      const emailInput = document.getElementById("login-email").value.trim().toLowerCase();
+      const passwordInput = document.getElementById("login-password").value;
 
-      if (email !== ADMIN_EMAIL) {
-        showAuthError(`Akses ditolak. Hanya akun Super Admin ${ADMIN_EMAIL} yang diizinkan masuk.`);
+      if (emailInput !== ALLOWED_SUPER_ADMIN_EMAIL) {
+        showLoginError(`Akses ditolak! Hanya email ${ALLOWED_SUPER_ADMIN_EMAIL} yang diizinkan sebagai Super Admin.`);
         return;
       }
 
-      if (!password || password.length < 4) {
-        showAuthError("Password wajib diisi minimal 4 karakter.");
+      if (!passwordInput || passwordInput.trim().length < 4) {
+        showLoginError("Masukkan password Super Admin terlebih dahulu.");
         return;
       }
 
-      const btn = document.getElementById("auth-submit-btn");
+      const btn = document.getElementById("btn-login-submit");
       btn.disabled = true;
+      btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>Memverifikasi...</span>`;
+      lucide.createIcons();
 
-      let ok = false;
-      const client = getSupabase();
-      if (client && client.auth) {
+      supabaseClient = buildSupabaseClient();
+      let loginOk = false;
+
+      if (supabaseClient && supabaseClient.auth) {
         try {
-          const { data, error } = await client.auth.signInWithPassword({ email, password });
-          if (!error && data?.user?.email?.toLowerCase() === ADMIN_EMAIL) {
-            ok = true;
+          const { data, error } = await supabaseClient.auth.signInWithPassword({
+            email: emailInput,
+            password: passwordInput
+          });
+          if (!error && data && data.user && (data.user.email || "").toLowerCase() === ALLOWED_SUPER_ADMIN_EMAIL) {
+            loginOk = true;
           }
         } catch (_) {}
       }
 
-      const expectedLocal = localStorage.getItem("abm_superadmin_password") || "admin123";
-      if (!ok && password === expectedLocal) {
-        ok = true;
+      if (!loginOk) {
+        const savedPass = localStorage.getItem("abm_superadmin_pass_v1") || "admin123";
+        if (passwordInput === savedPass) {
+          loginOk = true;
+        }
       }
 
       btn.disabled = false;
+      btn.innerHTML = `<i data-lucide="log-in" class="w-4 h-4"></i><span>Masuk ke Super Admin</span>`;
 
-      if (!ok) {
-        showAuthError("Email atau password Super Admin tidak sesuai.");
+      if (!loginOk) {
+        showLoginError("Email atau password Super Admin tidak sesuai.");
+        lucide.createIcons();
         return;
       }
 
-      sessionStorage.setItem(AUTH_SESSION_KEY, JSON.stringify({ email: ADMIN_EMAIL, loginAt: Date.now() }));
-      document.getElementById("auth-password").value = "";
-      applyAuthGate(true, ADMIN_EMAIL);
-      showToast(`Login berhasil sebagai ${ADMIN_EMAIL}`);
-      fetchAllData();
+      sessionStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify({
+        email: ALLOWED_SUPER_ADMIN_EMAIL,
+        loggedInAt: Date.now()
+      }));
+
+      document.getElementById("login-password").value = "";
+      applyAuthGateState(true, ALLOWED_SUPER_ADMIN_EMAIL);
+      showToast(`Login berhasil sebagai ${ALLOWED_SUPER_ADMIN_EMAIL}`);
+      refreshDataFromBackend();
     }
 
-    async function logoutSuperAdmin() {
-      sessionStorage.removeItem(AUTH_SESSION_KEY);
-      const client = getSupabase();
-      if (client && client.auth) {
-        try { await client.auth.signOut(); } catch (_) {}
+    async function handleSuperAdminLogout() {
+      sessionStorage.removeItem(SESSION_STORAGE_KEY);
+      if (supabaseClient && supabaseClient.auth) {
+        try {
+          await supabaseClient.auth.signOut();
+        } catch (_) {}
       }
-      applyAuthGate(false, "");
+      applyAuthGateState(false, "");
       showToast("Anda telah logout dari Super Admin.");
     }
 
-    function switchMainView(viewName) {
-      if (!isAuthenticated) return;
-      ["superadmin", "customer", "crew", "blueprint"].forEach(v => {
-        document.getElementById(`view-${v}`)?.classList.toggle("hidden", v !== viewName);
+    // ======================================================================
+    // 5. NOTIFIKASI & PERSISTENCE
+    // ======================================================================
+    function showToast(message, type = "success") {
+      const wrapper = document.getElementById("toast-wrapper");
+      const card = document.getElementById("toast-card");
+      const text = document.getElementById("toast-text");
 
-        const dBtn = document.getElementById(`nav-${v}`);
-        if (dBtn) {
-          dBtn.className = v === viewName
-            ? "nav-btn px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-brand-navy text-amber-300 shadow-sm"
-            : "nav-btn px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-600 hover:text-brand-navy";
-        }
+      text.textContent = message;
+      if (type === "error") {
+        card.className = "px-4 py-3 rounded-2xl shadow-xl border bg-rose-600 text-white border-rose-700 flex items-center gap-2.5 text-xs font-semibold";
+      } else if (type === "warn") {
+        card.className = "px-4 py-3 rounded-2xl shadow-xl border bg-amber-600 text-white border-amber-700 flex items-center gap-2.5 text-xs font-semibold";
+      } else {
+        card.className = "px-4 py-3 rounded-2xl shadow-xl border bg-[#0F2557] text-white border-sky-400/40 flex items-center gap-2.5 text-xs font-semibold";
+      }
 
-        const mBtn = document.getElementById(`mnav-${v}`);
-        if (mBtn) {
-          mBtn.className = v === viewName
-            ? "mnav-btn flex-1 py-1.5 px-2.5 rounded-lg text-[11px] font-bold whitespace-nowrap bg-brand-navy text-amber-300"
-            : "mnav-btn flex-1 py-1.5 px-2.5 rounded-lg text-[11px] font-bold whitespace-nowrap text-slate-600";
-        }
-      });
-      lucide.createIcons();
+      wrapper.classList.remove("hidden");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        wrapper.classList.add("hidden");
+      }, 3200);
     }
 
-    function statusToProgress(status) {
-      const map = {
-        "Menunggu Verifikasi": 15,
-        "Pickup / Jadwal Crew": 35,
-        "Sedang Diproses": 65,
-        "QC & Siap Antar": 85,
-        "Selesai": 100
-      };
-      return map[status] ?? 20;
+    function persistLocal() {
+      if (!isAuthenticatedAdmin) return;
+      localStorage.setItem("abm_cms_settings_v1", JSON.stringify(cmsSettings));
+      localStorage.setItem("abm_gallery_items_v1", JSON.stringify(galleryItems));
+      localStorage.setItem("abm_landing_sections_v1", JSON.stringify(landingSections));
+      localStorage.setItem("abm_members_data_v1", JSON.stringify(membersData));
+      renderAllViews();
     }
 
-    function statusBadgeClass(status) {
-      switch (status) {
-        case "Selesai": return "bg-emerald-100 text-emerald-800 border-emerald-200";
-        case "Sedang Diproses": return "bg-sky-100 text-sky-800 border-sky-200";
-        case "QC & Siap Antar": return "bg-indigo-100 text-indigo-800 border-indigo-200";
-        case "Pickup / Jadwal Crew": return "bg-purple-100 text-purple-800 border-purple-200";
-        default: return "bg-amber-100 text-amber-800 border-amber-200";
+    // ======================================================================
+    // 6. SINKRONISASI DATA LATAR BELAKANG (TANPA TAMPILAN DATABASE DI UI)
+    // ======================================================================
+    async function refreshDataFromBackend() {
+      if (!isAuthenticatedAdmin) return;
+      supabaseClient = buildSupabaseClient();
+      if (!supabaseClient) return;
+
+      try {
+        const { data, error } = await supabaseClient
+          .from("orders_members")
+          .select("*")
+          .limit(30);
+
+        if (!error && Array.isArray(data) && data.length > 0) {
+          membersData = data;
+          localStorage.setItem("abm_members_data_v1", JSON.stringify(membersData));
+          renderAllViews();
+        }
+      } catch (_) {}
+    }
+
+    async function syncAllToSupabase() {
+      if (!isAuthenticatedAdmin) return;
+      persistLocal();
+      supabaseClient = buildSupabaseClient();
+      if (!supabaseClient) {
+        showToast("Perubahan tersimpan!");
+        return;
+      }
+
+      try {
+        await supabaseClient
+          .from("site_settings")
+          .upsert([{ id: 1, ...cmsSettings }]);
+
+        for (const sec of landingSections) {
+          await supabaseClient.from("landing_sections").upsert([sec], { onConflict: "slug" });
+        }
+        showToast("Semua perubahan berhasil disimpan & disinkronkan!");
+      } catch (_) {
+        showToast("Perubahan tersimpan!");
       }
     }
 
-    async function fetchAllData() {
-      if (!isAuthenticated) return;
-      const client = getSupabase();
-      if (client) {
-        try {
-          const { data, error } = await client
-            .from("orders_members")
-            .select("*")
-            .order("created_at", { ascending: false });
-          if (!error && Array.isArray(data) && data.length > 0) {
-            ordersData = data;
-            saveCachedOrders();
+    async function uploadCurrentLogoToStorage() {
+      if (!isAuthenticatedAdmin || !cmsSettings.logo_url) return;
+      supabaseClient = buildSupabaseClient();
+      if (!supabaseClient || !cmsSettings.logo_url.startsWith("data:")) {
+        showToast("Logo sudah aktif di tampilan CMS & Preview.");
+        return;
+      }
+
+      try {
+        const res = await fetch(cmsSettings.logo_url);
+        const blob = await res.blob();
+        const fileName = `logo-abm-${Date.now()}.png`;
+        const { error } = await supabaseClient.storage
+          .from("abm-media")
+          .upload(fileName, blob, { upsert: true });
+
+        if (!error) {
+          const { data: pubData } = supabaseClient.storage.from("abm-media").getPublicUrl(fileName);
+          if (pubData && pubData.publicUrl) {
+            cmsSettings.logo_url = pubData.publicUrl;
+            persistLocal();
           }
-        } catch (_) {}
+        }
+        showToast("Logo berhasil disimpan!");
+      } catch (_) {
+        showToast("Logo sudah aktif di tampilan.");
       }
+    }
+
+    // ======================================================================
+    // 7. TAB SWITCHING & RENDERERS
+    // ======================================================================
+    function switchAdminTab(tabName) {
+      if (!isAuthenticatedAdmin) return;
+      const allowedTabs = ["members", "cms", "sections"];
+      activeAdminTab = allowedTabs.includes(tabName) ? tabName : "members";
+
+      allowedTabs.forEach(t => {
+        document.getElementById(`panel-${t}`).classList.toggle("hidden", t !== activeAdminTab);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (t === activeAdminTab) {
+          btn.className = "py-2.5 px-3 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 transition-all bg-[#0F2557] text-amber-300 shadow-xs";
+        } else {
+          btn.className = "py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all text-slate-600 hover:bg-slate-100";
+        }
+      });
       renderAllViews();
     }
 
-    function renderAllViews() {
-      if (!isAuthenticated) return;
-      updateKPIs();
-      renderAdminTable();
-      renderCrewTasks();
-      lucide.createIcons();
-    }
+    function renderMembersStatsAndTable() {
+      if (!isAuthenticatedAdmin) return;
+      const total = membersData.length;
+      const pending = membersData.filter(m => m.status === "Menunggu Verifikasi").length;
+      const training = membersData.filter(m => ["Pickup / Jadwal Crew", "Sedang Diproses", "QC & Siap Antar"].includes(m.status)).length;
+      const ready = membersData.filter(m => ["Selesai"].includes(m.status)).length;
 
-    function updateKPIs() {
-      const total = ordersData.length;
-      const pending = ordersData.filter(o => o.status === "Menunggu Verifikasi").length;
-      const active = ordersData.filter(o => ["Pickup / Jadwal Crew", "Sedang Diproses", "QC & Siap Antar"].includes(o.status)).length;
-      const completed = ordersData.filter(o => o.status === "Selesai").length;
+      document.getElementById("badge-member-count").textContent = total;
+      document.getElementById("stat-total-members").textContent = total;
+      document.getElementById("stat-pending-members").textContent = pending;
+      document.getElementById("stat-training-members").textContent = training;
+      document.getElementById("stat-ready-members").textContent = ready;
 
-      document.getElementById("kpi-total-members").textContent = total;
-      document.getElementById("kpi-pending").textContent = pending;
-      document.getElementById("kpi-active").textContent = active;
-      document.getElementById("kpi-completed").textContent = completed;
-    }
+      const query = (document.getElementById("member-search")?.value || "").toLowerCase().trim();
+      const statusFilter = document.getElementById("member-status-filter")?.value || "ALL";
 
-    function renderAdminTable() {
-      const q = (document.getElementById("admin-search")?.value || "").trim().toLowerCase();
-      const statusFilter = document.getElementById("admin-filter-status")?.value || "ALL";
-
-      const filtered = ordersData.filter(item => {
-        const matchStatus = statusFilter === "ALL" || item.status === statusFilter;
-        const hay = `${item.member_code || ""} ${item.full_name || ""} ${item.whatsapp || ""} ${item.program_choice || ""}`.toLowerCase();
-        return matchStatus && (!q || hay.includes(q));
+      const filtered = membersData.filter(m => {
+        const matchText =
+          (m.full_name || "").toLowerCase().includes(query) ||
+          (m.member_code || "").toLowerCase().includes(query) ||
+          (m.email || "").toLowerCase().includes(query) ||
+          (m.whatsapp || "").toLowerCase().includes(query) ||
+          (m.program_choice || "").toLowerCase().includes(query);
+        const matchStatus = statusFilter === "ALL" || m.status === statusFilter;
+        return matchText && matchStatus;
       });
 
-      const tbody = document.getElementById("admin-table-body");
-      const empty = document.getElementById("admin-empty-state");
-
+      const listEl = document.getElementById("members-list-container");
       if (filtered.length === 0) {
-        tbody.innerHTML = "";
-        empty.classList.remove("hidden");
+        listEl.innerHTML = `<div class="p-6 text-center text-xs text-slate-500 bg-slate-50 rounded-2xl border border-dashed border-slate-200">Tidak ada data order atau member yang cocok dengan filter.</div>`;
         return;
       }
-      empty.classList.add("hidden");
 
-      tbody.innerHTML = filtered.map(item => {
-        const pct = item.progress_percent ?? statusToProgress(item.status);
-        return `
-          <tr class="hover:bg-slate-50/80 transition-colors">
-            <td class="py-3.5 px-4 font-mono font-bold text-brand-navy whitespace-nowrap">${item.member_code}</td>
-            <td class="py-3.5 px-4">
-              <div class="font-bold text-slate-900">${item.full_name}</div>
-              <div class="text-[11px] text-slate-500">${item.whatsapp} • ${item.email || "-"}</div>
-            </td>
-            <td class="py-3.5 px-4">
-              <span class="font-semibold text-slate-800">${item.program_choice}</span>
-              <div class="text-[11px] text-slate-400 truncate max-w-[220px]">${item.address || "-"}</div>
-            </td>
-            <td class="py-3.5 px-4 min-w-[130px]">
-              <div class="flex items-center justify-between text-[11px] font-bold mb-1">
-                <span class="text-slate-600">${pct}%</span>
+      listEl.innerHTML = filtered.map(m => `
+        <div class="p-3.5 rounded-2xl bg-slate-50/90 hover:bg-white border border-slate-200 transition-all space-y-2.5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-[11px] font-mono font-extrabold text-[#0EA5E9]">${m.member_code}</span>
+                <span class="text-[10px] text-slate-400">• Tanggal: ${m.created_at || "-"}</span>
               </div>
-              <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
-                <div class="h-full rounded-full bg-brand-navy transition-all" style="width:${pct}%"></div>
-              </div>
-            </td>
-            <td class="py-3.5 px-4">
-              <select onchange="updateOrderStatus('${item.id}', this.value)" class="px-2.5 py-1.5 rounded-xl border text-[11px] font-bold focus:outline-none ${statusBadgeClass(item.status)}">
-                ${["Menunggu Verifikasi", "Pickup / Jadwal Crew", "Sedang Diproses", "QC & Siap Antar", "Selesai"].map(st =>
-                  `<option value="${st}" ${item.status === st ? "selected" : ""}>${st}</option>`
-                ).join("")}
+              <h4 class="font-extrabold text-sm text-slate-900 mt-0.5">${m.full_name}</h4>
+              <p class="text-[11px] text-slate-500">${m.whatsapp} • ${m.email}</p>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <select onchange="updateMemberStatus('${m.id}', this.value)" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-white border border-slate-300 text-[#0F2557]">
+                <option value="Menunggu Verifikasi" ${m.status === "Menunggu Verifikasi" ? "selected" : ""}>Menunggu Verifikasi</option>
+                <option value="Pickup / Jadwal Crew" ${m.status === "Pickup / Jadwal Crew" ? "selected" : ""}>Pickup / Jadwal Crew</option>
+                <option value="Sedang Diproses" ${m.status === "Sedang Diproses" ? "selected" : ""}>Sedang Diproses</option>
+                <option value="QC & Siap Antar" ${m.status === "QC & Siap Antar" ? "selected" : ""}>QC & Siap Antar</option>
+                <option value="Selesai" ${m.status === "Selesai" ? "selected" : ""}>Selesai</option>
               </select>
-            </td>
-            <td class="py-3.5 px-4 text-right whitespace-nowrap">
-              <button onclick="openDetailModal('${item.id}')" title="Lihat Detail" class="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 mr-1">
-                <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-2 border-t border-slate-200/70">
+            <div class="text-xs font-semibold text-slate-700">
+              Layanan: <span class="text-[#0F2557] font-bold">${m.program_choice}</span>
+              <span class="ml-2 text-[11px] text-emerald-700 font-bold">(Progres: ${m.progress_percent ?? 15}%)</span>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button onclick="openMemberFormModal('${m.id}')" class="px-2.5 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-800 text-[11px] font-bold inline-flex items-center gap-1">
+                <i data-lucide="edit-3" class="w-3.5 h-3.5"></i>
+                <span>Edit</span>
               </button>
-              <button onclick="deleteOrderItem('${item.id}')" title="Hapus" class="p-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600">
+              <button onclick="deleteMemberRecord('${m.id}')" class="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white text-[11px] font-bold inline-flex items-center gap-1 transition-colors">
                 <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                <span>Hapus</span>
               </button>
-            </td>
-          </tr>
-        `;
-      }).join("");
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function openMemberFormModal(memberId) {
+      if (!isAuthenticatedAdmin) return;
+      const modal = document.getElementById("member-modal");
+      const title = document.getElementById("member-modal-title");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+
+      if (memberId) {
+        const m = membersData.find(item => item.id === memberId);
+        if (!m) return;
+        title.textContent = `Edit Order / Member (${m.member_code})`;
+        document.getElementById("edit-member-id").value = m.id;
+        document.getElementById("m-form-name").value = m.full_name;
+        document.getElementById("m-form-phone").value = m.whatsapp;
+        document.getElementById("m-form-email").value = m.email;
+        document.getElementById("m-form-program").value = m.program_choice;
+        document.getElementById("m-form-status").value = m.status;
+        document.getElementById("m-form-progress").value = m.progress_percent ?? 15;
+      } else {
+        title.textContent = "Tambah Order / Member Baru";
+        document.getElementById("edit-member-id").value = "";
+        document.getElementById("m-form-name").value = "";
+        document.getElementById("m-form-phone").value = "";
+        document.getElementById("m-form-email").value = "";
+        document.getElementById("m-form-program").selectedIndex = 0;
+        document.getElementById("m-form-status").value = "Menunggu Verifikasi";
+        document.getElementById("m-form-progress").value = 20;
+      }
       lucide.createIcons();
     }
 
-    async function updateOrderStatus(id, newStatus) {
-      if (!isAuthenticated) return;
-      const pct = statusToProgress(newStatus);
-      ordersData = ordersData.map(o => String(o.id) === String(id) ? { ...o, status: newStatus, progress_percent: pct } : o);
-      saveCachedOrders();
-      renderAllViews();
+    function closeMemberFormModal() {
+      const modal = document.getElementById("member-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
 
-      const client = getSupabase();
-      if (client) {
+    async function handleSaveMemberForm(e) {
+      e.preventDefault();
+      if (!isAuthenticatedAdmin) return;
+      const editId = document.getElementById("edit-member-id").value;
+      const fullName = document.getElementById("m-form-name").value.trim();
+      const whatsapp = document.getElementById("m-form-phone").value.trim();
+      const email = document.getElementById("m-form-email").value.trim();
+      const programChoice = document.getElementById("m-form-program").value;
+      const status = document.getElementById("m-form-status").value;
+      const progressPercent = parseInt(document.getElementById("m-form-progress").value, 10) || 0;
+
+      if (editId) {
+        membersData = membersData.map(m => m.id === editId ? {
+          ...m,
+          full_name: fullName,
+          whatsapp,
+          email,
+          program_choice: programChoice,
+          status,
+          progress_percent: progressPercent
+        } : m);
+        persistLocal();
+        closeMemberFormModal();
+        showToast("Data order / member diperbarui!");
+      } else {
+        const newCode = `ABM-2026-${String(membersData.length + 1).padStart(3, "0")}`;
+        const record = {
+          id: `m-${Date.now()}`,
+          member_code: newCode,
+          full_name: fullName,
+          whatsapp,
+          email,
+          program_choice: programChoice,
+          status,
+          progress_percent: progressPercent,
+          created_at: new Date().toISOString().split("T")[0]
+        };
+        membersData.unshift(record);
+        persistLocal();
+
+        supabaseClient = buildSupabaseClient();
+        if (supabaseClient) {
+          try {
+            await supabaseClient.from("orders_members").insert([{
+              member_code: record.member_code,
+              full_name: record.full_name,
+              email: record.email,
+              whatsapp: record.whatsapp,
+              program_choice: record.program_choice,
+              status: record.status,
+              progress_percent: record.progress_percent
+            }]);
+          } catch (_) {}
+        }
+
+        closeMemberFormModal();
+        showToast(`Data ${newCode} ditambahkan!`);
+      }
+    }
+
+    async function updateMemberStatus(id, newStatus) {
+      if (!isAuthenticatedAdmin) return;
+      membersData = membersData.map(m => m.id === id ? { ...m, status: newStatus } : m);
+      persistLocal();
+
+      supabaseClient = buildSupabaseClient();
+      if (supabaseClient) {
         try {
-          await client.from("orders_members").update({ status: newStatus, progress_percent: pct }).eq("id", id);
+          await supabaseClient.from("orders_members").update({ status: newStatus }).eq("id", id);
         } catch (_) {}
       }
-      showToast(`Status diubah menjadi "${newStatus}" (${pct}%)`);
+      showToast(`Status diubah menjadi "${newStatus}"`);
     }
 
-    async function deleteOrderItem(id) {
-      if (!isAuthenticated) return;
-      ordersData = ordersData.filter(o => String(o.id) !== String(id));
-      saveCachedOrders();
-      renderAllViews();
+    async function deleteMemberRecord(id) {
+      if (!isAuthenticatedAdmin) return;
+      const target = membersData.find(m => m.id === id);
+      membersData = membersData.filter(m => m.id !== id);
+      persistLocal();
 
-      const client = getSupabase();
-      if (client) {
-        try { await client.from("orders_members").delete().eq("id", id); } catch (_) {}
+      supabaseClient = buildSupabaseClient();
+      if (supabaseClient && target) {
+        try {
+          await supabaseClient.from("orders_members").delete().eq("member_code", target.member_code);
+        } catch (_) {}
       }
-      showToast("Data order/member dihapus.");
+      showToast(`Data ${target ? target.full_name : ""} dihapus.`);
     }
 
-    function openDetailModal(id) {
-      const item = ordersData.find(o => String(o.id) === String(id));
-      if (!item) return;
-      document.getElementById("detail-modal-body").innerHTML = `
-        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between">
-          <span class="font-mono font-bold text-brand-navy">${item.member_code}</span>
-          <span class="px-2.5 py-1 rounded-full text-[11px] font-bold border ${statusBadgeClass(item.status)}">${item.status}</span>
+    // ======================================================================
+    // 8. CMS BRANDING, HERO, GALERI & SECTION BARU
+    // ======================================================================
+    function syncCmsInputsFromState() {
+      if (!isAuthenticatedAdmin) return;
+      document.getElementById("cms-logo-preview").innerHTML = getBrandLogoHTML(cmsSettings.logo_url, "w-20 h-20");
+      document.getElementById("cms-logo-url-input").value = cmsSettings.logo_url || "";
+      document.getElementById("cms-hero-preview").src = cmsSettings.hero_image_url || "";
+      document.getElementById("cms-hero-url").value = cmsSettings.hero_image_url || "";
+      document.getElementById("cms-hero-badge").value = cmsSettings.hero_badge || "";
+      document.getElementById("cms-wa-admin").value = cmsSettings.whatsapp_admin || "";
+      document.getElementById("cms-hero-title").value = cmsSettings.hero_title || "";
+      document.getElementById("cms-hero-subtitle").value = cmsSettings.hero_subtitle || "";
+      document.getElementById("cms-stat-alumni").value = cmsSettings.stat_alumni || "";
+      document.getElementById("cms-stat-visa").value = cmsSettings.stat_visa_rate || "";
+      document.getElementById("cms-stat-partners").value = cmsSettings.stat_partners || "";
+
+      const galList = document.getElementById("cms-gallery-list");
+      galList.innerHTML = galleryItems.map(g => `
+        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex items-start gap-3">
+          <img src="${g.image_url}" alt="${g.title}" class="w-20 h-20 rounded-xl object-cover shrink-0 border border-slate-200" onerror="this.src='https://placehold.co/150x150/0F2557/FFFFFF?text=Foto'" />
+          <div class="flex-1 min-w-0 space-y-1.5">
+            <input type="text" value="${g.title}" onchange="updateGalleryField('${g.id}', 'title', this.value)" class="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-bold" />
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <label class="px-2.5 py-1 bg-[#0F2557] text-white rounded-lg text-[10px] font-bold cursor-pointer inline-flex items-center gap-1">
+                <i data-lucide="upload" class="w-3 h-3"></i>
+                <span>Ganti Foto</span>
+                <input type="file" accept="image/*" onchange="handleMediaFileInput(event, 'gallery', '${g.id}')" class="hidden" />
+              </label>
+              <button type="button" onclick="deleteGalleryItem('${g.id}')" class="px-2 py-1 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-lg text-[10px] font-bold inline-flex items-center gap-1">
+                <i data-lucide="trash-2" class="w-3 h-3"></i>
+                <span>Hapus</span>
+              </button>
+            </div>
+          </div>
         </div>
-        <div><span class="text-slate-400">Nama / Properti:</span> <strong class="text-slate-900">${item.full_name}</strong></div>
-        <div><span class="text-slate-400">WhatsApp:</span> <strong class="text-slate-900">${item.whatsapp}</strong></div>
-        <div><span class="text-slate-400">Email:</span> <strong class="text-slate-900">${item.email || "-"}</strong></div>
-        <div><span class="text-slate-400">Layanan:</span> <strong class="text-slate-900">${item.program_choice}</strong></div>
-        <div><span class="text-slate-400">Alamat:</span> <span class="text-slate-800">${item.address || "-"}</span></div>
-        <div><span class="text-slate-400">Catatan:</span> <span class="text-slate-800">${item.notes || "-"}</span></div>
-      `;
-      const modal = document.getElementById("detail-modal");
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
-      lucide.createIcons();
+      `).join("");
+
+      const secList = document.getElementById("sections-list-container");
+      secList.innerHTML = landingSections
+        .sort((a, b) => (a.sort_order || 1) - (b.sort_order || 1))
+        .map(sec => `
+          <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-start gap-3 min-w-0">
+              ${sec.image_url ? `<img src="${sec.image_url}" alt="${sec.title}" class="w-16 h-16 rounded-xl object-cover shrink-0" onerror="this.style.display='none'" />` : ""}
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-[10px] font-extrabold">${sec.badge_text || "SECTION"}</span>
+                  <span class="text-[10px] font-mono text-slate-400">/${sec.slug}</span>
+                  <span class="px-2 py-0.5 rounded text-[10px] font-bold ${sec.is_published ? "bg-emerald-100 text-emerald-800" : "bg-slate-200 text-slate-600"}">
+                    ${sec.is_published ? "Published" : "Draft"}
+                  </span>
+                </div>
+                <h4 class="font-extrabold text-xs text-[#0F2557] mt-1 truncate">${sec.title}</h4>
+                <p class="text-[11px] text-slate-500 line-clamp-1">${sec.body_text}</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="toggleSectionPublish('${sec.id}')" class="px-2.5 py-1.5 rounded-xl bg-white border border-slate-300 text-slate-700 text-[11px] font-bold">
+                ${sec.is_published ? "Sembunyikan" : "Terbitkan"}
+              </button>
+              <button type="button" onclick="deleteLandingSection('${sec.id}')" class="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white text-[11px] font-bold transition-colors">
+                Hapus
+              </button>
+            </div>
+          </div>
+        `).join("");
     }
 
-    function closeDetailModal() {
-      const modal = document.getElementById("detail-modal");
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
+    function liveUpdateCmsField(key, value) {
+      if (!isAuthenticatedAdmin) return;
+      cmsSettings[key] = value;
+      localStorage.setItem("abm_cms_settings_v1", JSON.stringify(cmsSettings));
+      if (key === "hero_image_url") {
+        document.getElementById("cms-hero-preview").src = value;
+      }
+      renderAndroidPreview();
     }
 
-    function filterCatalog(unit) {
-      activeCatalogFilter = unit;
-      ["ALL", "Angkasya Care", "Abadi Facility"].forEach(k => {
-        const btn = document.getElementById(`cat-btn-${k}`);
-        if (!btn) return;
-        btn.className = k === unit
-          ? "cat-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-brand-navy text-white"
-          : "cat-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold text-slate-600";
+    function saveCmsSettings() {
+      if (!isAuthenticatedAdmin) return;
+      persistLocal();
+      showToast("Pengaturan branding & landing page tersimpan!");
+    }
+
+    function handleMediaFileInput(event, targetType, itemId = null) {
+      if (!isAuthenticatedAdmin) return;
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const base64Url = e.target.result;
+        if (targetType === "logo") {
+          cmsSettings.logo_url = base64Url;
+          showToast("Logo baru berhasil dimuat!");
+        } else if (targetType === "hero") {
+          cmsSettings.hero_image_url = base64Url;
+          showToast("Foto Hero Banner berhasil diganti!");
+        } else if (targetType === "gallery" && itemId) {
+          galleryItems = galleryItems.map(g => g.id === itemId ? { ...g, image_url: base64Url } : g);
+          showToast("Foto galeri berhasil diperbarui!");
+        }
+        persistLocal();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function applyLogoUrl() {
+      if (!isAuthenticatedAdmin) return;
+      const url = document.getElementById("cms-logo-url-input").value.trim();
+      cmsSettings.logo_url = url;
+      persistLocal();
+      showToast(url ? "URL Logo diterapkan!" : "Logo dikembalikan ke default.");
+    }
+
+    function resetLogoToDefault() {
+      if (!isAuthenticatedAdmin) return;
+      cmsSettings.logo_url = "";
+      persistLocal();
+      showToast("Logo dikembalikan ke SVG PT Angkasya Bangkit Mandiri.");
+    }
+
+    function addGalleryItem() {
+      if (!isAuthenticatedAdmin) return;
+      galleryItems.push({
+        id: `gal-${Date.now()}`,
+        title: "Dokumentasi Layanan Sukabumi",
+        category: "Operasional",
+        image_url: "https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&fit=crop&w=600&q=80",
+        sort_order: galleryItems.length + 1,
+        is_visible: true
       });
-      renderCatalog();
+      persistLocal();
+      showToast("Slot foto galeri baru ditambahkan.");
     }
 
-    function renderCatalog() {
-      const grid = document.getElementById("catalog-grid");
-      const items = SERVICES_CATALOG.filter(s => activeCatalogFilter === "ALL" || s.unit === activeCatalogFilter);
-      grid.innerHTML = items.map(s => `
-        <div class="bg-white rounded-3xl p-5 border border-slate-200/80 shadow-sm flex flex-col justify-between gap-4">
-          <div class="space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <span class="px-2.5 py-1 rounded-full text-[10px] font-bold ${s.unit === "Angkasya Care" ? "bg-sky-100 text-sky-800" : "bg-amber-100 text-amber-800"}">
-                ${s.unit}
-              </span>
-              <span class="text-[11px] font-semibold text-slate-400">${s.badge}</span>
-            </div>
-            <h3 class="text-base font-extrabold text-brand-navy">${s.title}</h3>
-            <p class="text-xs text-slate-600 leading-relaxed">${s.desc}</p>
-          </div>
-          <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
-            <div>
-              <div class="text-xs font-extrabold text-slate-900">${s.price}</div>
-              <div class="text-[10px] text-slate-500">${s.sla}</div>
-            </div>
-            <button onclick="openRegisterModal('${s.unit} - ${s.title}')" class="px-3.5 py-2 rounded-xl bg-brand-navy hover:bg-blue-950 text-white text-xs font-bold">
-              Pilih Layanan
-            </button>
-          </div>
-        </div>
-      `).join("");
+    function updateGalleryField(id, field, val) {
+      if (!isAuthenticatedAdmin) return;
+      galleryItems = galleryItems.map(g => g.id === id ? { ...g, [field]: val } : g);
+      persistLocal();
     }
 
-    function renderCrewTasks() {
-      const container = document.getElementById("crew-task-list");
-      const tasks = ordersData.filter(o => o.status !== "Selesai");
-      if (tasks.length === 0) {
-        container.innerHTML = `<div class="bg-white rounded-3xl p-8 text-center text-xs font-bold text-slate-500 col-span-full">Tidak ada antrean tugas aktif saat ini.</div>`;
-        return;
-      }
-      container.innerHTML = tasks.map(t => `
-        <div class="bg-white rounded-3xl p-5 border border-slate-200/80 shadow-sm space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="font-mono text-xs font-bold text-brand-navy">${t.member_code}</span>
-            <span class="px-2.5 py-1 rounded-full text-[10px] font-bold border ${statusBadgeClass(t.status)}">${t.status}</span>
-          </div>
-          <div>
-            <div class="text-sm font-extrabold text-slate-900">${t.full_name}</div>
-            <div class="text-xs font-semibold text-sky-700">${t.program_choice}</div>
-            <div class="text-xs text-slate-500 mt-1">${t.address || "Area Sukabumi"}</div>
-          </div>
-          <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-100">
-            <button onclick="updateOrderStatus('${t.id}', 'Pickup / Jadwal Crew')" class="px-3 py-1.5 rounded-xl bg-purple-50 text-purple-700 text-[11px] font-bold">Pickup / Jadwal</button>
-            <button onclick="updateOrderStatus('${t.id}', 'Sedang Diproses')" class="px-3 py-1.5 rounded-xl bg-sky-50 text-sky-700 text-[11px] font-bold">Proses</button>
-            <button onclick="updateOrderStatus('${t.id}', 'Selesai')" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-[11px] font-bold">Selesai</button>
-          </div>
-        </div>
-      `).join("");
+    function deleteGalleryItem(id) {
+      if (!isAuthenticatedAdmin) return;
+      galleryItems = galleryItems.filter(g => g.id !== id);
+      persistLocal();
+      showToast("Foto galeri dihapus.");
     }
 
-    function openRegisterModal(defaultProgram = "") {
-      if (!isAuthenticated) return;
-      const sel = document.getElementById("reg-program");
-      if (defaultProgram) {
-        const match = Array.from(sel.options).find(opt => opt.value.toLowerCase().includes(defaultProgram.toLowerCase()));
-        if (match) sel.value = match.value;
-      }
-      const modal = document.getElementById("register-modal");
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
-      lucide.createIcons();
+    function handleNewSectionFileUpload(event) {
+      if (!isAuthenticatedAdmin) return;
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        document.getElementById("sec-image").value = e.target.result;
+        showToast("Gambar section siap dipublikasikan.");
+      };
+      reader.readAsDataURL(file);
     }
 
-    function closeRegisterModal() {
-      const modal = document.getElementById("register-modal");
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
-    }
-
-    async function submitRegistration(e) {
+    function handleCreateLandingSection(e) {
       e.preventDefault();
-      if (!isAuthenticated) return;
+      if (!isAuthenticatedAdmin) return;
+      const title = document.getElementById("sec-title").value.trim();
+      const rawSlug = document.getElementById("sec-slug").value.trim().toLowerCase().replace(/[^a-z0-9-]+/g, "-");
+      const badgeText = document.getElementById("sec-badge").value.trim() || "LAYANAN UNGGULAN";
+      const bgTheme = document.getElementById("sec-theme").value;
+      const sortOrder = parseInt(document.getElementById("sec-order").value, 10) || 1;
+      const bodyText = document.getElementById("sec-body").value.trim();
+      const imageUrl = document.getElementById("sec-image").value.trim();
+      const ctaText = document.getElementById("sec-cta").value.trim() || "Pesan Sekarang";
+      const isPublished = document.getElementById("sec-published").checked;
 
-      const btn = document.getElementById("reg-submit-btn");
-      btn.disabled = true;
+      landingSections.push({
+        id: `sec-${Date.now()}`,
+        slug: rawSlug || `section-${Date.now()}`,
+        badge_text: badgeText,
+        title,
+        body_text: bodyText,
+        image_url: imageUrl,
+        cta_text: ctaText,
+        bg_theme: bgTheme,
+        sort_order: sortOrder,
+        is_published: isPublished
+      });
 
-      const nextNum = String(ordersData.length + 1).padStart(3, "0");
-      const newOrder = {
-        id: "ord-" + Date.now(),
-        member_code: `ABM-2026-${nextNum}`,
-        full_name: document.getElementById("reg-name").value.trim(),
-        whatsapp: document.getElementById("reg-wa").value.trim(),
-        email: document.getElementById("reg-email").value.trim(),
-        program_choice: document.getElementById("reg-program").value,
-        address: document.getElementById("reg-address").value.trim(),
-        notes: document.getElementById("reg-notes").value.trim(),
-        status: "Menunggu Verifikasi",
-        progress_percent: 15,
-        created_at: new Date().toISOString()
+      e.target.reset();
+      document.getElementById("sec-badge").value = "LAYANAN UNGGULAN";
+      document.getElementById("sec-image").value = "https://images.unsplash.com/photo-1582735689369-4fe89db7114c?auto=format&fit=crop&w=800&q=80";
+      document.getElementById("sec-cta").value = "Pesan Sekarang";
+      document.getElementById("sec-published").checked = true;
+
+      persistLocal();
+      showToast("Section / landing page baru berhasil ditambahkan!");
+    }
+
+    function toggleSectionPublish(id) {
+      if (!isAuthenticatedAdmin) return;
+      landingSections = landingSections.map(s => s.id === id ? { ...s, is_published: !s.is_published } : s);
+      persistLocal();
+      showToast("Status publikasi section diperbarui.");
+    }
+
+    function deleteLandingSection(id) {
+      if (!isAuthenticatedAdmin) return;
+      landingSections = landingSections.filter(s => s.id !== id);
+      persistLocal();
+      showToast("Section dihapus.");
+    }
+
+    // ======================================================================
+    // 9. LIVE PREVIEW ANDROID / MOBILE FRAME RENDERER
+    // ======================================================================
+    function setPreviewTab(tab) {
+      previewTab = tab;
+      renderAndroidPreview();
+    }
+
+    function renderAndroidPreview() {
+      if (!isAuthenticatedAdmin) return;
+      const publishedSections = landingSections
+        .filter(s => s.is_published)
+        .sort((a, b) => (a.sort_order || 1) - (b.sort_order || 1));
+
+      const themeClasses = {
+        navy: "bg-[#0F2557] text-white border-[#0F2557]",
+        crimson: "bg-[#D9232E] text-white border-[#D9232E]",
+        gold: "bg-amber-50 text-slate-900 border-amber-300",
+        white: "bg-white text-slate-900 border-slate-200"
       };
 
-      ordersData.unshift(newOrder);
-      saveCachedOrders();
+      const html = `
+        <div class="bg-[#0F2557] text-white/90 px-3.5 py-1 text-[10px] flex justify-between items-center shrink-0">
+          <span class="font-semibold truncate">${cmsSettings.company_name}</span>
+          <span>5G • 100%</span>
+        </div>
 
-      const client = getSupabase();
-      if (client) {
-        try {
-          await client.from("orders_members").insert([{
-            member_code: newOrder.member_code,
-            full_name: newOrder.full_name,
-            email: newOrder.email,
-            whatsapp: newOrder.whatsapp,
-            program_choice: newOrder.program_choice,
-            address: newOrder.address,
-            notes: newOrder.notes,
-            status: newOrder.status,
-            progress_percent: newOrder.progress_percent
-          }]);
-        } catch (_) {}
-      }
+        <div class="bg-white border-b border-slate-200 px-3 py-2 flex items-center justify-between shrink-0">
+          <div class="flex items-center gap-2 min-w-0">
+            ${getBrandLogoHTML(cmsSettings.logo_url, "w-9 h-9")}
+            <div class="min-w-0">
+              <div class="text-[11px] font-extrabold text-[#0F2557] truncate">ANGKASYA & ABADI</div>
+              <div class="text-[9px] font-mono font-bold text-amber-700">${cmsSettings.badge_code}</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <span class="px-2 py-1 rounded-lg bg-slate-100 text-[#0F2557] text-[10px] font-bold">Lacak</span>
+            <span class="px-2 py-1 rounded-lg bg-[#D9232E] text-white text-[10px] font-extrabold">Order</span>
+          </div>
+        </div>
 
-      btn.disabled = false;
-      document.getElementById("register-form").reset();
-      closeRegisterModal();
-      renderAllViews();
-      showToast(`Order ${newOrder.member_code} berhasil disimpan.`);
+        <div class="flex-1 overflow-y-auto p-3 space-y-4">
+          ${previewTab === "home" ? `
+            <div class="rounded-2xl bg-gradient-to-br from-[#0F2557] via-[#173679] to-[#0A193D] text-white p-3.5 shadow-sm grid-dot-pattern space-y-2.5">
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/15 text-amber-300 text-[9px] font-bold">
+                ${cmsSettings.hero_badge}
+              </span>
+              <h3 class="text-sm font-extrabold leading-snug">${cmsSettings.hero_title}</h3>
+              <p class="text-[10px] text-slate-200 leading-relaxed">${cmsSettings.hero_subtitle}</p>
+              <img src="${cmsSettings.hero_image_url}" alt="Hero" class="w-full h-28 object-cover rounded-xl border border-white/20" onerror="this.src='https://placehold.co/500x240/0F2557/FFFFFF?text=Hero+Banner'" />
+              <div class="grid grid-cols-3 gap-1.5 pt-1 text-center">
+                <div class="bg-white/10 rounded-lg p-1.5">
+                  <div class="text-xs font-black text-amber-300">${cmsSettings.stat_alumni}</div>
+                  <div class="text-[8px] text-slate-200">Order Selesai</div>
+                </div>
+                <div class="bg-white/10 rounded-lg p-1.5">
+                  <div class="text-xs font-black text-emerald-300">${cmsSettings.stat_visa_rate}</div>
+                  <div class="text-[8px] text-slate-200">Ketepatan SLA</div>
+                </div>
+                <div class="bg-white/10 rounded-lg p-1.5">
+                  <div class="text-xs font-black text-sky-300">${cmsSettings.stat_partners}</div>
+                  <div class="text-[8px] text-slate-200">Unit & Mitra</div>
+                </div>
+              </div>
+            </div>
+
+            ${publishedSections.map(sec => `
+              <div class="rounded-2xl border overflow-hidden shadow-2xs ${themeClasses[sec.bg_theme] || themeClasses.navy}">
+                ${sec.image_url ? `<img src="${sec.image_url}" alt="${sec.title}" class="w-full h-24 object-cover" onerror="this.style.display='none'" />` : ""}
+                <div class="p-3 space-y-1.5">
+                  <span class="text-[9px] font-extrabold uppercase px-2 py-0.5 rounded bg-black/15 inline-block">${sec.badge_text || "LAYANAN"}</span>
+                  <h4 class="text-xs font-extrabold leading-snug">${sec.title}</h4>
+                  <p class="text-[10px] opacity-90 leading-relaxed">${sec.body_text}</p>
+                  <div class="pt-1">
+                    <span class="inline-block px-3 py-1 rounded-lg bg-amber-400 text-[#0F2557] text-[10px] font-extrabold">${sec.cta_text || "Pesan"}</span>
+                  </div>
+                </div>
+              </div>
+            `).join("")}
+
+            <div class="space-y-1.5">
+              <div class="text-[11px] font-extrabold text-[#0F2557]">Galeri Layanan & Operasional</div>
+              <div class="grid grid-cols-2 gap-2">
+                ${galleryItems.filter(g => g.is_visible).map(g => `
+                  <div class="bg-white rounded-xl overflow-hidden border border-slate-200">
+                    <img src="${g.image_url}" alt="${g.title}" class="w-full h-20 object-cover" onerror="this.src='https://placehold.co/300x200/0F2557/FFFFFF?text=Galeri'" />
+                    <div class="p-1.5 text-[10px] font-bold text-slate-800 truncate">${g.title}</div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          ` : `
+            <div class="space-y-2">
+              <div class="text-xs font-extrabold text-[#0F2557]">Daftar Order & Member Aktif (${membersData.length})</div>
+              ${membersData.map(m => `
+                <div class="bg-white p-2.5 rounded-xl border border-slate-200 space-y-1">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[9px] font-mono font-bold text-[#0EA5E9]">${m.member_code}</span>
+                    <span class="px-2 py-0.5 rounded-full bg-sky-50 text-[#0F2557] text-[9px] font-bold">${m.status}</span>
+                  </div>
+                  <div class="text-xs font-extrabold text-slate-900">${m.full_name}</div>
+                  <div class="text-[10px] text-slate-500">${m.program_choice}</div>
+                </div>
+              `).join("")}
+            </div>
+          `}
+        </div>
+
+        <div class="bg-white border-t border-slate-200 px-3 py-1.5 flex items-center justify-around shrink-0">
+          <button onclick="setPreviewTab('home')" class="flex flex-col items-center text-[10px] font-bold ${previewTab === 'home' ? 'text-[#0F2557]' : 'text-slate-400'}">
+            <i data-lucide="home" class="w-4 h-4"></i>
+            <span>Beranda</span>
+          </button>
+          <button onclick="setPreviewTab('member')" class="flex flex-col items-center text-[10px] font-bold ${previewTab === 'member' ? 'text-[#0F2557]' : 'text-slate-400'}">
+            <i data-lucide="users" class="w-4 h-4"></i>
+            <span>Order (${membersData.length})</span>
+          </button>
+        </div>
+      `;
+
+      const deskTarget = document.getElementById("preview-frame-desktop");
+      const modalTarget = document.getElementById("preview-frame-modal");
+      if (deskTarget) deskTarget.innerHTML = html;
+      if (modalTarget) modalTarget.innerHTML = html;
+      lucide.createIcons();
+    }
+
+    function openPreviewModal() {
+      if (!isAuthenticatedAdmin) return;
+      const modal = document.getElementById("preview-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      renderAndroidPreview();
+    }
+
+    function closePreviewModal() {
+      const modal = document.getElementById("preview-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    // ======================================================================
+    // 10. MASTER RENDER & INITIALIZATION
+    // ======================================================================
+    function renderAllViews() {
+      if (!isAuthenticatedAdmin) return;
+      document.getElementById("admin-header-logo").innerHTML = getBrandLogoHTML(cmsSettings.logo_url, "w-11 h-11");
+      renderMembersStatsAndTable();
+      syncCmsInputsFromState();
+      renderAndroidPreview();
+      lucide.createIcons();
     }
 
     window.addEventListener("DOMContentLoaded", () => {
-      lucide.createIcons();
-      try {
-        const saved = JSON.parse(sessionStorage.getItem(AUTH_SESSION_KEY) || "null");
-        if (saved && (saved.email || "").toLowerCase() === ADMIN_EMAIL) {
-          applyAuthGate(true, ADMIN_EMAIL);
-          fetchAllData();
-          return;
-        }
-      } catch (_) {}
-      applyAuthGate(false, "");
+      const savedSession = JSON.parse(sessionStorage.getItem(SESSION_STORAGE_KEY) || "null");
+      if (savedSession && (savedSession.email || "").toLowerCase() === ALLOWED_SUPER_ADMIN_EMAIL) {
+        applyAuthGateState(true, ALLOWED_SUPER_ADMIN_EMAIL);
+        refreshDataFromBackend();
+      } else {
+        applyAuthGateState(false, "");
+      }
     });
   </script>
 </body>
