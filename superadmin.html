@@ -74,69 +74,70 @@
   <!-- ======================================================================
        LAYAR LOGIN SUPER ADMIN (WAJIB LOGIN SEBELUM MASUK DASHBOARD)
        ====================================================================== -->
-  <div id="login-screen" class="min-h-screen bg-gradient-to-br from-[#0F2557] via-[#153170] to-[#08132E] jp-dot-pattern flex items-center justify-center p-4">
-    <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl border border-white/20 overflow-hidden">
-      <div class="bg-[#0F2557] text-white px-6 py-5 flex items-center gap-3.5 border-b border-white/10">
-        <div id="login-brand-logo" class="w-14 h-14 shrink-0"></div>
-        <div class="min-w-0">
-          <div class="flex items-center gap-2">
-            <span class="font-extrabold text-sm sm:text-base tracking-tight">LPK Hikari Pelangi Internasional</span>
-          </div>
-          <div class="font-jp font-bold text-xs text-amber-300 mt-0.5">光虹国際 • Portal Super Admin</div>
-          <p class="text-[11px] text-slate-300 mt-0.5">Lembaga Pelatihan Kerja & Persiapan Keberangkatan Jepang</p>
+  <div id="login-screen" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-[#0F2557] via-[#132E6B] to-[#091636] jp-dot-pattern">
+    <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl border border-slate-200/80 overflow-hidden">
+      <div class="bg-[#0F2557] px-6 py-6 text-white text-center relative">
+        <div class="w-16 h-16 mx-auto mb-3 flex items-center justify-center" id="login-logo-box"></div>
+        <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 text-amber-300 text-[11px] font-bold mb-1">
+          <span class="font-jp">光虹国際</span>
+          <span>•</span>
+          <span>LPK Hikari Pelangi Internasional</span>
         </div>
+        <h1 class="text-lg font-extrabold tracking-tight">Login Super Admin</h1>
+        <p class="text-xs text-slate-300 mt-0.5">Silakan masuk untuk mengelola data member & landing page</p>
       </div>
 
       <form onsubmit="handleAdminLogin(event)" class="p-6 space-y-4">
-        <div>
-          <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#D9232E]">Autentikasi Administrator</span>
-          <h1 class="text-lg font-extrabold text-[#0F2557] mt-0.5">Masuk ke Dashboard Super Admin</h1>
-          <p class="text-xs text-slate-500 mt-0.5">Silakan login terlebih dahulu untuk mengelola data member dan konten landing page LPK.</p>
+        <div id="login-error-box" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold flex items-center gap-2">
+          <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
+          <span id="login-error-text">Email atau password tidak sesuai.</span>
         </div>
 
-        <div id="login-error-box" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold"></div>
-
         <div>
-          <label class="text-[11px] font-bold text-slate-700 block mb-1">Email / Username Super Admin</label>
+          <label for="login-email" class="block text-xs font-bold text-slate-700 mb-1.5">Email Super Admin</label>
           <div class="relative">
-            <i data-lucide="user-check" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-            <input type="text" id="login-identity" required placeholder="admin@hikaripelangi.id" class="w-full pl-9 pr-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold focus:outline-none focus:bg-white focus:border-[#0F2557]" />
+            <i data-lucide="mail" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input
+              type="email"
+              id="login-email"
+              required
+              autocomplete="username"
+              placeholder="Masukkan email admin"
+              class="w-full pl-10 pr-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-800 focus:outline-none focus:bg-white focus:border-[#0F2557]"
+            />
           </div>
         </div>
 
         <div>
-          <label class="text-[11px] font-bold text-slate-700 block mb-1">Kata Sandi (Password)</label>
+          <label for="login-password" class="block text-xs font-bold text-slate-700 mb-1.5">Password</label>
           <div class="relative">
             <i data-lucide="lock" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-            <input type="password" id="login-password" required placeholder="Masukkan kata sandi super admin" class="w-full pl-9 pr-10 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold focus:outline-none focus:bg-white focus:border-[#0F2557]" />
-            <button type="button" onclick="toggleLoginPasswordVisibility()" class="text-slate-400 hover:text-slate-700 absolute right-3 top-1/2 -translate-y-1/2" title="Tampilkan / Sembunyikan Password">
+            <input
+              type="password"
+              id="login-password"
+              required
+              autocomplete="current-password"
+              placeholder="Masukkan password"
+              class="w-full pl-10 pr-10 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-800 focus:outline-none focus:bg-white focus:border-[#0F2557]"
+            />
+            <button type="button" onclick="togglePasswordVisibility()" aria-label="Tampilkan atau sembunyikan password" class="text-slate-400 hover:text-slate-600 absolute right-3 top-1/2 -translate-y-1/2">
               <i id="login-eye-icon" data-lucide="eye" class="w-4 h-4"></i>
             </button>
           </div>
         </div>
 
-        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 text-[11px] text-slate-600 flex items-center justify-between gap-2">
-          <div>
-            <span class="font-bold text-[#0F2557]">Akses Demo:</span>
-            <span class="font-mono">admin@hikaripelangi.id</span> / <span class="font-mono">Hikari2026!</span>
-          </div>
-          <button type="button" onclick="fillDemoAdminCredentials()" class="px-2.5 py-1 rounded-lg bg-[#0F2557] text-amber-300 font-bold text-[10px] shrink-0 hover:bg-blue-950">
-            Isi Otomatis
-          </button>
-        </div>
-
-        <button type="submit" class="w-full py-3 bg-[#0F2557] hover:bg-blue-950 text-amber-300 text-xs font-extrabold rounded-xl flex items-center justify-center gap-2 shadow-md transition-all active:scale-[0.99]">
+        <button type="submit" class="w-full py-3 rounded-xl bg-[#D9232E] hover:bg-rose-700 text-white text-xs font-extrabold tracking-wide shadow-md flex items-center justify-center gap-2 transition-all active:scale-[0.99]">
           <i data-lucide="log-in" class="w-4 h-4"></i>
-          <span>Login Super Admin</span>
+          <span>Masuk ke Dashboard</span>
         </button>
       </form>
     </div>
   </div>
 
   <!-- ======================================================================
-       APLIKASI UTAMA SUPER ADMIN (TAMPIL SETELAH LOGIN BERHASIL)
+       APLIKASI UTAMA SUPER ADMIN (MUNCUL SETELAH LOGIN BERHASIL)
        ====================================================================== -->
-  <div id="dashboard-shell" class="hidden min-h-screen">
+  <div id="admin-app-shell" class="hidden min-h-screen flex flex-col">
 
     <!-- TOP BAR SUPER ADMIN -->
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-2xs">
@@ -147,25 +148,20 @@
           <div class="min-w-0">
             <div class="flex items-center gap-2">
               <span class="font-extrabold text-sm sm:text-base text-[#0F2557] truncate">
-                Super Admin — LPK Hikari Pelangi Internasional
+                Super Admin CMS
               </span>
               <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 font-jp font-bold text-[11px]">
                 光虹国際
               </span>
             </div>
             <p class="text-[11px] text-slate-500 font-medium truncate">
-              Lembaga Pelatihan Kerja Jepang • Kontrol Landing Page & Member
+              LPK Hikari Pelangi Internasional • Kontrol Landing Page & Member
             </p>
           </div>
         </div>
 
-        <!-- Session Info & Actions -->
+        <!-- Quick Actions + Logout -->
         <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
-          <div id="session-admin-badge" class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
-            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-            <span id="session-admin-email">Super Admin</span>
-          </div>
-
           <button onclick="openPreviewModal()" class="xl:hidden px-3 py-2 rounded-xl bg-[#0EA5E9] hover:bg-sky-600 text-white text-xs font-bold flex items-center gap-1.5 shadow-xs transition-all">
             <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
             <span>Preview HP</span>
@@ -176,7 +172,7 @@
             <span class="hidden sm:inline">Simpan & Sinkron</span>
           </button>
 
-          <button onclick="handleAdminLogout()" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-[#D9232E] text-[#D9232E] hover:text-white border border-rose-200 hover:border-[#D9232E] text-xs font-extrabold flex items-center gap-1.5 transition-all active:scale-95">
+          <button onclick="handleAdminLogout()" id="btn-logout" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-[#D9232E] text-[#D9232E] hover:text-white border border-rose-200 text-xs font-extrabold flex items-center gap-1.5 transition-all active:scale-95">
             <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
             <span>Logout</span>
           </button>
@@ -185,17 +181,17 @@
     </header>
 
     <!-- MAIN WORKSPACE (DASHBOARD CONTROLS + LIVE ANDROID PREVIEW) -->
-    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-5 grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+    <div class="max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-5 grid grid-cols-1 xl:grid-cols-12 gap-6 items-start flex-1">
 
       <!-- LEFT / MAIN COLUMN: NAVIGATION TABS + MODULE CONTENT (8 COLS ON XL) -->
       <main class="xl:col-span-8 space-y-5">
 
-        <!-- MODULE TABS (3 TAB UTAMA LPK HIKARI PELANGI INTERNASIONAL) -->
-        <div class="bg-white p-1.5 rounded-2xl border border-slate-200 shadow-2xs grid grid-cols-1 sm:grid-cols-3 gap-1.5">
+        <!-- MODULE TABS (TANPA TAB DATABASE) -->
+        <div class="bg-white p-1.5 rounded-2xl border border-slate-200 shadow-2xs grid grid-cols-3 gap-1.5">
           <button onclick="switchAdminTab('members')" id="tab-btn-members" class="py-2.5 px-3 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 transition-all bg-[#0F2557] text-amber-300 shadow-xs">
             <i data-lucide="users" class="w-4 h-4"></i>
             <span>Manajemen Member</span>
-            <span id="badge-member-count" class="px-1.5 py-0.5 rounded-full bg-white/15 text-white text-[10px]">0</span>
+            <span id="badge-member-count" class="px-1.5 py-0.2 rounded-full bg-white/15 text-white text-[10px]">0</span>
           </button>
 
           <button onclick="switchAdminTab('cms')" id="tab-btn-cms" class="py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all text-slate-600 hover:bg-slate-100">
@@ -209,11 +205,10 @@
           </button>
         </div>
 
-        <!-- ====================================================================
-             TAB 1: MANAJEMEN MEMBER (REKAP PENDAFTAR, EDIT & DELETE MEMBER)
-             ==================================================================== -->
+        <!-- ==================================================================
+             TAB 1: MANAJEMEN MEMBER
+             ================================================================== -->
         <section id="panel-members" class="space-y-4">
-          <!-- Summary Metrics -->
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-2xs">
               <div class="text-[11px] font-semibold text-slate-500">Total Member</div>
@@ -233,15 +228,14 @@
             </div>
           </div>
 
-          <!-- Search, Filter & Add Member Bar -->
           <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs space-y-3">
             <div class="flex flex-col sm:flex-row gap-2.5">
               <div class="relative flex-1">
                 <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-                <input type="text" id="member-search" oninput="renderMembersTable()" placeholder="Cari nama, kode member, email, WhatsApp, atau program..." class="w-full pl-9 pr-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:bg-white focus:border-[#0F2557]" />
+                <input type="text" id="member-search" oninput="renderMembersStatsAndTable()" placeholder="Cari nama, kode member, email, WhatsApp, atau program..." class="w-full pl-9 pr-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:bg-white focus:border-[#0F2557]" />
               </div>
 
-              <select id="member-status-filter" onchange="renderMembersTable()" class="px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-700 focus:outline-none focus:border-[#0F2557]">
+              <select id="member-status-filter" onchange="renderMembersStatsAndTable()" class="px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-700 focus:outline-none focus:border-[#0F2557]">
                 <option value="ALL">Semua Status Seleksi</option>
                 <option value="Menunggu Verifikasi">Menunggu Verifikasi</option>
                 <option value="Lolos Administrasi">Lolos Administrasi</option>
@@ -257,23 +251,20 @@
               </button>
             </div>
 
-            <!-- Members Table / List -->
-            <div id="members-list-container" class="space-y-2.5 pt-1">
-              <!-- Rendered by JS -->
-            </div>
+            <div id="members-list-container" class="space-y-2.5 pt-1"></div>
           </div>
         </section>
 
-        <!-- ====================================================================
+        <!-- ==================================================================
              TAB 2: BRANDING LOGO, HERO BANNER, STATISTIK & GALERI FOTO CMS
-             ==================================================================== -->
+             ================================================================== -->
         <section id="panel-cms" class="hidden space-y-4">
 
           <!-- 1. GANTI LOGO LPK HIKARI PELANGI INTERNASIONAL -->
           <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-2xs space-y-4">
             <div class="flex items-center justify-between border-b border-slate-100 pb-3">
               <div>
-                <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#D9232E]">Identitas LPK Jepang</span>
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#D9232E]">Identitas LPK</span>
                 <h2 class="text-sm sm:text-base font-extrabold text-[#0F2557]">1. Ganti Logo LPK Hikari Pelangi Internasional (光虹国際)</h2>
               </div>
               <button onclick="resetLogoToDefault()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center gap-1">
@@ -323,7 +314,6 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
-              <!-- Hero Image Box -->
               <div class="md:col-span-5 space-y-2">
                 <div class="relative rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 aspect-video md:aspect-[4/3]">
                   <img id="cms-hero-preview" src="" alt="Hero Banner" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/600x400/0F2557/FFFFFF?text=Hero+Banner'" />
@@ -336,7 +326,6 @@
                 <input type="text" id="cms-hero-url" oninput="liveUpdateCmsField('hero_image_url', this.value)" placeholder="URL Foto Hero Banner..." class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-[11px] focus:outline-none focus:border-[#0F2557]" />
               </div>
 
-              <!-- Hero Copy & Stats -->
               <div class="md:col-span-7 space-y-3">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   <div>
@@ -381,7 +370,7 @@
           <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-2xs space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
               <div>
-                <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-600">Dokumentasi Visual LPK</span>
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-600">Dokumentasi Visual</span>
                 <h2 class="text-sm sm:text-base font-extrabold text-[#0F2557]">3. Kelola Galeri Foto Landing Page</h2>
               </div>
               <button type="button" onclick="addGalleryItem()" class="px-3.5 py-2 bg-[#0F2557] hover:bg-blue-950 text-white text-xs font-bold rounded-xl inline-flex items-center gap-1.5 self-start sm:self-auto">
@@ -390,15 +379,13 @@
               </button>
             </div>
 
-            <div id="cms-gallery-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <!-- Rendered by JS -->
-            </div>
+            <div id="cms-gallery-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
           </div>
         </section>
 
-        <!-- ====================================================================
-             TAB 3: BUAT SECTION / LANDING PAGE BARU (DYNAMIC LANDING BUILDER)
-             ==================================================================== -->
+        <!-- ==================================================================
+             TAB 3: BUAT SECTION / LANDING PAGE BARU
+             ================================================================== -->
         <section id="panel-sections" class="hidden space-y-4">
           <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-2xs space-y-4">
             <div class="border-b border-slate-100 pb-3">
@@ -410,12 +397,12 @@
             <form onsubmit="handleCreateLandingSection(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
               <div>
                 <label class="text-[11px] font-bold text-slate-700 block mb-1">Judul Section / Halaman *</label>
-                <input type="text" id="sec-title" required placeholder="Contoh: Gelombang Khusus SSW Kaigo 2026" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold focus:outline-none focus:border-[#0F2557]" />
+                <input type="text" id="sec-title" required placeholder="Contoh: Gelombang Khusus SSW Kaigo" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold focus:outline-none focus:border-[#0F2557]" />
               </div>
 
               <div>
                 <label class="text-[11px] font-bold text-slate-700 block mb-1">Slug Halaman / Penanda *</label>
-                <input type="text" id="sec-slug" required placeholder="contoh: ssw-kaigo-2026" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-mono focus:outline-none focus:border-[#0F2557]" />
+                <input type="text" id="sec-slug" required placeholder="contoh: ssw-kaigo-hikari" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-mono focus:outline-none focus:border-[#0F2557]" />
               </div>
 
               <div>
@@ -473,27 +460,19 @@
               </div>
             </form>
 
-            <!-- Daftar Section Terbuat -->
-            <div id="sections-list-container" class="space-y-2.5">
-              <!-- Rendered by JS -->
-            </div>
+            <div id="sections-list-container" class="space-y-2.5"></div>
           </div>
         </section>
 
       </main>
 
-      <!-- ======================================================================
+      <!-- ==================================================================
            RIGHT COLUMN: LIVE PREVIEW ANDROID / MOBILE FRAME (4 COLS ON XL)
-           ====================================================================== -->
+           ================================================================== -->
       <aside id="desktop-preview-col" class="hidden xl:block xl:col-span-4 sticky top-20">
         <div class="bg-slate-900 rounded-[36px] p-3 shadow-2xl border-4 border-slate-800 max-w-[390px] mx-auto">
-          <!-- Phone Speaker Notch -->
           <div class="w-24 h-1.5 bg-slate-700 rounded-full mx-auto mb-2"></div>
-
-          <!-- Mobile Screen Mount Target -->
-          <div id="preview-frame-desktop" class="bg-slate-50 rounded-[26px] overflow-hidden h-[720px] flex flex-col">
-            <!-- Rendered by renderAndroidPreview() -->
-          </div>
+          <div id="preview-frame-desktop" class="bg-slate-50 rounded-[26px] overflow-hidden h-[720px] flex flex-col"></div>
         </div>
       </aside>
 
@@ -514,9 +493,7 @@
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
-      <div id="preview-frame-modal" class="bg-slate-50 rounded-[24px] overflow-hidden flex-1 flex flex-col min-h-[540px]">
-        <!-- Rendered by renderAndroidPreview() -->
-      </div>
+      <div id="preview-frame-modal" class="bg-slate-50 rounded-[24px] overflow-hidden flex-1 flex flex-col min-h-[540px]"></div>
     </div>
   </div>
 
@@ -547,7 +524,7 @@
           </div>
           <div>
             <label class="text-[11px] font-bold text-slate-700 block mb-1">Email *</label>
-            <input type="email" id="m-form-email" required placeholder="siswa@email.com" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs" />
+            <input type="email" id="m-form-email" required placeholder="peserta@email.com" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs" />
           </div>
         </div>
 
@@ -587,35 +564,108 @@
   </div>
 
   <!-- ======================================================================
-       JAVASCRIPT: AUTH LOGIN/LOGOUT, LPK HIKARI PELANGI CMS & LIVE PREVIEW
+       JAVASCRIPT: AUTHENTICATION, CMS STATE & LIVE ANDROID PREVIEW
        ====================================================================== -->
   <script>
     // ======================================================================
-    // 1. KONFIGURASI BACKEND INTERNAL LPK HIKARI PELANGI INTERNASIONAL
+    // 1. AUTENTIKASI SUPER ADMIN (LPK HIKARI PELANGI INTERNASIONAL)
     // ======================================================================
-    const SUPABASE_ENDPOINT = "https://xwouwfxsxkpqiveixqqq.supabase.co";
-    const SUPABASE_ANON_KEY = "sb_publishable_Crr0K7NB9GnMAftGsz2Sqw_sTlpDkwx";
+    const ADMIN_AUTH_EMAIL = "hpi@gmail.com";
+    const ADMIN_AUTH_PASS = "Hpi123";
+    const AUTH_SESSION_KEY = "hpi_superadmin_logged_in_v1";
 
-    const SUPERADMIN_CREDENTIALS = {
-      email: "admin@hikaripelangi.id",
-      username: "admin_hikari",
-      password: "Hikari2026!",
-      displayName: "Super Admin Hikari"
-    };
+    function isAuthenticated() {
+      return sessionStorage.getItem(AUTH_SESSION_KEY) === "true";
+    }
 
-    const SESSION_STORAGE_KEY = "hpi_superadmin_session_v1";
+    function applyAuthGate() {
+      const loggedIn = isAuthenticated();
+      const loginScreen = document.getElementById("login-screen");
+      const appShell = document.getElementById("admin-app-shell");
 
-    let supabaseClient = null;
-    if (window.supabase && SUPABASE_ENDPOINT && SUPABASE_ANON_KEY) {
-      supabaseClient = window.supabase.createClient(SUPABASE_ENDPOINT, SUPABASE_ANON_KEY);
+      if (loggedIn) {
+        loginScreen.classList.add("hidden");
+        appShell.classList.remove("hidden");
+        renderAllViews();
+      } else {
+        appShell.classList.add("hidden");
+        loginScreen.classList.remove("hidden");
+        document.getElementById("login-logo-box").innerHTML = getBrandLogoHTML(cmsSettings.logo_url, "w-16 h-16");
+      }
+      lucide.createIcons();
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const emailInput = (document.getElementById("login-email").value || "").trim().toLowerCase();
+      const passInput = document.getElementById("login-password").value || "";
+      const errBox = document.getElementById("login-error-box");
+      const errText = document.getElementById("login-error-text");
+
+      if (emailInput === ADMIN_AUTH_EMAIL.toLowerCase() && passInput === ADMIN_AUTH_PASS) {
+        errBox.classList.add("hidden");
+        sessionStorage.setItem(AUTH_SESSION_KEY, "true");
+        document.getElementById("login-password").value = "";
+        applyAuthGate();
+        showToast("Selamat datang di Super Admin LPK Hikari Pelangi Internasional!");
+      } else {
+        errText.textContent = "Email atau password salah. Silakan periksa kembali kredensial Anda.";
+        errBox.classList.remove("hidden");
+        lucide.createIcons();
+      }
+    }
+
+    function handleAdminLogout() {
+      sessionStorage.removeItem(AUTH_SESSION_KEY);
+      document.getElementById("login-email").value = "";
+      document.getElementById("login-password").value = "";
+      document.getElementById("login-error-box").classList.add("hidden");
+      closePreviewModal();
+      closeMemberFormModal();
+      applyAuthGate();
+      showToast("Anda telah logout dari Super Admin.");
+    }
+
+    function togglePasswordVisibility() {
+      const input = document.getElementById("login-password");
+      const icon = document.getElementById("login-eye-icon");
+      if (input.type === "password") {
+        input.type = "text";
+        icon.setAttribute("data-lucide", "eye-off");
+      } else {
+        input.type = "password";
+        icon.setAttribute("data-lucide", "eye");
+      }
+      lucide.createIcons();
     }
 
     // ======================================================================
-    // 2. LOGO BAWAAN LPK HIKARI PELANGI INTERNASIONAL (光虹国際)
+    // 2. KONFIGURASI LATAR BELAKANG SUPABASE (TANPA DITAMPILKAN DI UI)
+    // ======================================================================
+    const RAW_SB_URL = "https://xwouwfxsxkpqiveixqqq.supabase.co/rest/v1/";
+    const SB_KEY = "sb_publishable_Crr0K7NB9GnMAftGsz2Sqw_sTlpDkwx";
+
+    function normalizeSupabaseUrl(rawUrl) {
+      if (!rawUrl) return "";
+      return rawUrl.trim().replace(/\/rest\/v1\/?$/i, "").replace(/\/+$/, "");
+    }
+
+    let supabaseClient = null;
+    try {
+      const cleanUrl = normalizeSupabaseUrl(RAW_SB_URL);
+      if (cleanUrl && SB_KEY && window.supabase) {
+        supabaseClient = window.supabase.createClient(cleanUrl, SB_KEY);
+      }
+    } catch (_) {
+      supabaseClient = null;
+    }
+
+    // ======================================================================
+    // 3. LOGO BAWAAN LPK HIKARI PELANGI INTERNASIONAL (光虹国際)
     // ======================================================================
     function getBrandLogoHTML(customUrl, sizeClass = "w-11 h-11") {
       if (customUrl && customUrl.trim() !== "") {
-        return `<img src="${customUrl}" alt="Logo LPK Hikari Pelangi Internasional" class="${sizeClass} rounded-full object-cover border-2 border-[#0F2557] bg-white shadow-2xs" onerror="this.onerror=null;this.src='https://placehold.co/120x120/0F2557/FFFFFF?text=HPI'" />`;
+        return `<img src="${customUrl}" alt="Logo Hikari Pelangi Internasional" class="${sizeClass} rounded-full object-cover border-2 border-[#0F2557] bg-white shadow-2xs" onerror="this.onerror=null;this.src='https://placehold.co/120x120/0F2557/FFFFFF?text=HPI'" />`;
       }
       return `
         <svg viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg" class="${sizeClass} drop-shadow-2xs">
@@ -641,13 +691,13 @@
     }
 
     // ======================================================================
-    // 3. DATA AWAL KHUSUS LPK HIKARI PELANGI INTERNASIONAL
+    // 4. DATA AWAL KHUSUS LPK HIKARI PELANGI INTERNASIONAL
     // ======================================================================
     const DEFAULT_CMS = {
       lpk_name: "LPK Hikari Pelangi Internasional",
       japanese_name: "光虹国際",
       logo_url: "",
-      hero_badge: "LPK Persiapan Kerja & Bahasa Jepang",
+      hero_badge: "LPK Pelatihan & Penempatan Kerja Jepang",
       hero_title: "Wujudkan Karier Impian Kerja Resmi di Jepang Bersama Hikari Pelangi",
       hero_subtitle: "Pelatihan bahasa Jepang N5–N4 intensif, pendampingan Tokutei Ginou (SSW) & Magang hingga penempatan kerja resmi di Jepang.",
       hero_image_url: "https://images.unsplash.com/photo-1528164344705-47542687000d?auto=format&fit=crop&w=900&q=80",
@@ -668,7 +718,7 @@
       },
       {
         id: "gal-2",
-        title: "Pelepasan Keberangkatan Bandara",
+        title: "Pelepasan Keberangkatan ke Jepang",
         category: "Pelepasan",
         image_url: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=600&q=80",
         sort_order: 2,
@@ -687,7 +737,7 @@
     const DEFAULT_SECTIONS = [
       {
         id: "sec-default-1",
-        slug: "promo-ssw-kaigo-2026",
+        slug: "program-ssw-hikari",
         badge_text: "PROGRAM UNGGULAN SSW",
         title: "Penerimaan Kelas Khusus Tokutei Ginou Kaigo & Manufaktur",
         body_text: "Bimbingan bahasa Jepang hingga lulus ujian JFT-Basic A2 & SSW, simulasi wawancara perusahaan Jepang, serta pendampingan visa resmi.",
@@ -736,110 +786,15 @@
     ];
 
     let cmsSettings = JSON.parse(localStorage.getItem("hpi_cms_settings_v1")) || { ...DEFAULT_CMS };
-    cmsSettings.lpk_name = "LPK Hikari Pelangi Internasional";
-    cmsSettings.japanese_name = "光虹国際";
-
     let galleryItems = JSON.parse(localStorage.getItem("hpi_gallery_items_v1")) || [...DEFAULT_GALLERY];
     let landingSections = JSON.parse(localStorage.getItem("hpi_landing_sections_v1")) || [...DEFAULT_SECTIONS];
     let membersData = JSON.parse(localStorage.getItem("hpi_members_data_v1")) || [...DEFAULT_MEMBERS_DATA];
 
     let activeAdminTab = "members";
-    let previewTab = "home"; // 'home' | 'member'
-    let currentSession = JSON.parse(localStorage.getItem(SESSION_STORAGE_KEY) || "null");
+    let previewTab = "home";
 
     // ======================================================================
-    // 4. AUTENTIKASI LOGIN & LOGOUT SUPER ADMIN
-    // ======================================================================
-    function isLoggedIn() {
-      return Boolean(currentSession && currentSession.authenticated && currentSession.email);
-    }
-
-    function applyAuthViewState() {
-      const loginScreen = document.getElementById("login-screen");
-      const dashboardShell = document.getElementById("dashboard-shell");
-      const loginLogo = document.getElementById("login-brand-logo");
-
-      if (loginLogo) {
-        loginLogo.innerHTML = getBrandLogoHTML(cmsSettings.logo_url, "w-14 h-14");
-      }
-
-      if (isLoggedIn()) {
-        loginScreen.classList.add("hidden");
-        dashboardShell.classList.remove("hidden");
-        const emailEl = document.getElementById("session-admin-email");
-        if (emailEl) {
-          emailEl.textContent = currentSession.email;
-        }
-        renderAllViews();
-      } else {
-        loginScreen.classList.remove("hidden");
-        dashboardShell.classList.add("hidden");
-        closeMemberFormModal();
-        closePreviewModal();
-      }
-      lucide.createIcons();
-    }
-
-    function fillDemoAdminCredentials() {
-      document.getElementById("login-identity").value = SUPERADMIN_CREDENTIALS.email;
-      document.getElementById("login-password").value = SUPERADMIN_CREDENTIALS.password;
-      document.getElementById("login-error-box").classList.add("hidden");
-    }
-
-    function toggleLoginPasswordVisibility() {
-      const input = document.getElementById("login-password");
-      const icon = document.getElementById("login-eye-icon");
-      if (input.type === "password") {
-        input.type = "text";
-        icon.setAttribute("data-lucide", "eye-off");
-      } else {
-        input.type = "password";
-        icon.setAttribute("data-lucide", "eye");
-      }
-      lucide.createIcons();
-    }
-
-    function handleAdminLogin(event) {
-      event.preventDefault();
-      const identity = document.getElementById("login-identity").value.trim().toLowerCase();
-      const password = document.getElementById("login-password").value;
-      const errBox = document.getElementById("login-error-box");
-
-      const validIdentity =
-        identity === SUPERADMIN_CREDENTIALS.email.toLowerCase() ||
-        identity === SUPERADMIN_CREDENTIALS.username.toLowerCase();
-
-      if (!validIdentity || password !== SUPERADMIN_CREDENTIALS.password) {
-        errBox.textContent = "Email/username atau kata sandi Super Admin tidak sesuai.";
-        errBox.classList.remove("hidden");
-        showToast("Login gagal. Periksa kredensial Super Admin.", "error");
-        return;
-      }
-
-      errBox.classList.add("hidden");
-      currentSession = {
-        authenticated: true,
-        email: SUPERADMIN_CREDENTIALS.email,
-        displayName: SUPERADMIN_CREDENTIALS.displayName,
-        loginAt: new Date().toISOString()
-      };
-      localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(currentSession));
-      document.getElementById("login-password").value = "";
-      applyAuthViewState();
-      hydrateRemoteMembersIfAvailable();
-      showToast("Berhasil login ke Dashboard LPK Hikari Pelangi Internasional!");
-    }
-
-    function handleAdminLogout() {
-      currentSession = null;
-      localStorage.removeItem(SESSION_STORAGE_KEY);
-      document.getElementById("login-password").value = "";
-      applyAuthViewState();
-      showToast("Anda telah logout dari Super Admin.");
-    }
-
-    // ======================================================================
-    // 5. NOTIFIKASI & PERSISTENCE LOKAL + SINKRONISASI LATAR BELAKANG
+    // 5. NOTIFIKASI & PERSISTENCE LOKAL + SYNC SILENT
     // ======================================================================
     function showToast(message, type = "success") {
       const wrapper = document.getElementById("toast-wrapper");
@@ -859,38 +814,18 @@
       clearTimeout(window.__toastTimer);
       window.__toastTimer = setTimeout(() => {
         wrapper.classList.add("hidden");
-      }, 3400);
+      }, 3200);
     }
 
     function persistLocal() {
-      cmsSettings.lpk_name = "LPK Hikari Pelangi Internasional";
-      cmsSettings.japanese_name = "光虹国際";
       localStorage.setItem("hpi_cms_settings_v1", JSON.stringify(cmsSettings));
       localStorage.setItem("hpi_gallery_items_v1", JSON.stringify(galleryItems));
       localStorage.setItem("hpi_landing_sections_v1", JSON.stringify(landingSections));
       localStorage.setItem("hpi_members_data_v1", JSON.stringify(membersData));
-      if (isLoggedIn()) {
-        renderAllViews();
-      }
-    }
-
-    async function hydrateRemoteMembersIfAvailable() {
-      if (!supabaseClient) return;
-      try {
-        const { data, error } = await supabaseClient.from("profiles").select("*").limit(50);
-        if (!error && Array.isArray(data) && data.length > 0) {
-          membersData = data;
-          localStorage.setItem("hpi_members_data_v1", JSON.stringify(membersData));
-          if (isLoggedIn()) {
-            renderMembersStatsAndTable();
-            renderAndroidPreview();
-          }
-        }
-      } catch (_) {}
+      renderAllViews();
     }
 
     async function syncAllChanges() {
-      if (!isLoggedIn()) return;
       persistLocal();
       if (supabaseClient) {
         try {
@@ -900,14 +835,13 @@
           }
         } catch (_) {}
       }
-      showToast("Perubahan LPK Hikari Pelangi Internasional tersimpan & tersinkron!");
+      showToast("Perubahan berhasil disimpan!");
     }
 
     // ======================================================================
     // 6. TAB SWITCHING & MANAJEMEN MEMBER
     // ======================================================================
     function switchAdminTab(tabName) {
-      if (!isLoggedIn()) return;
       activeAdminTab = tabName;
       const tabs = ["members", "cms", "sections"];
       tabs.forEach(t => {
@@ -1000,7 +934,6 @@
     }
 
     function openMemberFormModal(memberId) {
-      if (!isLoggedIn()) return;
       const modal = document.getElementById("member-modal");
       const title = document.getElementById("member-modal-title");
       modal.classList.remove("hidden");
@@ -1038,7 +971,6 @@
 
     async function handleSaveMemberForm(e) {
       e.preventDefault();
-      if (!isLoggedIn()) return;
       const editId = document.getElementById("edit-member-id").value;
       const fullName = document.getElementById("m-form-name").value.trim();
       const whatsapp = document.getElementById("m-form-phone").value.trim();
@@ -1096,7 +1028,6 @@
     }
 
     async function updateMemberStatus(id, newStatus) {
-      if (!isLoggedIn()) return;
       membersData = membersData.map(m => m.id === id ? { ...m, status: newStatus } : m);
       persistLocal();
 
@@ -1109,7 +1040,6 @@
     }
 
     async function deleteMemberRecord(id) {
-      if (!isLoggedIn()) return;
       const target = membersData.find(m => m.id === id);
       membersData = membersData.filter(m => m.id !== id);
       persistLocal();
@@ -1192,7 +1122,6 @@
     }
 
     function liveUpdateCmsField(key, value) {
-      if (!isLoggedIn()) return;
       cmsSettings[key] = value;
       localStorage.setItem("hpi_cms_settings_v1", JSON.stringify(cmsSettings));
       if (key === "hero_image_url") {
@@ -1202,13 +1131,11 @@
     }
 
     function saveCmsSettings() {
-      if (!isLoggedIn()) return;
       persistLocal();
       showToast("Pengaturan branding & landing page tersimpan!");
     }
 
     function handleMediaFileInput(event, targetType, itemId = null) {
-      if (!isLoggedIn()) return;
       const file = event.target.files?.[0];
       if (!file) return;
       const reader = new FileReader();
@@ -1230,7 +1157,6 @@
     }
 
     function applyLogoUrl() {
-      if (!isLoggedIn()) return;
       const url = document.getElementById("cms-logo-url-input").value.trim();
       cmsSettings.logo_url = url;
       persistLocal();
@@ -1238,14 +1164,12 @@
     }
 
     function resetLogoToDefault() {
-      if (!isLoggedIn()) return;
       cmsSettings.logo_url = "";
       persistLocal();
       showToast("Logo dikembalikan ke SVG Hikari Pelangi Internasional.");
     }
 
     function addGalleryItem() {
-      if (!isLoggedIn()) return;
       galleryItems.push({
         id: `gal-${Date.now()}`,
         title: "Kegiatan Pelatihan & Budaya Jepang",
@@ -1259,20 +1183,17 @@
     }
 
     function updateGalleryField(id, field, val) {
-      if (!isLoggedIn()) return;
       galleryItems = galleryItems.map(g => g.id === id ? { ...g, [field]: val } : g);
       persistLocal();
     }
 
     function deleteGalleryItem(id) {
-      if (!isLoggedIn()) return;
       galleryItems = galleryItems.filter(g => g.id !== id);
       persistLocal();
       showToast("Foto galeri dihapus.");
     }
 
     function handleNewSectionFileUpload(event) {
-      if (!isLoggedIn()) return;
       const file = event.target.files?.[0];
       if (!file) return;
       const reader = new FileReader();
@@ -1285,7 +1206,6 @@
 
     function handleCreateLandingSection(e) {
       e.preventDefault();
-      if (!isLoggedIn()) return;
       const title = document.getElementById("sec-title").value.trim();
       const rawSlug = document.getElementById("sec-slug").value.trim().toLowerCase().replace(/[^a-z0-9-]+/g, "-");
       const badgeText = document.getElementById("sec-badge").value.trim() || "INFO TERBARU";
@@ -1320,14 +1240,12 @@
     }
 
     function toggleSectionPublish(id) {
-      if (!isLoggedIn()) return;
       landingSections = landingSections.map(s => s.id === id ? { ...s, is_published: !s.is_published } : s);
       persistLocal();
       showToast("Status publikasi section diperbarui.");
     }
 
     function deleteLandingSection(id) {
-      if (!isLoggedIn()) return;
       landingSections = landingSections.filter(s => s.id !== id);
       persistLocal();
       showToast("Section dihapus.");
@@ -1354,13 +1272,11 @@
       };
 
       const html = `
-        <!-- Android Top Status Bar -->
         <div class="bg-[#0F2557] text-white/90 px-3.5 py-1 text-[10px] flex justify-between items-center shrink-0">
           <span class="font-semibold">${cmsSettings.lpk_name}</span>
           <span>5G • 100%</span>
         </div>
 
-        <!-- Mobile App Header -->
         <div class="bg-white border-b border-slate-200 px-3 py-2 flex items-center justify-between shrink-0">
           <div class="flex items-center gap-2 min-w-0">
             ${getBrandLogoHTML(cmsSettings.logo_url, "w-9 h-9")}
@@ -1375,10 +1291,8 @@
           </div>
         </div>
 
-        <!-- Scrollable Mobile Content -->
         <div class="flex-1 overflow-y-auto p-3 space-y-4">
           ${previewTab === "home" ? `
-            <!-- Hero Preview -->
             <div class="rounded-2xl bg-gradient-to-br from-[#0F2557] via-[#173679] to-[#0A193D] text-white p-3.5 shadow-sm jp-dot-pattern space-y-2.5">
               <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/15 text-amber-300 text-[9px] font-bold">
                 ${cmsSettings.hero_badge}
@@ -1402,7 +1316,6 @@
               </div>
             </div>
 
-            <!-- Custom Sections Preview -->
             ${publishedSections.map(sec => `
               <div class="rounded-2xl border overflow-hidden shadow-2xs ${themeClasses[sec.bg_theme] || themeClasses.navy}">
                 ${sec.image_url ? `<img src="${sec.image_url}" alt="${sec.title}" class="w-full h-24 object-cover" onerror="this.style.display='none'" />` : ""}
@@ -1417,9 +1330,8 @@
               </div>
             `).join("")}
 
-            <!-- Gallery Preview -->
             <div class="space-y-1.5">
-              <div class="text-[11px] font-extrabold text-[#0F2557]">Galeri Kegiatan LPK</div>
+              <div class="text-[11px] font-extrabold text-[#0F2557]">Galeri Kegiatan</div>
               <div class="grid grid-cols-2 gap-2">
                 ${galleryItems.filter(g => g.is_visible).map(g => `
                   <div class="bg-white rounded-xl overflow-hidden border border-slate-200">
@@ -1430,7 +1342,6 @@
               </div>
             </div>
           ` : `
-            <!-- Member Preview inside Phone -->
             <div class="space-y-2">
               <div class="text-xs font-extrabold text-[#0F2557]">Rekap Member Terdaftar (${membersData.length})</div>
               ${membersData.map(m => `
@@ -1447,7 +1358,6 @@
           `}
         </div>
 
-        <!-- Mobile Bottom Nav -->
         <div class="bg-white border-t border-slate-200 px-3 py-1.5 flex items-center justify-around shrink-0">
           <button onclick="setPreviewTab('home')" class="flex flex-col items-center text-[10px] font-bold ${previewTab === 'home' ? 'text-[#0F2557]' : 'text-slate-400'}">
             <i data-lucide="home" class="w-4 h-4"></i>
@@ -1468,7 +1378,6 @@
     }
 
     function openPreviewModal() {
-      if (!isLoggedIn()) return;
       const modal = document.getElementById("preview-modal");
       modal.classList.remove("hidden");
       modal.classList.add("flex");
@@ -1485,6 +1394,7 @@
     // 9. MASTER RENDER & INITIALIZATION
     // ======================================================================
     function renderAllViews() {
+      if (!isAuthenticated()) return;
       document.getElementById("admin-header-logo").innerHTML = getBrandLogoHTML(cmsSettings.logo_url, "w-11 h-11");
       renderMembersStatsAndTable();
       syncCmsInputsFromState();
@@ -1493,10 +1403,7 @@
     }
 
     window.addEventListener("DOMContentLoaded", () => {
-      applyAuthViewState();
-      if (isLoggedIn()) {
-        hydrateRemoteMembersIfAvailable();
-      }
+      applyAuthGate();
     });
   </script>
 </body>
