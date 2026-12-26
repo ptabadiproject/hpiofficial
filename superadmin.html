@@ -594,9 +594,14 @@
       } else {
         appShell.classList.add("hidden");
         loginScreen.classList.remove("hidden");
-        document.getElementById("login-logo-box").innerHTML = getBrandLogoHTML(cmsSettings.logo_url, "w-16 h-16");
+        const loginLogoBox = document.getElementById("login-logo-box");
+        if (loginLogoBox) {
+          loginLogoBox.innerHTML = getBrandLogoHTML(cmsSettings?.logo_url || "", "w-16 h-16");
+        }
       }
-      lucide.createIcons();
+      if (window.lucide && typeof window.lucide.createIcons === "function") {
+        lucide.createIcons();
+      }
     }
 
     function handleAdminLogin(e) {
@@ -668,10 +673,7 @@
     // 3. LOGO BAWAAN LPK HIKARI PELANGI INTERNASIONAL (光虹国際)
     // ======================================================================
     function getBrandLogoHTML(customUrl, sizeClass = "w-11 h-11") {
-      if (customUrl && customUrl.trim() !== "") {
-        return `<img src="${customUrl}" alt="Logo Hikari Pelangi Internasional" class="${sizeClass} rounded-full object-cover border-2 border-[#0F2557] bg-white shadow-2xs" onerror="this.onerror=null;this.src='https://placehold.co/120x120/0F2557/FFFFFF?text=HPI'" />`;
-      }
-      return `
+      const fallbackSvg = `
         <svg viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg" class="${sizeClass} drop-shadow-2xs">
           <circle cx="110" cy="110" r="105" fill="#FFFFFF" stroke="#0F2557" stroke-width="6"/>
           <path d="M 22 115 A 88 88 0 0 1 198 115" stroke="#0EA5E9" stroke-width="11" stroke-linecap="round" fill="none"/>
@@ -692,6 +694,12 @@
           <path d="M 188 138 C 192 168, 166 196, 116 202 L 116 189 C 151 183, 168 166, 170 146 C 155 159, 138 168, 118 172 L 118 161 C 140 155, 164 144, 188 138 Z" fill="#0F2557"/>
         </svg>
       `;
+
+      if (customUrl && customUrl.trim() !== "") {
+        const safeUrl = customUrl.replace(/"/g, "&quot;");
+        return `<img src="${safeUrl}" alt="Logo Hikari Pelangi Internasional" class="${sizeClass} rounded-full object-cover border-2 border-[#0F2557] bg-white shadow-2xs" onerror="this.outerHTML = decodeURIComponent('${encodeURIComponent(fallbackSvg)}')" />`;
+      }
+      return fallbackSvg;
     }
 
     // ======================================================================
