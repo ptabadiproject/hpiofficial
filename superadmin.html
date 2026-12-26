@@ -303,7 +303,7 @@
             </div>
           </div>
 
-          <!-- 2. GANTI FOTO HERO BANNER, TEKS & STATISTIK (DIPERBARUI) -->
+          <!-- 2. GANTI FOTO HERO BANNER, TEKS & STATISTIK -->
           <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-2xs space-y-4">
             <div class="flex items-center justify-between border-b border-slate-100 pb-3">
               <div>
@@ -797,6 +797,56 @@
     let activeAdminTab = "members";
     let previewTab = "home";
 
+    function buildSiteSettingsPayload() {
+      return {
+        id: 1,
+        lpk_name: cmsSettings.lpk_name || DEFAULT_CMS.lpk_name,
+        japanese_name: cmsSettings.japanese_name || DEFAULT_CMS.japanese_name,
+        logo_url: cmsSettings.logo_url || "",
+        hero_badge: cmsSettings.hero_badge || DEFAULT_CMS.hero_badge,
+        hero_title: cmsSettings.hero_title || DEFAULT_CMS.hero_title,
+        hero_subtitle: cmsSettings.hero_subtitle || "",
+        hero_image_url: cmsSettings.hero_image_url || DEFAULT_CMS.hero_image_url,
+        whatsapp_admin: cmsSettings.whatsapp_admin || DEFAULT_CMS.whatsapp_admin,
+        stat_alumni: cmsSettings.stat_alumni || DEFAULT_CMS.stat_alumni,
+        stat_visa_rate: cmsSettings.stat_visa_rate || DEFAULT_CMS.stat_visa_rate,
+        stat_partners: cmsSettings.stat_partners || DEFAULT_CMS.stat_partners,
+        updated_at: new Date().toISOString()
+      };
+    }
+
+    async function loadSiteSettingsFromSupabase() {
+      if (!supabaseClient) return;
+      try {
+        const { data, error } = await supabaseClient
+          .from("site_settings")
+          .select("*")
+          .eq("id", 1)
+          .maybeSingle();
+        if (error || !data) return;
+
+        cmsSettings = {
+          ...DEFAULT_CMS,
+          ...cmsSettings,
+          lpk_name: data.lpk_name ?? cmsSettings.lpk_name,
+          japanese_name: data.japanese_name ?? cmsSettings.japanese_name,
+          logo_url: data.logo_url ?? cmsSettings.logo_url,
+          hero_badge: data.hero_badge ?? cmsSettings.hero_badge,
+          hero_title: data.hero_title ?? cmsSettings.hero_title,
+          hero_subtitle: data.hero_subtitle ?? cmsSettings.hero_subtitle,
+          hero_image_url: data.hero_image_url || cmsSettings.hero_image_url,
+          whatsapp_admin: data.whatsapp_admin ?? cmsSettings.whatsapp_admin,
+          stat_alumni: data.stat_alumni ?? cmsSettings.stat_alumni,
+          stat_visa_rate: data.stat_visa_rate ?? cmsSettings.stat_visa_rate,
+          stat_partners: data.stat_partners ?? cmsSettings.stat_partners
+        };
+        localStorage.setItem("hpi_cms_settings_v1", JSON.stringify(cmsSettings));
+        if (isAuthenticated()) {
+          renderAllViews();
+        }
+      } catch (_) {}
+    }
+
     // ======================================================================
     // 5. NOTIFIKASI & PERSISTENCE LOKAL + SYNC SILENT
     // ======================================================================
@@ -833,7 +883,7 @@
       persistLocal();
       if (supabaseClient) {
         try {
-          await supabaseClient.from("site_settings").upsert([{ id: 1, ...cmsSettings }]);
+          await supabaseClient.from("site_settings").upsert([buildSiteSettingsPayload()], { onConflict: "id" });
           for (const sec of landingSections) {
             await supabaseClient.from("landing_sections").upsert([sec], { onConflict: "slug" });
           }
@@ -1134,15 +1184,36 @@
       renderAndroidPreview();
     }
 
-    function saveCmsSettings() {
+    async function saveCmsSettings() {
+      cmsSettings.hero_image_url = (document.getElementById("cms-hero-url")?.value || cmsSettings.hero_image_url || "").trim();
+      cmsSettings.hero_badge = document.getElementById("cms-hero-badge")?.value ?? cmsSettings.hero_badge;
+      cmsSettings.whatsapp_admin = document.getElementById("cms-wa-admin")?.value ?? cmsSettings.whatsapp_admin;
+      cmsSettings.hero_title = document.getElementById("cms-hero-title")?.value ?? cmsSettings.hero_title;
+      cmsSettings.hero_subtitle = document.getElementById("cms-hero-subtitle")?.value ?? cmsSettings.hero_subtitle;
+      cmsSettings.stat_alumni = document.getElementById("cms-stat-alumni")?.value ?? cmsSettings.stat_alumni;
+      cmsSettings.stat_visa_rate = document.getElementById("cms-stat-visa")?.value ?? cmsSettings.stat_visa_rate;
+      cmsSettings.stat_partners = document.getElementById("cms-stat-partners")?.value ?? cmsSettings.stat_partners;
+
       persistLocal();
-      if (supabaseClient) {
-        supabaseClient.from("site_settings").upsert([{ id: 1, ...cmsSettings }]).then(() => {}).catch(() => {});
+
+      if (!supabaseClient) {
+        showToast("Tersimpan lokal (Supabase belum terhubung).", "warn");
+        return;
       }
-      showToast("Pengaturan branding & landing page tersimpan!");
+
+      try {
+        const { error } = await supabaseClient
+          .from("site_settings")
+          .upsert([buildSiteSettingsPayload()], { onConflict: "id" });
+        if (error) throw error;
+        document.getElementById("cms-hero-status").textContent = "Tersimpan di Supabase & sinkron ke index.html.";
+        showToast("Pengaturan Hero & tampilan tersimpan di Supabase!");
+      } catch (err) {
+        document.getElementById("cms-hero-status").textContent = "Gagal simpan ke Supabase: jalankan SQL site_settings terlebih dahulu.";
+        showToast(err?.message || "Gagal simpan ke Supabase.", "error");
+      }
     }
 
-    // Khusus Bagian 2 (Hero Banner): konversi HEIC -> JPEG, upload ke Supabase Storage, simpan ke site_settings, tampilkan pratinjau
     async function convertHeicIfNeeded(file) {
       const nameLower = (file.name || "").toLowerCase();
       const typeLower = (file.type || "").toLowerCase();
@@ -1172,50 +1243,54 @@
         return;
       }
 
-      const reader = new FileReader();
-      reader.onload = async function(e) {
-        const localUrl = e.target.result;
-        cmsSettings.hero_image_url = localUrl;
-        document.getElementById("cms-hero-preview").src = localUrl;
-        document.getElementById("cms-hero-url").value = localUrl;
+      const objectUrl = URL.createObjectURL(file);
+      document.getElementById("cms-hero-preview").src = objectUrl;
+      renderAndroidPreview();
+
+      if (!supabaseClient) {
+        cmsSettings.hero_image_url = objectUrl;
+        document.getElementById("cms-hero-url").value = objectUrl;
         persistLocal();
+        statusEl.textContent = "Pratinjau lokal aktif (Supabase belum terhubung).";
+        return;
+      }
 
-        if (!supabaseClient) {
-          statusEl.textContent = "Pratinjau lokal aktif (Supabase belum terhubung).";
-          return;
-        }
+      try {
+        statusEl.textContent = "Mengupload foto Hero ke Supabase Storage...";
+        const ext = (file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
+        const filePath = `hero/hero-${Date.now()}.${ext}`;
 
-        try {
-          statusEl.textContent = "Mengupload foto Hero ke Supabase Storage...";
-          const ext = (file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
-          const filePath = `hero/hero-${Date.now()}.${ext}`;
+        const { error: uploadErr } = await supabaseClient.storage
+          .from("hpi-media")
+          .upload(filePath, file, { cacheControl: "3600", upsert: true, contentType: file.type || "image/jpeg" });
+        if (uploadErr) throw uploadErr;
 
-          const { error: uploadErr } = await supabaseClient.storage
-            .from("hpi-media")
-            .upload(filePath, file, { cacheControl: "3600", upsert: true, contentType: file.type || "image/jpeg" });
-          if (uploadErr) throw uploadErr;
+        const { data: pubData } = supabaseClient.storage.from("hpi-media").getPublicUrl(filePath);
+        const publicUrl = `${pubData.publicUrl}?v=${Date.now()}`;
 
-          const { data: pubData } = supabaseClient.storage.from("hpi-media").getPublicUrl(filePath);
-          const publicUrl = `${pubData.publicUrl}?v=${Date.now()}`;
+        cmsSettings.hero_image_url = publicUrl;
+        document.getElementById("cms-hero-preview").src = publicUrl;
+        document.getElementById("cms-hero-url").value = publicUrl;
 
-          cmsSettings.hero_image_url = publicUrl;
-          document.getElementById("cms-hero-preview").src = publicUrl;
-          document.getElementById("cms-hero-url").value = publicUrl;
+        const { error: dbErr } = await supabaseClient
+          .from("site_settings")
+          .upsert([buildSiteSettingsPayload()], { onConflict: "id" });
+        if (dbErr) throw dbErr;
 
-          const { error: dbErr } = await supabaseClient
-            .from("site_settings")
-            .upsert([{ id: 1, ...cmsSettings }], { onConflict: "id" });
-          if (dbErr) throw dbErr;
-
+        persistLocal();
+        statusEl.textContent = "Tersimpan di Supabase & siap tampil di index.html.";
+        showToast("Foto Hero Banner tersimpan di Supabase!");
+      } catch (err) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          cmsSettings.hero_image_url = e.target.result;
+          document.getElementById("cms-hero-url").value = e.target.result;
           persistLocal();
-          statusEl.textContent = "Tersimpan di Supabase & siap tampil di index.html.";
-          showToast("Foto Hero Banner tersimpan di Supabase!");
-        } catch (_) {
-          statusEl.textContent = "Pratinjau tampil; cek bucket 'hpi-media' / tabel 'site_settings' di Supabase.";
-          showToast("Gagal upload ke Supabase, pratinjau lokal ditampilkan.", "warn");
-        }
-      };
-      reader.readAsDataURL(file);
+        };
+        reader.readAsDataURL(file);
+        statusEl.textContent = "Gagal simpan ke Supabase: jalankan SQL bucket 'hpi-media' & tabel 'site_settings'.";
+        showToast(err?.message || "Gagal upload ke Supabase.", "error");
+      }
     }
 
     function handleMediaFileInput(event, targetType, itemId = null) {
@@ -1487,6 +1562,7 @@
 
     window.addEventListener("DOMContentLoaded", () => {
       applyAuthGate();
+      loadSiteSettingsFromSupabase();
     });
   </script>
 </body>
