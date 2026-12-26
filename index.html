@@ -63,7 +63,7 @@
       <button onclick="switchTab('home')" class="flex items-center gap-2.5 text-left group focus:outline-none">
         <div id="header-logo-container" class="w-11 h-11 shrink-0 transition-transform group-hover:scale-105"></div>
         <div>
-          <span class="font-extrabold text-[13px] leading-tight text-[#0F2557] tracking-tight block">LPK HPI OFFICIAL</span>
+          <span id="header-brand-title" class="font-extrabold text-[13px] leading-tight text-[#0F2557] tracking-tight block">LPK HPI OFFICIAL</span>
           <div class="flex items-center gap-1 mt-0.5">
             <span id="header-jp-name" class="text-[10px] font-jp font-bold px-1.5 py-0.2 bg-amber-100 text-amber-900 rounded">光虹国際</span>
             <span class="text-[10px] text-slate-500 font-semibold">• Resmi Kemenaker</span>
@@ -173,6 +173,9 @@
           <div id="lp-gallery-grid" class="grid grid-cols-2 gap-2.5"></div>
         </div>
 
+        <!-- SECTION DINAMIS DARI SUPABASE -->
+        <div id="lp-dynamic-sections" class="px-4 space-y-3 hidden"></div>
+
         <!-- FOOTER -->
         <footer class="mx-4 bg-[#0F2557] text-white rounded-2xl p-4 space-y-3 shadow-md">
           <div class="flex items-center gap-2.5">
@@ -251,28 +254,29 @@
       </button>
     </nav>
 
-    <!-- MODAL AUTH (DESAIN DISAMAKAN DENGAN LOGIN SUPER ADMIN) -->
+    <!-- MODAL AUTH (DESAIN DISAMAKAN DENGAN LOGIN SUPER ADMIN + LOGO LINGKARAN KONTRAS) -->
     <div id="auth-modal" class="fixed inset-0 z-50 bg-[#091636]/75 backdrop-blur-xs hidden items-end sm:items-center justify-center p-0 sm:p-4">
       <div class="bg-white w-full max-w-[440px] rounded-t-3xl sm:rounded-3xl shadow-2xl border border-slate-200/80 overflow-hidden max-h-[92vh] flex flex-col">
 
-        <!-- Header Kartu (Sama seperti Super Admin) -->
         <div class="bg-[#0F2557] px-6 py-5 text-white text-center relative jp-pattern shrink-0">
           <button type="button" onclick="closeAuthModal()" aria-label="Tutup" class="p-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white absolute right-4 top-4 transition-colors">
             <i data-lucide="x" class="w-4 h-4"></i>
           </button>
 
-          <div id="modal-logo-container" class="w-16 h-16 mx-auto mb-2.5 flex items-center justify-center"></div>
+          <div class="w-20 h-20 mx-auto mb-2.5 rounded-full bg-white p-1.5 shadow-lg ring-2 ring-amber-300/80 flex items-center justify-center">
+            <div id="modal-logo-container" class="w-full h-full flex items-center justify-center"></div>
+          </div>
+
           <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 text-amber-300 text-[11px] font-bold mb-1">
             <span class="font-jp">光虹国際</span>
             <span>•</span>
-            <span>LPK Hikari Pelangi Internasional</span>
+            <span id="modal-brand-badge">LPK Hikari Pelangi Internasional</span>
           </div>
           <h3 id="auth-modal-title" class="text-lg font-extrabold tracking-tight">Login Member</h3>
           <p id="auth-modal-subtitle" class="text-xs text-slate-300 mt-0.5">Daftar dulu, verifikasi email, lalu baru bisa login</p>
         </div>
 
         <div class="p-6 overflow-y-auto space-y-4">
-          <!-- Mode Switcher -->
           <div id="auth-mode-tabs" class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-xl">
             <button type="button" onclick="setAuthModalMode('login')" id="tab-mode-login" class="py-2 text-xs font-extrabold rounded-lg bg-white text-[#0F2557] shadow-2xs transition-all">
               Login
@@ -282,26 +286,17 @@
             </button>
           </div>
 
-          <!-- Error / Info Box (Sama seperti Super Admin) -->
           <div id="auth-feedback-box" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold flex items-center gap-2">
             <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
             <span id="auth-feedback-text"></span>
           </div>
 
-          <!-- LOGIN FORM -->
           <form id="form-login" onsubmit="handleLoginSubmit(event)" class="space-y-4">
             <div>
               <label for="login-email" class="block text-xs font-bold text-slate-700 mb-1.5">Email Terdaftar</label>
               <div class="relative">
                 <i data-lucide="mail" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-                <input
-                  type="email"
-                  id="login-email"
-                  required
-                  autocomplete="username"
-                  placeholder="Masukkan email terdaftar"
-                  class="w-full pl-10 pr-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-800 focus:outline-none focus:bg-white focus:border-[#0F2557]"
-                />
+                <input type="email" id="login-email" required autocomplete="username" placeholder="Masukkan email terdaftar" class="w-full pl-10 pr-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-800 focus:outline-none focus:bg-white focus:border-[#0F2557]" />
               </div>
             </div>
 
@@ -309,14 +304,7 @@
               <label for="login-password" class="block text-xs font-bold text-slate-700 mb-1.5">Password</label>
               <div class="relative">
                 <i data-lucide="lock" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-                <input
-                  type="password"
-                  id="login-password"
-                  required
-                  autocomplete="current-password"
-                  placeholder="Masukkan password"
-                  class="w-full pl-10 pr-10 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-800 focus:outline-none focus:bg-white focus:border-[#0F2557]"
-                />
+                <input type="password" id="login-password" required autocomplete="current-password" placeholder="Masukkan password" class="w-full pl-10 pr-10 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-800 focus:outline-none focus:bg-white focus:border-[#0F2557]" />
                 <button type="button" onclick="togglePasswordField('login-password', 'login-eye-icon')" aria-label="Tampilkan atau sembunyikan password" class="text-slate-400 hover:text-slate-600 absolute right-3 top-1/2 -translate-y-1/2">
                   <i id="login-eye-icon" data-lucide="eye" class="w-4 h-4"></i>
                 </button>
@@ -329,7 +317,6 @@
             </button>
           </form>
 
-          <!-- REGISTER FORM -->
           <form id="form-register" onsubmit="handleRegisterSubmit(event)" class="space-y-3 hidden">
             <div>
               <label for="reg-name" class="block text-xs font-bold text-slate-700 mb-1">Nama Lengkap (Sesuai KTP)</label>
@@ -393,7 +380,6 @@
             </button>
           </form>
 
-          <!-- PANEL MENUNGGU VERIFIKASI DI EMAIL -->
           <div id="email-sent-panel" class="space-y-3.5 hidden">
             <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4 space-y-2">
               <div class="flex items-center gap-2 text-xs font-extrabold text-[#0F2557]">
@@ -495,6 +481,20 @@
       supabaseClient = window.supabase.createClient(DEFAULT_SB_URL, DEFAULT_SB_KEY);
     }
 
+    let siteSettings = {
+      lpk_name: "LPK Hikari Pelangi Internasional",
+      japanese_name: "光虹国際",
+      logo_url: "",
+      hero_badge: "Resmi Terdaftar Kemnaker & Mitra SO Jepang",
+      hero_title: "Wujudkan Karier Impian Bekerja Resmi di Jepang",
+      hero_subtitle: "Pelatihan bahasa & budaya Jepang intensif bersama Sensei berpengalaman. Penyaluran resmi visa Tokutei Ginou (SSW) & Pemagangan (Ginou Jisshusei).",
+      hero_image_url: "https://images.unsplash.com/photo-1528164344705-47542687000d?auto=format&fit=crop&w=900&q=80",
+      whatsapp_admin: "6281234567890",
+      stat_alumni: "450+",
+      stat_visa_rate: "98%",
+      stat_partners: "35+"
+    };
+
     function getHikariLogoHTML(customUrl, sizeClass = "w-11 h-11") {
       if (customUrl) {
         return `<img src="${customUrl}" alt="Logo LPK Hikari Pelangi" class="${sizeClass} rounded-full object-cover border-2 border-[#0F2557] bg-white shadow-xs" onerror="this.onerror=null;this.src='https://placehold.co/100x100/0F2557/FFFFFF?text=HPI'" />`;
@@ -525,8 +525,7 @@
         salary: "¥180.000 - ¥215.000 / bln",
         salaryIdr: "± Rp 19 - 22,5 Juta / bulan",
         location: "Tokyo, Osaka, Fukuoka",
-        duration: "Kontrak 3 - 5 Tahun",
-        requirements: ["Usia 18 - 32 Tahun", "Min. SMA/SMK Sederajat", "Sertifikat JFT-Basic A2 & SSW Kaigo"]
+        duration: "Kontrak 3 - 5 Tahun"
       },
       {
         id: "prog-jisshusei",
@@ -536,8 +535,7 @@
         salary: "¥165.000 - ¥195.000 / bln",
         salaryIdr: "± Rp 17,5 - 20,5 Juta / bulan",
         location: "Aichi, Shizuoka, Saitama",
-        duration: "Kontrak 3 Tahun",
-        requirements: ["Usia 18 - 29 Tahun", "Sehat Jasmani & Rohani", "Tidak Bertato & Tidak Buta Warna"]
+        duration: "Kontrak 3 Tahun"
       },
       {
         id: "prog-bahasa",
@@ -547,8 +545,7 @@
         salary: "Siap Ujian Prometric",
         salaryIdr: "Durasi 3 - 4 Bulan",
         location: "Kampus LPK Hikari Pelangi",
-        duration: "Senin - Jumat (08.00 - 15.00)",
-        requirements: ["Terbuka untuk Pemula (Nol Bahasa)", "Modul Lengkap & Asrama", "Garansi Bimbingan sampai Lulus"]
+        duration: "Senin - Jumat (08.00 - 15.00)"
       }
     ];
 
@@ -560,12 +557,7 @@
         fee: 2500000,
         schedule: "Senin – Jumat, 08:30 – 13:00 WIB",
         room: "Gedung Utama LPK • Ruang Sakura 1",
-        sensei: "Sensei Takahashi Kenji & Sensei Rina Kusuma",
-        syllabus: [
-          "Penguasaan Hiragana, Katakana & 120 Kanji Dasar",
-          "Minna no Nihongo Bab 1–25 & Latihan Kaiwa (Percakapan)",
-          "Simulasi Ujian JLPT N5 & Etika Kerja Budaya Jepang"
-        ]
+        sensei: "Sensei Takahashi Kenji & Sensei Rina Kusuma"
       },
       {
         id: "CLS-N4-SSW",
@@ -574,12 +566,7 @@
         fee: 3500000,
         schedule: "Senin – Sabtu, 09:00 – 15:00 WIB",
         room: "Gedung Utama LPK • Ruang Fuji 2",
-        sensei: "Sensei Sato Daisuke & Tim Job Matching Jepang",
-        syllabus: [
-          "Tata Bahasa Menengah N4, Choukai (Listening) & Dokkai",
-          "Istilah Kerja Kaigo / Manufaktur / Konstruksi Jepang",
-          "Bimbingan Intensif Wawancara User (Mensetsu) & Dokumen CoE"
-        ]
+        sensei: "Sensei Sato Daisuke & Tim Job Matching Jepang"
       }
     ];
 
@@ -593,6 +580,7 @@
     let currentTab = 'home';
     let currentMember = null;
     let membersList = JSON.parse(localStorage.getItem('hpi_members_auth_v1')) || [];
+    let landingSections = [];
     let pendingSignupForm = null;
     let uploadedProofDataUrl = "";
 
@@ -643,6 +631,24 @@
       localStorage.setItem('hpi_members_auth_v1', JSON.stringify(membersList));
     }
 
+    async function loadCmsFromSupabase() {
+      if (!supabaseClient) return;
+      try {
+        const [sRes, secRes] = await Promise.all([
+          supabaseClient.from('site_settings').select('*').eq('id', 1).maybeSingle(),
+          supabaseClient.from('landing_sections').select('*').eq('is_published', true).order('sort_order', { ascending: true })
+        ]);
+        if (!sRes.error && sRes.data) {
+          siteSettings = { ...siteSettings, ...sRes.data };
+        }
+        if (!secRes.error && Array.isArray(secRes.data)) {
+          landingSections = secRes.data;
+        }
+      } catch (err) {
+        console.warn("CMS load error:", err);
+      }
+    }
+
     async function loadMembersFromSupabase() {
       if (!supabaseClient) return;
       try {
@@ -676,6 +682,7 @@
 
     async function syncActiveSession() {
       if (!supabaseClient) return;
+      await loadCmsFromSupabase();
       const { data: { session } } = await supabaseClient.auth.getSession();
       const user = session?.user;
 
@@ -693,7 +700,7 @@
           program: meta.program || PROGRAMS[0].title,
           education: meta.education || 'SMA / SMK Sederajat',
           city: meta.city || 'Indonesia',
-          status: 'Terdaftar',
+          status: 'Terdaftar (Aktif)',
           enrolledClassId: null,
           paymentStatus: 'Belum Bayar',
           progress: 20,
@@ -710,7 +717,7 @@
           program: profileData.program,
           education: profileData.education,
           city: profileData.city,
-          status: profileData.status,
+          status: profileData.status === 'Menunggu Verifikasi Email' ? 'Terdaftar (Aktif)' : profileData.status,
           enrolled_class_id: profileData.enrolledClassId,
           payment_status: profileData.paymentStatus,
           progress: profileData.progress,
@@ -726,7 +733,6 @@
       renderAllViews();
     }
 
-    // DAFTAR: KIRIM VERIFIKASI KE EMAIL (TIDAK LANGSUNG MASUK)
     async function handleRegisterSubmit(e) {
       e.preventDefault();
       setAuthFeedback("");
@@ -831,7 +837,6 @@
       if (email) document.getElementById('login-email').value = email;
     }
 
-    // LOGIN: HANYA BISA MASUK JIKA EMAIL SUDAH TERVERIFIKASI
     async function handleLoginSubmit(e) {
       e.preventDefault();
       setAuthFeedback("");
@@ -901,6 +906,8 @@
 
     function openAuthModal(mode = 'login') {
       const modal = document.getElementById('auth-modal');
+      const logoWrap = document.getElementById('modal-logo-container');
+      if (logoWrap) logoWrap.innerHTML = getHikariLogoHTML(siteSettings.logo_url || null, "w-full h-full");
       modal.classList.remove('hidden');
       modal.classList.add('flex');
       setAuthFeedback("");
@@ -953,9 +960,35 @@
     }
 
     function renderAllViews() {
-      document.getElementById('header-logo-container').innerHTML = getHikariLogoHTML(null, "w-11 h-11");
-      document.getElementById('footer-logo-container').innerHTML = getHikariLogoHTML(null, "w-10 h-10");
-      document.getElementById('modal-logo-container').innerHTML = getHikariLogoHTML(null, "w-16 h-16");
+      const logoUrl = siteSettings.logo_url || null;
+      document.getElementById('header-logo-container').innerHTML = getHikariLogoHTML(logoUrl, "w-11 h-11");
+      document.getElementById('footer-logo-container').innerHTML = getHikariLogoHTML(logoUrl, "w-10 h-10");
+      document.getElementById('modal-logo-container').innerHTML = getHikariLogoHTML(logoUrl, "w-full h-full");
+
+      document.getElementById('header-jp-name').textContent = siteSettings.japanese_name || "光虹国際";
+      document.getElementById('lp-hero-badge').textContent = siteSettings.hero_badge || "";
+      document.getElementById('lp-hero-title').textContent = siteSettings.hero_title || "";
+      document.getElementById('lp-hero-subtitle').textContent = siteSettings.hero_subtitle || "";
+      if (siteSettings.hero_image_url) document.getElementById('lp-hero-image').src = siteSettings.hero_image_url;
+      document.getElementById('stat-alumni').textContent = siteSettings.stat_alumni || "450+";
+      document.getElementById('stat-pass').textContent = siteSettings.stat_visa_rate || "98%";
+      document.getElementById('stat-partners').textContent = siteSettings.stat_partners || "35+";
+      document.getElementById('footer-brand-name').textContent = (siteSettings.lpk_name || "LPK HIKARI PELANGI INTERNASIONAL").toUpperCase();
+      document.getElementById('modal-brand-badge').textContent = siteSettings.lpk_name || "LPK Hikari Pelangi Internasional";
+
+      const dynWrap = document.getElementById('lp-dynamic-sections');
+      if (landingSections.length) {
+        dynWrap.classList.remove('hidden');
+        dynWrap.innerHTML = landingSections.map(s => `
+          <div class="bg-[#0F2557] text-white rounded-2xl p-4 space-y-1.5 shadow-sm">
+            <span class="text-[10px] font-extrabold uppercase text-amber-300">${s.badge_text || 'INFO'}</span>
+            <h3 class="text-sm font-extrabold">${s.title}</h3>
+            <p class="text-xs text-slate-200 leading-relaxed">${s.body_text || ''}</p>
+          </div>
+        `).join('');
+      } else {
+        dynWrap.classList.add('hidden');
+      }
 
       const authArea = document.getElementById('header-auth-area');
       if (currentMember) {
@@ -1242,8 +1275,9 @@
     }
 
     function openWhatsAppConsult() {
+      const wa = (siteSettings.whatsapp_admin || "6281234567890").replace(/\D/g, '');
       const text = encodeURIComponent("Halo Admin LPK Hikari Pelangi Internasional, saya ingin konsultasi program & kelas bahasa Jepang.");
-      window.open(`https://wa.me/6281234567890?text=${text}`, '_blank');
+      window.open(`https://wa.me/${wa}?text=${text}`, '_blank');
     }
 
     function updateClock() {
@@ -1256,17 +1290,3 @@
       updateClock();
       setInterval(updateClock, 30000);
       renderAllViews();
-
-      if (supabaseClient) {
-        supabaseClient.auth.onAuthStateChange(async (event) => {
-          if (event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED' || event === 'SIGNED_OUT') {
-            await syncActiveSession();
-          }
-        });
-      }
-
-      await syncActiveSession();
-    });
-  </script>
-</body>
-</html>
