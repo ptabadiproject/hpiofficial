@@ -19,7 +19,7 @@
   <!-- Supabase JS v2 CDN -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-  <!-- heic2any CDN (untuk mendukung konversi file .HEIC/.HEIF dari galeri iPhone/HP ke JPEG) -->
+  <!-- Konversi otomatis .HEIC/.HEIF ke JPEG untuk Hero Banner -->
   <script src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js"></script>
 
   <script>
@@ -285,8 +285,8 @@
                 <div class="flex flex-wrap gap-2">
                   <label class="px-3.5 py-2 bg-[#0F2557] hover:bg-blue-950 text-white text-xs font-bold rounded-xl cursor-pointer inline-flex items-center gap-1.5 transition-all">
                     <i data-lucide="upload" class="w-3.5 h-3.5"></i>
-                    <span>Upload File Logo (PNG/JPG/SVG/HEIC)</span>
-                    <input type="file" accept="image/*,.heic,.heif" onchange="handleMediaFileInput(event, 'logo')" class="hidden" />
+                    <span>Upload File Logo (PNG/JPG/SVG)</span>
+                    <input type="file" accept="image/*" onchange="handleMediaFileInput(event, 'logo')" class="hidden" />
                   </label>
                 </div>
 
@@ -323,7 +323,7 @@
                   <label class="absolute bottom-2.5 right-2.5 px-3 py-1.5 bg-black/80 hover:bg-black text-white text-[11px] font-bold rounded-xl cursor-pointer inline-flex items-center gap-1.5 backdrop-blur-xs">
                     <i data-lucide="camera" class="w-3.5 h-3.5"></i>
                     <span>Ganti Foto Hero</span>
-                    <input type="file" accept="image/*,.heic,.heif" onchange="handleMediaFileInput(event, 'hero')" class="hidden" />
+                    <input type="file" accept="image/*,.heic,.heif" onchange="handleHeroFileUpload(event)" class="hidden" />
                   </label>
                 </div>
                 <input type="text" id="cms-hero-url" oninput="liveUpdateCmsField('hero_image_url', this.value)" placeholder="URL Foto Hero Banner..." class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-[11px] focus:outline-none focus:border-[#0F2557]" />
@@ -440,7 +440,7 @@
                   <input type="text" id="sec-image" value="https://images.unsplash.com/photo-1542051841857-5f90071e7989?auto=format&fit=crop&w=800&q=80" class="flex-1 px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs" />
                   <label class="px-2.5 py-2 bg-slate-200 hover:bg-slate-300 text-slate-800 rounded-xl text-xs font-bold cursor-pointer flex items-center" title="Upload Gambar Section">
                     <i data-lucide="upload" class="w-3.5 h-3.5"></i>
-                    <input type="file" accept="image/*,.heic,.heif" onchange="handleNewSectionFileUpload(event)" class="hidden" />
+                    <input type="file" accept="image/*" onchange="handleNewSectionFileUpload(event)" class="hidden" />
                   </label>
                 </div>
               </div>
@@ -647,7 +647,6 @@
     // ======================================================================
     const RAW_SB_URL = "https://xwouwfxsxkpqiveixqqq.supabase.co/rest/v1/";
     const SB_KEY = "sb_publishable_Crr0K7NB9GnMAftGsz2Sqw_sTlpDkwx";
-    const MEDIA_BUCKET = "hpi-media";
 
     function normalizeSupabaseUrl(rawUrl) {
       if (!rawUrl) return "";
@@ -665,7 +664,7 @@
     }
 
     // ======================================================================
-    // 3. LOGO & HERO BANNER HELPER (LPK HIKARI PELANGI INTERNASIONAL 光虹国際)
+    // 3. LOGO BAWAAN LPK HIKARI PELANGI INTERNASIONAL (光虹国際)
     // ======================================================================
     function getBrandLogoHTML(customUrl, sizeClass = "w-11 h-11") {
       if (customUrl && customUrl.trim() !== "") {
@@ -692,100 +691,6 @@
           <path d="M 188 138 C 192 168, 166 196, 116 202 L 116 189 C 151 183, 168 166, 170 146 C 155 159, 138 168, 118 172 L 118 161 C 140 155, 164 144, 188 138 Z" fill="#0F2557"/>
         </svg>
       `;
-    }
-
-    function getHeroBannerHTML(customUrl, imgClass = "w-full h-28 object-cover rounded-xl border border-white/20") {
-      const safeUrl = (customUrl && customUrl.trim() !== "")
-        ? customUrl.trim()
-        : "https://images.unsplash.com/photo-1528164344705-47542687000d?auto=format&fit=crop&w=900&q=80";
-      return `<img src="${safeUrl}" alt="Hero" class="${imgClass}" onerror="this.onerror=null;this.src='https://placehold.co/500x240/0F2557/FFFFFF?text=Hero+Banner'" />`;
-    }
-
-    // Helper konversi file .HEIC/.HEIF ke JPEG agar bisa tampil di semua browser & Supabase
-    async function normalizeImageFile(file) {
-      const nameLower = (file.name || "").toLowerCase();
-      const typeLower = (file.type || "").toLowerCase();
-      const isHeic = nameLower.endsWith(".heic") || nameLower.endsWith(".heif") || typeLower === "image/heic" || typeLower === "image/heif";
-
-      if (isHeic && window.heic2any) {
-        showToast("Mengonversi file .HEIC ke JPEG...", "warn");
-        const converted = await window.heic2any({
-          blob: file,
-          toType: "image/jpeg",
-          quality: 0.85
-        });
-        const blob = Array.isArray(converted) ? converted[0] : converted;
-        const newName = (file.name || "image.heic").replace(/\.(heic|heif)$/i, ".jpg");
-        return new File([blob], newName, { type: "image/jpeg" });
-      }
-      return file;
-    }
-
-    async function uploadMediaToSupabase(file, folder = "hero") {
-      if (!supabaseClient) return null;
-      const ext = (file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "");
-      const filePath = `${folder}/${folder}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}.${ext || "jpg"}`;
-
-      const { error: uploadError } = await supabaseClient.storage
-        .from(MEDIA_BUCKET)
-        .upload(filePath, file, {
-          cacheControl: "3600",
-          upsert: true,
-          contentType: file.type || "image/jpeg"
-        });
-
-      if (uploadError) throw uploadError;
-
-      const { data } = supabaseClient.storage.from(MEDIA_BUCKET).getPublicUrl(filePath);
-      return data?.publicUrl ? `${data.publicUrl}?v=${Date.now()}` : null;
-    }
-
-    async function saveSiteSettingsToSupabase() {
-      if (!supabaseClient) return false;
-      const payload = {
-        id: 1,
-        lpk_name: cmsSettings.lpk_name,
-        japanese_name: cmsSettings.japanese_name,
-        logo_url: cmsSettings.logo_url || "",
-        hero_badge: cmsSettings.hero_badge || "",
-        hero_title: cmsSettings.hero_title || "",
-        hero_subtitle: cmsSettings.hero_subtitle || "",
-        hero_image_url: cmsSettings.hero_image_url || "",
-        whatsapp_admin: cmsSettings.whatsapp_admin || "",
-        stat_alumni: cmsSettings.stat_alumni || "850+",
-        stat_visa_rate: cmsSettings.stat_visa_rate || "98%",
-        stat_partners: cmsSettings.stat_partners || "45+",
-        updated_at: new Date().toISOString()
-      };
-      const { error } = await supabaseClient.from("site_settings").upsert([payload], { onConflict: "id" });
-      if (error) throw error;
-      return true;
-    }
-
-    async function loadFromSupabase() {
-      if (!supabaseClient) return;
-      try {
-        const { data: settingsRow } = await supabaseClient
-          .from("site_settings")
-          .select("*")
-          .eq("id", 1)
-          .maybeSingle();
-
-        if (settingsRow) {
-          cmsSettings = { ...DEFAULT_CMS, ...settingsRow };
-          localStorage.setItem("hpi_cms_settings_v1", JSON.stringify(cmsSettings));
-        }
-
-        const { data: sectionsRows } = await supabaseClient
-          .from("landing_sections")
-          .select("*")
-          .order("sort_order", { ascending: true });
-
-        if (Array.isArray(sectionsRows) && sectionsRows.length > 0) {
-          landingSections = sectionsRows;
-          localStorage.setItem("hpi_landing_sections_v1", JSON.stringify(landingSections));
-        }
-      } catch (_) {}
     }
 
     // ======================================================================
@@ -892,7 +797,7 @@
     let previewTab = "home";
 
     // ======================================================================
-    // 5. NOTIFIKASI & PERSISTENCE LOKAL + SYNC SUPABASE
+    // 5. NOTIFIKASI & PERSISTENCE LOKAL + SYNC SILENT
     // ======================================================================
     function showToast(message, type = "success") {
       const wrapper = document.getElementById("toast-wrapper");
@@ -927,7 +832,7 @@
       persistLocal();
       if (supabaseClient) {
         try {
-          await saveSiteSettingsToSupabase();
+          await supabaseClient.from("site_settings").upsert([{ id: 1, ...cmsSettings }]);
           for (const sec of landingSections) {
             await supabaseClient.from("landing_sections").upsert([sec], { onConflict: "slug" });
           }
@@ -1156,7 +1061,7 @@
     function syncCmsInputsFromState() {
       document.getElementById("cms-logo-preview").innerHTML = getBrandLogoHTML(cmsSettings.logo_url, "w-20 h-20");
       document.getElementById("cms-logo-url-input").value = cmsSettings.logo_url || "";
-      document.getElementById("cms-hero-preview").src = cmsSettings.hero_image_url || "https://placehold.co/600x400/0F2557/FFFFFF?text=Hero+Banner";
+      document.getElementById("cms-hero-preview").src = cmsSettings.hero_image_url || "";
       document.getElementById("cms-hero-url").value = cmsSettings.hero_image_url || "";
       document.getElementById("cms-hero-badge").value = cmsSettings.hero_badge || "";
       document.getElementById("cms-wa-admin").value = cmsSettings.whatsapp_admin || "";
@@ -1176,7 +1081,7 @@
               <label class="px-2.5 py-1 bg-[#0F2557] text-white rounded-lg text-[10px] font-bold cursor-pointer inline-flex items-center gap-1">
                 <i data-lucide="upload" class="w-3 h-3"></i>
                 <span>Ganti Foto</span>
-                <input type="file" accept="image/*,.heic,.heif" onchange="handleMediaFileInput(event, 'gallery', '${g.id}')" class="hidden" />
+                <input type="file" accept="image/*" onchange="handleMediaFileInput(event, 'gallery', '${g.id}')" class="hidden" />
               </label>
               <button type="button" onclick="deleteGalleryItem('${g.id}')" class="px-2 py-1 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-lg text-[10px] font-bold inline-flex items-center gap-1">
                 <i data-lucide="trash-2" class="w-3 h-3"></i>
@@ -1232,342 +1137,98 @@
       persistLocal();
       if (supabaseClient) {
         try {
-          await saveSiteSettingsToSupabase();
-          showToast("Pengaturan branding & landing page tersimpan di Supabase!");
-          return;
+          await supabaseClient.from("site_settings").upsert([{ id: 1, ...cmsSettings }]);
         } catch (_) {}
       }
       showToast("Pengaturan branding & landing page tersimpan!");
     }
 
-    async function handleMediaFileInput(event, targetType, itemId = null) {
+    // Khusus bagian 2. Foto Hero Banner: konversi .HEIC -> JPEG, upload ke Supabase Storage, simpan ke site_settings & tampilkan pratinjau
+    async function handleHeroFileUpload(event) {
       const rawFile = event.target.files?.[0];
       event.target.value = "";
       if (!rawFile) return;
 
       let file = rawFile;
-      try {
-        file = await normalizeImageFile(rawFile);
-      } catch (err) {
-        showToast("Gagal membaca file gambar/.HEIC. Coba pilih foto lain.", "error");
-        return;
+      const lowerName = (rawFile.name || "").toLowerCase();
+      const lowerType = (rawFile.type || "").toLowerCase();
+      if (lowerName.endsWith(".heic") || lowerName.endsWith(".heif") || lowerType === "image/heic" || lowerType === "image/heif") {
+        if (!window.heic2any) {
+          showToast("Konverter .HEIC belum siap, coba muat ulang halaman.", "error");
+          return;
+        }
+        showToast("Mengonversi file .HEIC ke JPEG...", "warn");
+        const converted = await window.heic2any({ blob: rawFile, toType: "image/jpeg", quality: 0.85 });
+        const blob = Array.isArray(converted) ? converted[0] : converted;
+        file = new File([blob], (rawFile.name || "hero.heic").replace(/\.(heic|heif)$/i, ".jpg"), { type: "image/jpeg" });
       }
 
-      const folderMap = { logo: "logos", hero: "hero", gallery: "gallery" };
-      const folder = folderMap[targetType] || "misc";
-
-      // 1. Tampilkan preview lokal instan (sama seperti mengganti logo)
       const reader = new FileReader();
       reader.onload = async function(e) {
-        const localDataUrl = e.target.result;
-        if (targetType === "logo") {
-          cmsSettings.logo_url = localDataUrl;
-        } else if (targetType === "hero") {
-          cmsSettings.hero_image_url = localDataUrl;
-        } else if (targetType === "gallery" && itemId) {
-          galleryItems = galleryItems.map(g => g.id === itemId ? { ...g, image_url: localDataUrl } : g);
-        }
+        const previewDataUrl = e.target.result;
+        cmsSettings.hero_image_url = previewDataUrl;
+        document.getElementById("cms-hero-preview").src = previewDataUrl;
+        document.getElementById("cms-hero-url").value = previewDataUrl;
         persistLocal();
 
-        // 2. Upload ke Supabase Storage & simpan URL publik ke tabel site_settings
+        if (!supabaseClient) {
+          showToast("Pratinjau Hero Banner tampil (Supabase belum aktif).");
+          return;
+        }
+
         try {
-          const publicUrl = await uploadMediaToSupabase(file, folder);
+          const ext = (file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
+          const filePath = `hero/hero-${Date.now()}.${ext}`;
+          const { error: upErr } = await supabaseClient.storage
+            .from("hpi-media")
+            .upload(filePath, file, { cacheControl: "3600", upsert: true, contentType: file.type || "image/jpeg" });
+          if (upErr) throw upErr;
+
+          const { data: pubData } = supabaseClient.storage.from("hpi-media").getPublicUrl(filePath);
+          const publicUrl = pubData?.publicUrl ? `${pubData.publicUrl}?v=${Date.now()}` : "";
           if (publicUrl) {
-            if (targetType === "logo") {
-              cmsSettings.logo_url = publicUrl;
-              await saveSiteSettingsToSupabase();
-              showToast("Logo baru berhasil disimpan ke Supabase!");
-            } else if (targetType === "hero") {
-              cmsSettings.hero_image_url = publicUrl;
-              await saveSiteSettingsToSupabase();
-              showToast("Foto Hero Banner berhasil disimpan ke Supabase!");
-            } else if (targetType === "gallery" && itemId) {
-              galleryItems = galleryItems.map(g => g.id === itemId ? { ...g, image_url: publicUrl } : g);
-              showToast("Foto galeri berhasil disimpan ke Supabase!");
-            }
+            cmsSettings.hero_image_url = publicUrl;
+            document.getElementById("cms-hero-preview").src = publicUrl;
+            document.getElementById("cms-hero-url").value = publicUrl;
+            await supabaseClient.from("site_settings").upsert([{ id: 1, ...cmsSettings }]);
             persistLocal();
+            showToast("Foto Hero Banner tersimpan di Supabase & pratinjau tampil!");
           }
-        } catch (err) {
-          showToast("Preview tampil lokal; cek bucket 'hpi-media' / policy di Supabase.", "warn");
+        } catch (_) {
+          showToast("Pratinjau tampil lokal; pastikan bucket 'hpi-media' & tabel 'site_settings' sudah ada.", "warn");
         }
       };
       reader.readAsDataURL(file);
     }
 
-    async function applyLogoUrl() {
+    function handleMediaFileInput(event, targetType, itemId = null) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const base64Url = e.target.result;
+        if (targetType === "logo") {
+          cmsSettings.logo_url = base64Url;
+          showToast("Logo baru berhasil dimuat!");
+        } else if (targetType === "hero") {
+          cmsSettings.hero_image_url = base64Url;
+          showToast("Foto Hero Banner berhasil diganti!");
+        } else if (targetType === "gallery" && itemId) {
+          galleryItems = galleryItems.map(g => g.id === itemId ? { ...g, image_url: base64Url } : g);
+          showToast("Foto galeri berhasil diperbarui!");
+        }
+        persistLocal();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function applyLogoUrl() {
       const url = document.getElementById("cms-logo-url-input").value.trim();
       cmsSettings.logo_url = url;
       persistLocal();
-      if (supabaseClient) {
-        try { await saveSiteSettingsToSupabase(); } catch (_) {}
-      }
       showToast(url ? "URL Logo diterapkan!" : "Logo dikembalikan ke default.");
     }
 
-    async function resetLogoToDefault() {
+    function resetLogoToDefault() {
       cmsSettings.logo_url = "";
       persistLocal();
-      if (supabaseClient) {
-        try { await saveSiteSettingsToSupabase(); } catch (_) {}
-      }
-      showToast("Logo dikembalikan ke SVG Hikari Pelangi Internasional.");
-    }
-
-    function addGalleryItem() {
-      galleryItems.push({
-        id: `gal-${Date.now()}`,
-        title: "Kegiatan Pelatihan & Budaya Jepang",
-        category: "Dokumentasi",
-        image_url: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=600&q=80",
-        sort_order: galleryItems.length + 1,
-        is_visible: true
-      });
-      persistLocal();
-      showToast("Slot foto galeri baru ditambahkan.");
-    }
-
-    function updateGalleryField(id, field, val) {
-      galleryItems = galleryItems.map(g => g.id === id ? { ...g, [field]: val } : g);
-      persistLocal();
-    }
-
-    function deleteGalleryItem(id) {
-      galleryItems = galleryItems.filter(g => g.id !== id);
-      persistLocal();
-      showToast("Foto galeri dihapus.");
-    }
-
-    async function handleNewSectionFileUpload(event) {
-      const rawFile = event.target.files?.[0];
-      event.target.value = "";
-      if (!rawFile) return;
-
-      let file = rawFile;
-      try {
-        file = await normalizeImageFile(rawFile);
-      } catch (_) {
-        showToast("Gagal membaca file gambar/.HEIC.", "error");
-        return;
-      }
-
-      const reader = new FileReader();
-      reader.onload = async function(e) {
-        document.getElementById("sec-image").value = e.target.result;
-        try {
-          const publicUrl = await uploadMediaToSupabase(file, "sections");
-          if (publicUrl) {
-            document.getElementById("sec-image").value = publicUrl;
-            showToast("Gambar section tersimpan di Supabase & siap dipublikasikan.");
-            return;
-          }
-        } catch (_) {}
-        showToast("Gambar section siap dipublikasikan.");
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function handleCreateLandingSection(e) {
-      e.preventDefault();
-      const title = document.getElementById("sec-title").value.trim();
-      const rawSlug = document.getElementById("sec-slug").value.trim().toLowerCase().replace(/[^a-z0-9-]+/g, "-");
-      const badgeText = document.getElementById("sec-badge").value.trim() || "INFO TERBARU";
-      const bgTheme = document.getElementById("sec-theme").value;
-      const sortOrder = parseInt(document.getElementById("sec-order").value, 10) || 1;
-      const bodyText = document.getElementById("sec-body").value.trim();
-      const imageUrl = document.getElementById("sec-image").value.trim();
-      const ctaText = document.getElementById("sec-cta").value.trim() || "Daftar Sekarang";
-      const isPublished = document.getElementById("sec-published").checked;
-
-      landingSections.push({
-        id: `sec-${Date.now()}`,
-        slug: rawSlug || `section-${Date.now()}`,
-        badge_text: badgeText,
-        title,
-        body_text: bodyText,
-        image_url: imageUrl,
-        cta_text: ctaText,
-        bg_theme: bgTheme,
-        sort_order: sortOrder,
-        is_published: isPublished
-      });
-
-      e.target.reset();
-      document.getElementById("sec-badge").value = "INFO TERBARU";
-      document.getElementById("sec-image").value = "https://images.unsplash.com/photo-1542051841857-5f90071e7989?auto=format&fit=crop&w=800&q=80";
-      document.getElementById("sec-cta").value = "Daftar Sekarang";
-      document.getElementById("sec-published").checked = true;
-
-      persistLocal();
-      showToast("Section / landing page baru berhasil ditambahkan!");
-    }
-
-    function toggleSectionPublish(id) {
-      landingSections = landingSections.map(s => s.id === id ? { ...s, is_published: !s.is_published } : s);
-      persistLocal();
-      showToast("Status publikasi section diperbarui.");
-    }
-
-    function deleteLandingSection(id) {
-      landingSections = landingSections.filter(s => s.id !== id);
-      persistLocal();
-      showToast("Section dihapus.");
-    }
-
-    // ======================================================================
-    // 8. LIVE PREVIEW ANDROID / MOBILE FRAME RENDERER
-    // ======================================================================
-    function setPreviewTab(tab) {
-      previewTab = tab;
-      renderAndroidPreview();
-    }
-
-    function renderAndroidPreview() {
-      const publishedSections = landingSections
-        .filter(s => s.is_published)
-        .sort((a, b) => (a.sort_order || 1) - (b.sort_order || 1));
-
-      const themeClasses = {
-        navy: "bg-[#0F2557] text-white border-[#0F2557]",
-        crimson: "bg-[#D9232E] text-white border-[#D9232E]",
-        gold: "bg-amber-50 text-slate-900 border-amber-300",
-        white: "bg-white text-slate-900 border-slate-200"
-      };
-
-      const html = `
-        <div class="bg-[#0F2557] text-white/90 px-3.5 py-1 text-[10px] flex justify-between items-center shrink-0">
-          <span class="font-semibold">${cmsSettings.lpk_name}</span>
-          <span>5G • 100%</span>
-        </div>
-
-        <div class="bg-white border-b border-slate-200 px-3 py-2 flex items-center justify-between shrink-0">
-          <div class="flex items-center gap-2 min-w-0">
-            ${getBrandLogoHTML(cmsSettings.logo_url, "w-9 h-9")}
-            <div class="min-w-0">
-              <div class="text-[11px] font-extrabold text-[#0F2557] truncate">HIKARI PELANGI</div>
-              <div class="text-[9px] font-jp font-bold text-amber-700">${cmsSettings.japanese_name}</div>
-            </div>
-          </div>
-          <div class="flex items-center gap-1 shrink-0">
-            <span class="px-2 py-1 rounded-lg bg-slate-100 text-[#0F2557] text-[10px] font-bold">Masuk</span>
-            <span class="px-2 py-1 rounded-lg bg-[#D9232E] text-white text-[10px] font-extrabold">Daftar</span>
-          </div>
-        </div>
-
-        <div class="flex-1 overflow-y-auto p-3 space-y-4">
-          ${previewTab === "home" ? `
-            <div class="rounded-2xl bg-gradient-to-br from-[#0F2557] via-[#173679] to-[#0A193D] text-white p-3.5 shadow-sm jp-dot-pattern space-y-2.5">
-              <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/15 text-amber-300 text-[9px] font-bold">
-                ${cmsSettings.hero_badge}
-              </span>
-              <h3 class="text-sm font-extrabold leading-snug">${cmsSettings.hero_title}</h3>
-              <p class="text-[10px] text-slate-200 leading-relaxed">${cmsSettings.hero_subtitle}</p>
-              ${getHeroBannerHTML(cmsSettings.hero_image_url)}
-              <div class="grid grid-cols-3 gap-1.5 pt-1 text-center">
-                <div class="bg-white/10 rounded-lg p-1.5">
-                  <div class="text-xs font-black text-amber-300">${cmsSettings.stat_alumni}</div>
-                  <div class="text-[8px] text-slate-200">Alumni</div>
-                </div>
-                <div class="bg-white/10 rounded-lg p-1.5">
-                  <div class="text-xs font-black text-emerald-300">${cmsSettings.stat_visa_rate}</div>
-                  <div class="text-[8px] text-slate-200">Visa Sukses</div>
-                </div>
-                <div class="bg-white/10 rounded-lg p-1.5">
-                  <div class="text-xs font-black text-sky-300">${cmsSettings.stat_partners}</div>
-                  <div class="text-[8px] text-slate-200">Mitra Jepang</div>
-                </div>
-              </div>
-            </div>
-
-            ${publishedSections.map(sec => `
-              <div class="rounded-2xl border overflow-hidden shadow-2xs ${themeClasses[sec.bg_theme] || themeClasses.navy}">
-                ${sec.image_url ? `<img src="${sec.image_url}" alt="${sec.title}" class="w-full h-24 object-cover" onerror="this.style.display='none'" />` : ""}
-                <div class="p-3 space-y-1.5">
-                  <span class="text-[9px] font-extrabold uppercase px-2 py-0.5 rounded bg-black/15 inline-block">${sec.badge_text || "PROMO"}</span>
-                  <h4 class="text-xs font-extrabold leading-snug">${sec.title}</h4>
-                  <p class="text-[10px] opacity-90 leading-relaxed">${sec.body_text}</p>
-                  <div class="pt-1">
-                    <span class="inline-block px-3 py-1 rounded-lg bg-amber-400 text-[#0F2557] text-[10px] font-extrabold">${sec.cta_text || "Daftar"}</span>
-                  </div>
-                </div>
-              </div>
-            `).join("")}
-
-            <div class="space-y-1.5">
-              <div class="text-[11px] font-extrabold text-[#0F2557]">Galeri Kegiatan</div>
-              <div class="grid grid-cols-2 gap-2">
-                ${galleryItems.filter(g => g.is_visible).map(g => `
-                  <div class="bg-white rounded-xl overflow-hidden border border-slate-200">
-                    <img src="${g.image_url}" alt="${g.title}" class="w-full h-20 object-cover" onerror="this.src='https://placehold.co/300x200/0F2557/FFFFFF?text=Galeri'" />
-                    <div class="p-1.5 text-[10px] font-bold text-slate-800 truncate">${g.title}</div>
-                  </div>
-                `).join("")}
-              </div>
-            </div>
-          ` : `
-            <div class="space-y-2">
-              <div class="text-xs font-extrabold text-[#0F2557]">Rekap Member Terdaftar (${membersData.length})</div>
-              ${membersData.map(m => `
-                <div class="bg-white p-2.5 rounded-xl border border-slate-200 space-y-1">
-                  <div class="flex items-center justify-between">
-                    <span class="text-[9px] font-mono font-bold text-[#0EA5E9]">${m.member_code}</span>
-                    <span class="px-2 py-0.5 rounded-full bg-sky-50 text-[#0F2557] text-[9px] font-bold">${m.status}</span>
-                  </div>
-                  <div class="text-xs font-extrabold text-slate-900">${m.full_name}</div>
-                  <div class="text-[10px] text-slate-500">${m.program_choice}</div>
-                </div>
-              `).join("")}
-            </div>
-          `}
-        </div>
-
-        <div class="bg-white border-t border-slate-200 px-3 py-1.5 flex items-center justify-around shrink-0">
-          <button onclick="setPreviewTab('home')" class="flex flex-col items-center text-[10px] font-bold ${previewTab === 'home' ? 'text-[#0F2557]' : 'text-slate-400'}">
-            <i data-lucide="home" class="w-4 h-4"></i>
-            <span>Beranda</span>
-          </button>
-          <button onclick="setPreviewTab('member')" class="flex flex-col items-center text-[10px] font-bold ${previewTab === 'member' ? 'text-[#0F2557]' : 'text-slate-400'}">
-            <i data-lucide="users" class="w-4 h-4"></i>
-            <span>Member (${membersData.length})</span>
-          </button>
-        </div>
-      `;
-
-      const deskTarget = document.getElementById("preview-frame-desktop");
-      const modalTarget = document.getElementById("preview-frame-modal");
-      if (deskTarget) deskTarget.innerHTML = html;
-      if (modalTarget) modalTarget.innerHTML = html;
-      lucide.createIcons();
-    }
-
-    function openPreviewModal() {
-      const modal = document.getElementById("preview-modal");
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
-      renderAndroidPreview();
-    }
-
-    function closePreviewModal() {
-      const modal = document.getElementById("preview-modal");
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
-    }
-
-    // ======================================================================
-    // 9. MASTER RENDER & INITIALIZATION
-    // ======================================================================
-    function renderAllViews() {
-      if (!isAuthenticated()) return;
-      document.getElementById("admin-header-logo").innerHTML = getBrandLogoHTML(cmsSettings.logo_url, "w-11 h-11");
-      renderMembersStatsAndTable();
-      syncCmsInputsFromState();
-      renderAndroidPreview();
-      lucide.createIcons();
-    }
-
-    window.addEventListener("DOMContentLoaded", async () => {
-      await loadFromSupabase();
-      applyAuthGate();
-    });
-  </script>
-</body>
-</html>
