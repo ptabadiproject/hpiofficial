@@ -2,15 +2,14 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>LPK Hikari Pelangi Internasional (光虹国際) - Official App</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Super Admin Dashboard — LPK Hikari Pelangi Internasional (光虹国際)</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
   <script>
     tailwind.config = {
       theme: {
@@ -18,1180 +17,342 @@
           fontFamily: {
             sans: ['"Plus Jakarta Sans"', 'sans-serif'],
             jp: ['"Noto Serif JP"', 'serif'],
-          },
-          colors: {
-            navy: '#0F2557',
-            crimson: '#D9232E',
-            skyjp: '#0EA5E9',
-            goldjp: '#F59E0B',
           }
         }
       }
-    }
+    };
   </script>
-  <style>
-    ::-webkit-scrollbar { width: 4px; height: 4px; }
-    ::-webkit-scrollbar-track { background: #f1f5f9; }
-    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
-    body { -webkit-tap-highlight-color: transparent; }
-    .tab-content { animation: fadeSlideUp 0.24s ease-out; }
-    @keyframes fadeSlideUp {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .jp-pattern {
-      background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
-      background-size: 16px 16px;
-    }
-  </style>
 </head>
-<body class="bg-slate-200 text-slate-800 font-sans antialiased flex justify-center min-h-screen selection:bg-sky-500 selection:text-white">
+<body class="bg-slate-100 text-slate-800 font-sans antialiased min-h-screen">
 
-  <div id="app-shell" class="w-full max-w-[480px] min-h-screen bg-slate-50 shadow-2xl relative flex flex-col border-x border-slate-300/80 overflow-x-hidden">
-
-    <!-- TOP PROMO BANNER HPI OFFICIAL -->
-    <div class="bg-[#0F2557] text-white px-3.5 py-1.5 text-[11px] flex items-center justify-between gap-2 select-none z-50">
-      <div class="flex items-center gap-1.5 min-w-0 truncate">
-        <span class="px-1.5 py-0.5 rounded bg-[#D9232E] text-white text-[9px] font-extrabold uppercase shrink-0">PROMO</span>
-        <span id="top-promo-text" class="font-semibold text-amber-200 truncate">HPI Official: Promo Kelas N5–N4 & SSW Jepang • Kuota Terbatas!</span>
-      </div>
-      <span id="clock-time" class="font-mono text-[10px] text-white/80 shrink-0">09:41</span>
+  <div id="toast-wrapper" class="fixed top-4 right-4 z-[80] max-w-sm w-[calc(100%-2rem)] pointer-events-none hidden">
+    <div id="toast-card" class="px-4 py-3 rounded-2xl shadow-xl border bg-[#0F2557] text-white border-sky-400/40 text-xs font-semibold">
+      <span id="toast-text">Tersimpan</span>
     </div>
+  </div>
 
-    <!-- STICKY TOP APP BAR -->
-    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/90 px-3.5 py-2.5 flex items-center justify-between shadow-xs">
-      <button onclick="switchTab('home')" class="flex items-center gap-2.5 text-left group focus:outline-none">
-        <div id="header-logo-container" class="w-11 h-11 shrink-0 transition-transform group-hover:scale-105"></div>
-        <div>
-          <span class="font-extrabold text-[13px] leading-tight text-[#0F2557] tracking-tight block">LPK HPI OFFICIAL</span>
-          <div class="flex items-center gap-1 mt-0.5">
-            <span id="header-jp-name" class="text-[10px] font-jp font-bold px-1.5 py-0.2 bg-amber-100 text-amber-900 rounded">光虹国際</span>
-            <span class="text-[10px] text-slate-500 font-semibold">• Resmi Kemenaker</span>
-          </div>
+  <!-- LOGIN SUPER ADMIN (TANPA HARDCODE EMAIL/PASSWORD) -->
+  <div id="login-screen" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-[#0F2557] via-[#132E6B] to-[#091636]">
+    <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="bg-[#0F2557] px-6 py-6 text-white text-center">
+        <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 text-amber-300 text-[11px] font-bold mb-1">
+          <span class="font-jp">光虹国際</span>
+          <span>•</span>
+          <span>Supabase Auth + RBAC</span>
         </div>
-      </button>
+        <h1 class="text-lg font-extrabold">Login Super Admin</h1>
+        <p class="text-xs text-slate-300 mt-0.5">Hanya akun terdaftar di Auth & tabel <code>admin_users</code></p>
+      </div>
 
-      <div id="header-auth-area" class="flex items-center gap-1.5"></div>
+      <form onsubmit="handleAdminLogin(event)" class="p-6 space-y-4">
+        <div id="login-error-box" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold">
+          <span id="login-error-text"></span>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">Email Super Admin</label>
+          <input type="email" id="login-email" required autocomplete="username" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">Password</label>
+          <input type="password" id="login-password" required autocomplete="current-password" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold" />
+        </div>
+        <button type="submit" id="btn-admin-login" class="w-full py-3 rounded-xl bg-[#D9232E] hover:bg-rose-700 text-white text-xs font-extrabold shadow-md">
+          Masuk ke Dashboard
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- DASHBOARD SUPER ADMIN -->
+  <div id="admin-app-shell" class="hidden min-h-screen flex flex-col">
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200">
+      <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+        <div>
+          <span class="font-extrabold text-sm sm:text-base text-[#0F2557]">Super Admin CMS</span>
+          <span id="admin-session-email" class="ml-2 text-[11px] font-mono text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full"></span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="loadAllFromSupabase()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">Refresh DB</button>
+          <button onclick="syncAllChanges()" class="px-3 py-2 rounded-xl bg-[#0F2557] text-amber-300 text-xs font-extrabold">Simpan DB</button>
+          <button onclick="handleAdminLogout()" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-[#D9232E] text-[#D9232E] hover:text-white border border-rose-200 text-xs font-extrabold">Logout</button>
+        </div>
+      </div>
     </header>
 
-    <!-- TOAST NOTIFICATION BANNER -->
-    <div id="toast-container" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-[430px] pointer-events-none hidden">
-      <div id="toast-box" class="px-4 py-3 rounded-2xl shadow-xl border bg-[#0F2557] text-white border-sky-400/30 flex items-center gap-2.5 text-xs font-semibold">
-        <i data-lucide="check-circle-2" class="w-4 h-4 text-amber-400 shrink-0"></i>
-        <span id="toast-message">Berhasil!</span>
+    <main class="max-w-6xl w-full mx-auto px-4 py-5 space-y-5">
+      <div class="bg-white p-1.5 rounded-2xl border border-slate-200 grid grid-cols-3 gap-1.5">
+        <button onclick="switchAdminTab('members')" id="tab-btn-members" class="py-2.5 px-3 rounded-xl text-xs font-extrabold bg-[#0F2557] text-amber-300">
+          Member (<span id="badge-member-count">0</span>)
+        </button>
+        <button onclick="switchAdminTab('cms')" id="tab-btn-cms" class="py-2.5 px-3 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100">
+          Branding & Landing
+        </button>
+        <button onclick="switchAdminTab('sections')" id="tab-btn-sections" class="py-2.5 px-3 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100">
+          Section Baru
+        </button>
       </div>
-    </div>
 
-    <!-- MAIN SCROLLABLE VIEWPORT (4 TABS) -->
-    <main class="flex-1 pb-24">
-
-      <!-- TAB 1: BERANDA -->
-      <section id="view-home" class="tab-content space-y-6">
-        <div class="relative bg-gradient-to-br from-[#0F2557] via-[#173679] to-[#0A193D] text-white pt-5 pb-7 px-4 rounded-b-[28px] shadow-lg overflow-hidden jp-pattern">
-          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 backdrop-blur-sm border border-white/15 text-[11px] font-semibold text-amber-300 mb-3">
-            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-            <span id="lp-hero-badge">Resmi Terdaftar Kemnaker & Mitra SO Jepang</span>
-          </div>
-
-          <h1 id="lp-hero-title" class="text-[21px] font-extrabold leading-snug tracking-tight mb-2">
-            Wujudkan Karier Impian Bekerja Resmi di Jepang
-          </h1>
-          <p id="lp-hero-subtitle" class="text-xs text-slate-200 leading-relaxed mb-4">
-            Pelatihan bahasa & budaya Jepang intensif bersama Sensei berpengalaman. Penyaluran resmi visa Tokutei Ginou (SSW) & Pemagangan (Ginou Jisshusei).
-          </p>
-
-          <div class="relative rounded-2xl overflow-hidden border-2 border-white/20 shadow-md mb-4">
-            <img id="lp-hero-image" src="https://images.unsplash.com/photo-1528164344705-47542687000d?auto=format&fit=crop&w=900&q=80" alt="LPK Hikari Pelangi Jepang" class="w-full h-44 object-cover" onerror="this.src='https://placehold.co/800x400/0F2557/FFFFFF?text=LPK+Hikari+Pelangi+Jepang'" />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex items-end p-3">
-              <div class="flex items-center justify-between w-full">
-                <div>
-                  <span class="text-[10px] uppercase tracking-wider font-bold text-amber-400 block">Penerimaan Siswa Baru 2026</span>
-                  <span class="text-xs font-bold text-white">Program Tokutei Ginou & Magang Jepang</span>
-                </div>
-                <span class="px-2.5 py-1 bg-[#D9232E] text-white text-[10px] font-extrabold rounded-lg shadow">Kuota Terbatas</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-2 gap-2.5">
-            <button onclick="openAuthModal('register')" class="py-3 px-3 bg-gradient-to-r from-[#F59E0B] to-amber-500 hover:from-amber-500 hover:to-amber-600 text-[#0F2557] font-extrabold text-xs rounded-2xl shadow-md transition-all active:scale-95 flex items-center justify-center gap-1.5">
-              <i data-lucide="user-plus" class="w-4 h-4"></i>
-              Daftar Member
-            </button>
-            <button onclick="openWhatsAppConsult()" class="py-3 px-3 bg-white/15 hover:bg-white/25 text-white border border-white/25 font-bold text-xs rounded-2xl backdrop-blur-sm transition-all active:scale-95 flex items-center justify-center gap-1.5">
-              <i data-lucide="message-circle" class="w-4 h-4 text-emerald-300"></i>
-              Konsultasi WA
-            </button>
-          </div>
+      <section id="panel-members" class="bg-white p-4 rounded-2xl border border-slate-200 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <input type="text" id="member-search" oninput="renderMembers()" placeholder="Cari nama/email/kode..." class="flex-1 min-w-[200px] px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs" />
         </div>
-
-        <!-- STATISTIK -->
-        <div class="px-4 -mt-2">
-          <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200/90 grid grid-cols-4 divide-x divide-slate-100">
-            <div class="px-1 text-center">
-              <div id="stat-alumni" class="text-base font-black text-[#0F2557]">450+</div>
-              <div class="text-[9px] text-slate-500 font-semibold leading-tight mt-0.5">Alumni Terbang</div>
-            </div>
-            <div class="px-1 text-center">
-              <div id="stat-pass" class="text-base font-black text-[#D9232E]">98%</div>
-              <div class="text-[9px] text-slate-500 font-semibold leading-tight mt-0.5">Lulus JLPT/JFT</div>
-            </div>
-            <div class="px-1 text-center">
-              <div id="stat-partners" class="text-base font-black text-[#0EA5E9]">35+</div>
-              <div class="text-[9px] text-slate-500 font-semibold leading-tight mt-0.5">Mitra Jepang</div>
-            </div>
-            <div class="px-1 text-center">
-              <div class="text-base font-black text-emerald-600">100%</div>
-              <div class="text-[9px] text-slate-500 font-semibold leading-tight mt-0.5">Resmi SO</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- PREVIEW PROGRAM -->
-        <div class="px-4 space-y-3">
-          <div class="flex items-center justify-between">
-            <div>
-              <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#0EA5E9]">Peluang Karier & Kelas</span>
-              <h2 class="text-base font-extrabold text-[#0F2557]">Program Unggulan</h2>
-            </div>
-            <button onclick="switchTab('programs')" class="text-xs font-bold text-[#D9232E] flex items-center gap-0.5">
-              Lihat Semua <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
-            </button>
-          </div>
-          <div id="lp-programs-preview" class="space-y-2.5"></div>
-        </div>
-
-        <!-- GALERI -->
-        <div class="px-4 space-y-3">
-          <div class="flex items-center justify-between">
-            <div>
-              <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#D9232E]">Dokumentasi Resmi</span>
-              <h2 class="text-base font-extrabold text-[#0F2557]">Galeri Kegiatan & Fasilitas</h2>
-            </div>
-            <span class="text-[10px] font-semibold text-slate-400">HPI Official</span>
-          </div>
-          <div id="lp-gallery-grid" class="grid grid-cols-2 gap-2.5"></div>
-        </div>
-
-        <!-- FOOTER -->
-        <footer class="mx-4 bg-[#0F2557] text-white rounded-2xl p-4 space-y-3 shadow-md">
-          <div class="flex items-center gap-2.5">
-            <div id="footer-logo-container" class="w-10 h-10 shrink-0"></div>
-            <div>
-              <h3 id="footer-brand-name" class="font-extrabold text-xs tracking-wide">LPK HIKARI PELANGI INTERNASIONAL</h3>
-              <p class="text-[10px] text-sky-300 font-jp">光虹国際 • Jembatan Resmi Karier Jepang</p>
-            </div>
-          </div>
-          <div class="space-y-1.5 text-[11px] text-slate-300 pt-2 border-t border-white/10">
-            <p class="flex items-start gap-2">
-              <i data-lucide="map-pin" class="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5"></i>
-              <span id="footer-address">Jl. Raya Pendidikan Jepang No. 88, Sukabumi, Jawa Barat, Indonesia</span>
-            </p>
-            <p class="flex items-center gap-2">
-              <i data-lucide="phone" class="w-3.5 h-3.5 text-amber-400 shrink-0"></i>
-              <span id="footer-phone">+62 812-3456-7890 (Admin Pendaftaran)</span>
-            </p>
-          </div>
-          <div class="text-[10px] text-center text-slate-400 pt-2 border-t border-white/10">
-            © 2026 LPK Hikari Pelangi Internasional. All Rights Reserved.
-          </div>
-        </footer>
+        <div id="members-list-container" class="space-y-2.5"></div>
       </section>
 
-      <!-- TAB 2: KATALOG PROGRAM -->
-      <section id="view-programs" class="tab-content hidden p-4 space-y-4">
-        <div class="bg-gradient-to-r from-[#0F2557] to-[#1E3A8A] text-white p-4 rounded-2xl shadow-sm jp-pattern">
-          <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300">Katalog Job Order & Kelas</span>
-          <h1 class="text-lg font-extrabold mt-0.5">Program Resmi ke Jepang</h1>
-          <p class="text-xs text-slate-200 mt-1">Daftar akun, cek tautan verifikasi di email Anda, lalu login untuk memilih kelas.</p>
+      <section id="panel-cms" class="hidden bg-white p-5 rounded-2xl border border-slate-200 space-y-3">
+        <h2 class="text-sm font-extrabold text-[#0F2557]">Pengaturan Landing Page (Tersimpan ke <code>site_settings</code>)</h2>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <input id="cms-hero-badge" placeholder="Badge Hero" class="px-3 py-2 border rounded-xl text-xs" />
+          <input id="cms-wa-admin" placeholder="WA Admin (628...)" class="px-3 py-2 border rounded-xl text-xs font-mono" />
+          <input id="cms-hero-title" placeholder="Judul Hero" class="sm:col-span-2 px-3 py-2 border rounded-xl text-xs font-bold" />
+          <textarea id="cms-hero-subtitle" rows="2" placeholder="Subjudul" class="sm:col-span-2 px-3 py-2 border rounded-xl text-xs"></textarea>
+          <input id="cms-hero-url" placeholder="URL Foto Hero" class="sm:col-span-2 px-3 py-2 border rounded-xl text-xs" />
         </div>
-        <div id="full-programs-list" class="space-y-3.5"></div>
+        <button onclick="saveCmsSettings()" class="px-4 py-2.5 bg-emerald-600 text-white text-xs font-extrabold rounded-xl">Simpan Tampilan</button>
       </section>
 
-      <!-- TAB 3: KELAS MEMBER -->
-      <section id="view-member" class="tab-content hidden p-4 space-y-4">
-        <div id="member-view-content"></div>
+      <section id="panel-sections" class="hidden bg-white p-5 rounded-2xl border border-slate-200 space-y-4">
+        <form onsubmit="handleCreateSection(event)" class="grid sm:grid-cols-2 gap-3 bg-slate-50 p-4 rounded-2xl border">
+          <input id="sec-title" required placeholder="Judul Section" class="px-3 py-2 bg-white border rounded-xl text-xs font-bold" />
+          <input id="sec-slug" required placeholder="slug-section" class="px-3 py-2 bg-white border rounded-xl text-xs font-mono" />
+          <textarea id="sec-body" required rows="2" placeholder="Isi section" class="sm:col-span-2 px-3 py-2 bg-white border rounded-xl text-xs"></textarea>
+          <button type="submit" class="sm:col-span-2 py-2.5 bg-[#0F2557] text-white text-xs font-extrabold rounded-xl">Tambah Section</button>
+        </form>
+        <div id="sections-list-container" class="space-y-2"></div>
       </section>
-
-      <!-- TAB 4: PROFIL MEMBER -->
-      <section id="view-profile" class="tab-content hidden p-4 space-y-4">
-        <div id="profile-view-content"></div>
-      </section>
-
     </main>
-
-    <!-- STICKY BOTTOM NAVIGATION BAR -->
-    <nav class="fixed bottom-0 w-full max-w-[480px] bg-white/95 backdrop-blur-md border-t border-slate-200 px-2 py-1.5 flex items-center justify-around z-40 shadow-[0_-4px_15px_rgba(0,0,0,0.05)]">
-      <button onclick="switchTab('home')" id="nav-home" class="nav-btn flex flex-col items-center justify-center py-1 px-3 rounded-2xl transition-all">
-        <div class="nav-pill px-4 py-1 rounded-full bg-[#0F2557] text-amber-300 shadow-xs transition-all">
-          <i data-lucide="home" class="w-4 h-4"></i>
-        </div>
-        <span class="nav-label text-[10px] mt-1 font-extrabold text-[#0F2557]">Beranda</span>
-      </button>
-
-      <button onclick="switchTab('programs')" id="nav-programs" class="nav-btn flex flex-col items-center justify-center py-1 px-3 rounded-2xl transition-all">
-        <div class="nav-pill px-4 py-1 rounded-full text-slate-500 transition-all">
-          <i data-lucide="briefcase" class="w-4 h-4"></i>
-        </div>
-        <span class="nav-label text-[10px] mt-1 font-bold text-slate-500">Program</span>
-      </button>
-
-      <button onclick="switchTab('member')" id="nav-member" class="nav-btn flex flex-col items-center justify-center py-1 px-3 rounded-2xl transition-all">
-        <div class="nav-pill px-4 py-1 rounded-full text-slate-500 transition-all">
-          <i data-lucide="graduation-cap" class="w-4 h-4"></i>
-        </div>
-        <span class="nav-label text-[10px] mt-1 font-bold text-slate-500">Kelas</span>
-      </button>
-
-      <button onclick="switchTab('profile')" id="nav-profile" class="nav-btn flex flex-col items-center justify-center py-1 px-3 rounded-2xl transition-all">
-        <div class="nav-pill px-4 py-1 rounded-full text-slate-500 transition-all">
-          <i data-lucide="user-circle-2" class="w-4 h-4"></i>
-        </div>
-        <span class="nav-label text-[10px] mt-1 font-bold text-slate-500">Profil</span>
-      </button>
-    </nav>
-
-    <!-- MODAL AUTH (LOGIN, DAFTAR & KONFIRMASI VERIFIKASI EMAIL) -->
-    <div id="auth-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs hidden items-end sm:items-center justify-center p-0 sm:p-4">
-      <div class="bg-white w-full max-w-[460px] rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl max-h-[92vh] overflow-y-auto">
-        <div class="flex items-center justify-between pb-3 border-b border-slate-100">
-          <div class="flex items-center gap-2.5">
-            <div id="modal-logo-container" class="w-9 h-9 shrink-0"></div>
-            <div>
-              <h3 id="auth-modal-title" class="font-extrabold text-sm text-[#0F2557]">Masuk Portal Hikari Pelangi</h3>
-              <p class="text-[11px] text-slate-500">Daftar → Verifikasi Email → Login</p>
-            </div>
-          </div>
-          <button onclick="closeAuthModal()" class="p-1.5 rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200">
-            <i data-lucide="x" class="w-4 h-4"></i>
-          </button>
-        </div>
-
-        <div id="auth-mode-tabs" class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-xl my-4">
-          <button type="button" onclick="setAuthModalMode('login')" id="tab-mode-login" class="py-2 text-xs font-extrabold rounded-lg bg-white text-[#0F2557] shadow-2xs transition-all">
-            Masuk (Login)
-          </button>
-          <button type="button" onclick="setAuthModalMode('register')" id="tab-mode-register" class="py-2 text-xs font-bold rounded-lg text-slate-500 transition-all">
-            Daftar Member Baru
-          </button>
-        </div>
-
-        <!-- LOGIN FORM -->
-        <form id="form-login" onsubmit="handleLoginSubmit(event)" class="space-y-3">
-          <div>
-            <label class="text-[11px] font-bold text-slate-700 block mb-1">Email Terdaftar</label>
-            <input type="email" id="login-email" required placeholder="nama@email.com" class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-[#0F2557]" />
-          </div>
-          <div>
-            <label class="text-[11px] font-bold text-slate-700 block mb-1">Kata Sandi</label>
-            <input type="password" id="login-password" required placeholder="••••••••" class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-[#0F2557]" />
-          </div>
-          <button type="submit" id="btn-login-submit" class="w-full py-3 bg-[#0F2557] hover:bg-blue-950 text-white font-extrabold text-xs rounded-xl shadow-md transition-all">
-            Masuk ke Akun Member
-          </button>
-        </form>
-
-        <!-- REGISTER FORM -->
-        <form id="form-register" onsubmit="handleRegisterSubmit(event)" class="space-y-3 hidden">
-          <div>
-            <label class="text-[11px] font-bold text-slate-700 block mb-1">Nama Lengkap (Sesuai KTP)</label>
-            <input type="text" id="reg-name" required placeholder="Masukkan nama lengkap" class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-[#0F2557]" />
-          </div>
-          <div class="grid grid-cols-2 gap-2.5">
-            <div>
-              <label class="text-[11px] font-bold text-slate-700 block mb-1">No. WhatsApp</label>
-              <input type="tel" id="reg-phone" required placeholder="0812xxxxxxxx" class="w-full px-3 py-2.5 border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-[#0F2557]" />
-            </div>
-            <div>
-              <label class="text-[11px] font-bold text-slate-700 block mb-1">Email Aktif</label>
-              <input type="email" id="reg-email" required placeholder="nama@email.com" class="w-full px-3 py-2.5 border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-[#0F2557]" />
-            </div>
-          </div>
-          <div>
-            <label class="text-[11px] font-bold text-slate-700 block mb-1">Minat Program Jepang</label>
-            <select id="reg-program" class="w-full px-3 py-2.5 border border-slate-200 rounded-xl text-xs bg-white focus:outline-none focus:border-[#0F2557]"></select>
-          </div>
-          <div class="grid grid-cols-2 gap-2.5">
-            <div>
-              <label class="text-[11px] font-bold text-slate-700 block mb-1">Pendidikan Terakhir</label>
-              <select id="reg-education" class="w-full px-3 py-2.5 border border-slate-200 rounded-xl text-xs bg-white focus:outline-none focus:border-[#0F2557]">
-                <option value="SMA / SMK Sederajat">SMA / SMK Sederajat</option>
-                <option value="D3 / Diploma">D3 / Diploma</option>
-                <option value="S1 / Sarjana">S1 / Sarjana</option>
-              </select>
-            </div>
-            <div>
-              <label class="text-[11px] font-bold text-slate-700 block mb-1">Domisili Kota/Kab</label>
-              <input type="text" id="reg-city" required placeholder="Contoh: Sukabumi" class="w-full px-3 py-2.5 border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-[#0F2557]" />
-            </div>
-          </div>
-          <div>
-            <label class="text-[11px] font-bold text-slate-700 block mb-1">Buat Kata Sandi</label>
-            <input type="password" id="reg-password" required minlength="6" placeholder="Minimal 6 karakter" class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-[#0F2557]" />
-          </div>
-          <button type="submit" id="btn-register-submit" class="w-full py-3 bg-gradient-to-r from-[#D9232E] to-rose-600 hover:from-rose-700 hover:to-rose-800 text-white font-extrabold text-xs rounded-xl shadow-md transition-all">
-            Daftar & Kirim Email Verifikasi
-          </button>
-        </form>
-
-        <!-- PANEL MENUNGGU VERIFIKASI DI EMAIL (TANPA MENAMPILKAN KODE DI LAYAR) -->
-        <div id="email-sent-panel" class="space-y-3.5 hidden">
-          <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4 space-y-2">
-            <div class="flex items-center gap-2 text-xs font-extrabold text-[#0F2557]">
-              <i data-lucide="mail-check" class="w-4 h-4 text-[#0EA5E9]"></i>
-              <span>Tautan Verifikasi Dikirim ke Email</span>
-            </div>
-            <p class="text-xs text-slate-600 leading-relaxed">
-              Kami telah mengirim email verifikasi ke <span id="sent-target-email" class="font-bold text-[#0F2557]"></span>. Silakan buka kotak masuk (atau folder Spam) di email Anda dan klik tautan verifikasinya.
-            </p>
-            <p class="text-[11px] text-slate-500">
-              Setelah email terverifikasi, kembali ke halaman ini untuk <b>Login</b>.
-            </p>
-          </div>
-
-          <button type="button" onclick="switchToLoginAfterSent()" class="w-full py-3 bg-[#0F2557] hover:bg-blue-950 text-white font-extrabold text-xs rounded-xl shadow-md transition-all">
-            Sudah Verifikasi Email? Lanjut Login
-          </button>
-
-          <div class="flex items-center justify-between text-[11px] pt-1">
-            <button type="button" onclick="backToRegisterForm()" class="font-bold text-slate-500 hover:text-slate-800">← Ganti Email</button>
-            <button type="button" onclick="resendVerificationEmail()" class="font-extrabold text-[#0EA5E9] hover:underline">Kirim Ulang Email</button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- MODAL PEMBAYARAN KELAS -->
-    <div id="payment-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs hidden items-end sm:items-center justify-center p-0 sm:p-4">
-      <div class="bg-white w-full max-w-[460px] rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl max-h-[92vh] overflow-y-auto">
-        <div class="flex items-center justify-between pb-3 border-b border-slate-100">
-          <div>
-            <h3 class="font-extrabold text-sm text-[#0F2557]">Pendaftaran & Pembayaran Kelas Offline</h3>
-            <p class="text-[11px] text-slate-500">Setelah dibayar & diverifikasi, kelas offline terbuka</p>
-          </div>
-          <button onclick="closePaymentModal()" class="p-1.5 rounded-full bg-slate-100 text-slate-500">
-            <i data-lucide="x" class="w-4 h-4"></i>
-          </button>
-        </div>
-
-        <form onsubmit="handlePaymentSubmit(event)" class="space-y-3 mt-4">
-          <div>
-            <label class="text-[11px] font-bold text-slate-700 block mb-1">Pilih Kelas Pelatihan Offline</label>
-            <select id="pay-class-select" onchange="updatePaymentAmountPreview()" class="w-full px-3 py-2.5 border border-slate-200 rounded-xl text-xs font-bold bg-white"></select>
-          </div>
-
-          <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3 space-y-1 text-[11px]">
-            <div class="flex justify-between">
-              <span class="text-slate-600">Biaya Kelas:</span>
-              <span id="pay-amount-display" class="font-extrabold text-[#0F2557]">Rp 2.500.000</span>
-            </div>
-            <div class="text-slate-600 pt-1 border-t border-amber-200/70">
-              Transfer ke Rek LPK: <span class="font-extrabold text-slate-900">BCA 8820-456-999</span> a/n <span class="font-bold">PT Hikari Pelangi Internasional</span>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-2 gap-2.5">
-            <div>
-              <label class="text-[11px] font-bold text-slate-700 block mb-1">Metode Pembayaran</label>
-              <select id="pay-method" class="w-full px-3 py-2.5 border border-slate-200 rounded-xl text-xs bg-white">
-                <option value="Transfer Bank BCA">Transfer Bank BCA</option>
-                <option value="Transfer Bank Mandiri">Transfer Bank Mandiri</option>
-                <option value="QRIS / E-Wallet">QRIS / E-Wallet</option>
-                <option value="Tunai di Kantor LPK">Tunai di Kantor LPK</option>
-              </select>
-            </div>
-            <div>
-              <label class="text-[11px] font-bold text-slate-700 block mb-1">Nama Pengirim / Rekening</label>
-              <input type="text" id="pay-sender" required placeholder="Nama di rekening" class="w-full px-3 py-2.5 border border-slate-200 rounded-xl text-xs" />
-            </div>
-          </div>
-
-          <div>
-            <label class="text-[11px] font-bold text-slate-700 block mb-1">Bukti Pembayaran (Foto Struk / Screenshot)</label>
-            <input type="file" id="pay-proof-file" accept="image/*" onchange="handleProofUpload(event)" class="w-full text-[11px] text-slate-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-[11px] file:font-bold file:bg-[#0F2557] file:text-white cursor-pointer" />
-            <div id="pay-proof-preview-wrap" class="mt-2 hidden">
-              <img id="pay-proof-preview" src="" alt="Bukti Bayar" class="w-full h-32 object-cover rounded-xl border border-slate-200" />
-            </div>
-          </div>
-
-          <div>
-            <label class="text-[11px] font-bold text-slate-700 block mb-1">Catatan Tambahan (Opsional)</label>
-            <input type="text" id="pay-notes" placeholder="Contoh: Bayar gelombang Januari" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs" />
-          </div>
-
-          <button type="submit" class="w-full py-3 bg-[#0F2557] hover:bg-blue-950 text-white font-extrabold text-xs rounded-xl shadow-md">
-            Kirim Bukti Pembayaran
-          </button>
-        </form>
-      </div>
-    </div>
-
   </div>
 
   <script>
-    const DEFAULT_SB_URL = "https://xwouwfxsxkpqiveixqqq.supabase.co";
-    const DEFAULT_SB_KEY = "sb_publishable_Crr0K7NB9GnMAftGsz2Sqw_sTlpDkwx";
+    const SB_URL = "https://xwouwfxsxkpqiveixqqq.supabase.co";
+    const SB_KEY = "sb_publishable_Crr0K7NB9GnMAftGsz2Sqw_sTlpDkwx";
+    const supabaseClient = window.supabase.createClient(SB_URL, SB_KEY);
 
-    let supabaseClient = null;
-    if (window.supabase) {
-      supabaseClient = window.supabase.createClient(DEFAULT_SB_URL, DEFAULT_SB_KEY);
-    }
-
-    function getHikariLogoHTML(customUrl, sizeClass = "w-11 h-11") {
-      if (customUrl) {
-        return `<img src="${customUrl}" alt="Logo LPK Hikari Pelangi" class="${sizeClass} rounded-full object-cover border-2 border-[#0F2557] bg-white shadow-xs" onerror="this.onerror=null;this.src='https://placehold.co/100x100/0F2557/FFFFFF?text=HPI'" />`;
-      }
-      return `
-        <svg viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg" class="${sizeClass} drop-shadow-xs">
-          <circle cx="110" cy="110" r="105" fill="#FFFFFF" stroke="#0F2557" stroke-width="6"/>
-          <path d="M 22 115 A 88 88 0 0 1 198 115" stroke="#0EA5E9" stroke-width="11" stroke-linecap="round" fill="none"/>
-          <defs><path id="topArcText" d="M 32,112 A 78,78 0 1,1 188,112" /></defs>
-          <text fill="#0F2557" font-size="12.5" font-weight="800" letter-spacing="1.1" font-family="Plus Jakarta Sans, sans-serif">
-            <textPath href="#topArcText" startOffset="50%" text-anchor="middle">HIKARI PELANGI INTERNASIONAL</textPath>
-          </text>
-          <circle cx="110" cy="72" r="21" fill="#D9232E"/>
-          <path d="M 110 124 C 88 112, 56 108, 30 116 L 38 131 C 62 124, 90 128, 110 138 C 130 128, 158 124, 182 131 L 190 116 C 164 108, 132 112, 110 124 Z" fill="#F59E0B"/>
-          <text x="110" y="160" text-anchor="middle" fill="#111827" font-size="20" font-weight="900" font-family="Noto Serif JP, serif" letter-spacing="2">光虹国際</text>
-          <path d="M 32 138 C 28 168, 54 196, 104 202 L 104 189 C 69 183, 52 166, 50 146 C 65 159, 82 168, 102 172 L 102 161 C 80 155, 56 144, 32 138 Z" fill="#0F2557"/>
-          <path d="M 188 138 C 192 168, 166 196, 116 202 L 116 189 C 151 183, 168 166, 170 146 C 155 159, 138 168, 118 172 L 118 161 C 140 155, 164 144, 188 138 Z" fill="#0F2557"/>
-        </svg>
-      `;
-    }
-
-    const PROGRAMS = [
-      {
-        id: "prog-ssw-kaigo",
-        title: "Tokutei Ginou (SSW) - Perawat Lansia (Kaigo)",
-        badge: "Paling Diminati",
-        badgeColor: "bg-rose-50 text-rose-700 border-rose-200",
-        salary: "¥180.000 - ¥215.000 / bln",
-        salaryIdr: "± Rp 19 - 22,5 Juta / bulan",
-        location: "Tokyo, Osaka, Fukuoka",
-        duration: "Kontrak 3 - 5 Tahun",
-        requirements: ["Usia 18 - 32 Tahun", "Min. SMA/SMK Sederajat", "Sertifikat JFT-Basic A2 & SSW Kaigo"]
-      },
-      {
-        id: "prog-jisshusei",
-        title: "Pemagangan (Ginou Jisshusei) - Manufaktur & Makanan",
-        badge: "Kuota Besar",
-        badgeColor: "bg-sky-50 text-sky-700 border-sky-200",
-        salary: "¥165.000 - ¥195.000 / bln",
-        salaryIdr: "± Rp 17,5 - 20,5 Juta / bulan",
-        location: "Aichi, Shizuoka, Saitama",
-        duration: "Kontrak 3 Tahun",
-        requirements: ["Usia 18 - 29 Tahun", "Sehat Jasmani & Rohani", "Tidak Bertato & Tidak Buta Warna"]
-      },
-      {
-        id: "prog-bahasa",
-        title: "Kelas Intensif Bahasa Jepang (N5 - N4 + Persiapan JFT)",
-        badge: "Kelas Offline",
-        badgeColor: "bg-indigo-50 text-indigo-700 border-indigo-200",
-        salary: "Siap Ujian Prometric",
-        salaryIdr: "Durasi 3 - 4 Bulan",
-        location: "Kampus LPK Hikari Pelangi",
-        duration: "Senin - Jumat (08.00 - 15.00)",
-        requirements: ["Terbuka untuk Pemula (Nol Bahasa)", "Modul Lengkap & Asrama", "Garansi Bimbingan sampai Lulus"]
-      }
-    ];
-
-    const OFFLINE_CLASSES = [
-      {
-        id: "CLS-N5-01",
-        name: "Kelas Offline Bahasa Jepang N5 Intensif (Angkatan 18)",
-        level: "Dasar / Pemula (N5)",
-        fee: 2500000,
-        schedule: "Senin – Jumat, 08:30 – 13:00 WIB",
-        room: "Gedung Utama LPK • Ruang Sakura 1",
-        sensei: "Sensei Takahashi Kenji & Sensei Rina Kusuma",
-        syllabus: [
-          "Penguasaan Hiragana, Katakana & 120 Kanji Dasar",
-          "Minna no Nihongo Bab 1–25 & Latihan Kaiwa (Percakapan)",
-          "Simulasi Ujian JLPT N5 & Etika Kerja Budaya Jepang"
-        ]
-      },
-      {
-        id: "CLS-N4-SSW",
-        name: "Kelas Offline Persiapan N4 & JFT-Basic A2 + SSW",
-        level: "Menengah (N4 / SSW)",
-        fee: 3500000,
-        schedule: "Senin – Sabtu, 09:00 – 15:00 WIB",
-        room: "Gedung Utama LPK • Ruang Fuji 2",
-        sensei: "Sensei Sato Daisuke & Tim Job Matching Jepang",
-        syllabus: [
-          "Tata Bahasa Menengah N4, Choukai (Listening) & Dokkai",
-          "Istilah Kerja Kaigo / Manufaktur / Konstruksi Jepang",
-          "Bimbingan Intensif Wawancara User (Mensetsu) & Dokumen CoE"
-        ]
-      }
-    ];
-
-    const GALLERY = [
-      { id: "gal-1", title: "Kelas Bahasa Jepang N5–N4", imageUrl: "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=600&q=80" },
-      { id: "gal-2", title: "Pelepasan Bandara Soetta", imageUrl: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=600&q=80" },
-      { id: "gal-3", title: "Simulasi Mensetsu User", imageUrl: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=600&q=80" },
-      { id: "gal-4", title: "Asrama & Budaya Jepang", imageUrl: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=600&q=80" }
-    ];
-
-    let currentTab = 'home';
-    let currentMember = null;
-    let membersList = JSON.parse(localStorage.getItem('hpi_members_auth_v1')) || [];
-    let paymentsList = JSON.parse(localStorage.getItem('hpi_payments_auth_v1')) || [];
-    let pendingSignupForm = null;
-    let uploadedProofDataUrl = "";
-
-    function formatRupiah(num) {
-      return "Rp " + Number(num || 0).toLocaleString('id-ID');
-    }
+    let activeAdminUser = null;
+    let membersData = [];
+    let landingSections = [];
+    let cmsSettings = {
+      id: 1,
+      lpk_name: "LPK Hikari Pelangi Internasional",
+      japanese_name: "光虹国際",
+      hero_badge: "LPK Pelatihan & Penempatan Kerja Jepang",
+      hero_title: "Wujudkan Karier Impian Kerja Resmi di Jepang",
+      hero_subtitle: "Pelatihan bahasa Jepang N5–N4 intensif & SSW.",
+      hero_image_url: "https://images.unsplash.com/photo-1528164344705-47542687000d?auto=format&fit=crop&w=900&q=80",
+      whatsapp_admin: "6281234567890",
+      stat_alumni: "850+",
+      stat_visa_rate: "98%",
+      stat_partners: "45+"
+    };
 
     function showToast(msg, isError = false) {
-      const container = document.getElementById('toast-container');
-      const box = document.getElementById('toast-box');
-      const text = document.getElementById('toast-message');
-      text.textContent = msg;
-      box.className = isError
-        ? "px-4 py-3 rounded-2xl shadow-xl border bg-rose-600 text-white border-rose-700 flex items-center gap-2.5 text-xs font-semibold"
-        : "px-4 py-3 rounded-2xl shadow-xl border bg-[#0F2557] text-white border-sky-400/30 flex items-center gap-2.5 text-xs font-semibold";
-      container.classList.remove('hidden');
-      setTimeout(() => container.classList.add('hidden'), 3600);
+      const wrap = document.getElementById("toast-wrapper");
+      const card = document.getElementById("toast-card");
+      document.getElementById("toast-text").textContent = msg;
+      card.className = isError
+        ? "px-4 py-3 rounded-2xl shadow-xl border bg-rose-600 text-white border-rose-700 text-xs font-semibold"
+        : "px-4 py-3 rounded-2xl shadow-xl border bg-[#0F2557] text-white border-sky-400/40 text-xs font-semibold";
+      wrap.classList.remove("hidden");
+      setTimeout(() => wrap.classList.add("hidden"), 3200);
     }
 
-    function saveLocal() {
-      localStorage.setItem('hpi_members_auth_v1', JSON.stringify(membersList));
-      localStorage.setItem('hpi_payments_auth_v1', JSON.stringify(paymentsList));
-    }
+    async function verifyAdminFromDatabase(user) {
+      if (!user) return false;
+      const { data, error } = await supabaseClient
+        .from("admin_users")
+        .select("id, email, role, is_active")
+        .eq("is_active", true)
+        .or(`user_id.eq.${user.id},email.ilike.${user.email}`)
+        .maybeSingle();
 
-    async function loadMembersFromSupabase() {
-      if (!supabaseClient) return;
-      try {
-        const { data, error } = await supabaseClient
-          .from('members')
-          .select('*')
-          .order('created_at', { ascending: false });
+      if (error || !data) return false;
 
-        if (!error && Array.isArray(data)) {
-          membersList = data.map(r => ({
-            id: r.member_code || r.id,
-            userId: r.user_id || null,
-            name: r.full_name || '',
-            email: (r.email || '').toLowerCase(),
-            phone: r.phone || '',
-            program: r.program || '',
-            education: r.education || 'SMA / SMK Sederajat',
-            city: r.city || 'Indonesia',
-            status: r.status || 'Terdaftar',
-            enrolledClassId: r.enrolled_class_id || null,
-            paymentStatus: r.payment_status || 'Belum Bayar',
-            progress: Number(r.progress ?? 20),
-            joinDate: r.join_date || (r.created_at ? r.created_at.split('T')[0] : new Date().toISOString().split('T')[0])
-          }));
-          saveLocal();
-        }
-      } catch (err) {
-        console.warn("Load members error:", err);
+      if (!data.user_id) {
+        await supabaseClient.from("admin_users").update({ user_id: user.id }).eq("id", data.id);
       }
+      return true;
     }
 
-    async function syncActiveSession() {
-      if (!supabaseClient) return;
-      const { data: { session } } = await supabaseClient.auth.getSession();
-      const user = session?.user;
-
-      if (user && user.email_confirmed_at) {
-        await loadMembersFromSupabase();
-        const existing = membersList.find(m => m.email.toLowerCase() === user.email.toLowerCase());
-        const meta = user.user_metadata || {};
-
-        const profileData = existing || {
-          id: `HPI-2026-${String(membersList.length + 1).padStart(3, '0')}`,
-          userId: user.id,
-          name: meta.full_name || user.email.split('@')[0],
-          email: user.email.toLowerCase(),
-          phone: meta.phone || '-',
-          program: meta.program || PROGRAMS[0].title,
-          education: meta.education || 'SMA / SMK Sederajat',
-          city: meta.city || 'Indonesia',
-          status: 'Terdaftar',
-          enrolledClassId: null,
-          paymentStatus: 'Belum Bayar',
-          progress: 20,
-          joinDate: new Date().toISOString().split('T')[0]
-        };
-
-        await supabaseClient.from('members').upsert({
-          member_code: profileData.id,
-          user_id: user.id,
-          full_name: profileData.name,
-          email: profileData.email,
-          phone: profileData.phone,
-          otp_verified: true,
-          program: profileData.program,
-          education: profileData.education,
-          city: profileData.city,
-          status: profileData.status,
-          enrolled_class_id: profileData.enrolledClassId,
-          payment_status: profileData.paymentStatus,
-          progress: profileData.progress,
-          join_date: profileData.joinDate
-        }, { onConflict: 'email' });
-
-        await loadMembersFromSupabase();
-        currentMember = membersList.find(m => m.email.toLowerCase() === user.email.toLowerCase()) || profileData;
-      } else {
-        currentMember = null;
-        await loadMembersFromSupabase();
-      }
-      renderAllViews();
-    }
-
-    // ========================================================================
-    // PENDAFTARAN: KIRIM VERIFIKASI KE EMAIL (TIDAK LANGSUNG MASUK)
-    // ========================================================================
-    async function handleRegisterSubmit(e) {
+    async function handleAdminLogin(e) {
       e.preventDefault();
-      if (!supabaseClient) {
-        showToast("Konfigurasi Supabase belum aktif.", true);
+      const btn = document.getElementById("btn-admin-login");
+      const errBox = document.getElementById("login-error-box");
+      const errText = document.getElementById("login-error-text");
+      errBox.classList.add("hidden");
+      btn.disabled = true;
+
+      const email = document.getElementById("login-email").value.trim().toLowerCase();
+      const password = document.getElementById("login-password").value;
+
+      const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+      if (error || !data.user) {
+        btn.disabled = false;
+        errText.textContent = error?.message || "Login gagal.";
+        errBox.classList.remove("hidden");
         return;
       }
 
-      const btn = document.getElementById('btn-register-submit');
-      btn.disabled = true;
-      btn.textContent = "Mengirim email verifikasi...";
+      const allowed = await verifyAdminFromDatabase(data.user);
+      btn.disabled = false;
 
-      const name = document.getElementById('reg-name').value.trim();
-      const phone = document.getElementById('reg-phone').value.trim();
-      const email = document.getElementById('reg-email').value.trim().toLowerCase();
-      const program = document.getElementById('reg-program').value;
-      const education = document.getElementById('reg-education').value;
-      const city = document.getElementById('reg-city').value.trim();
-      const password = document.getElementById('reg-password').value;
+      if (!allowed) {
+        await supabaseClient.auth.signOut();
+        errText.textContent = "Akun ini tidak terdaftar sebagai Super Admin aktif di database.";
+        errBox.classList.remove("hidden");
+        return;
+      }
 
-      pendingSignupForm = { name, phone, email, program, education, city, password };
+      activeAdminUser = data.user;
+      await applyAuthGate();
+      showToast("Login Super Admin terverifikasi dari database.");
+    }
 
-      const { data, error } = await supabaseClient.auth.signUp({
-        email,
-        password,
-        options: {
-          emailRedirectTo: window.location.origin + window.location.pathname,
-          data: {
-            full_name: name,
-            phone,
-            program,
-            education,
-            city
-          }
-        }
-      });
-
-      // Pastikan sesi belum aktif sebelum verifikasi email
+    async function handleAdminLogout() {
       await supabaseClient.auth.signOut();
-      currentMember = null;
+      activeAdminUser = null;
+      await applyAuthGate();
+    }
 
-      btn.disabled = false;
-      btn.textContent = "Daftar & Kirim Email Verifikasi";
+    async function applyAuthGate() {
+      const { data: { session } } = await supabaseClient.auth.getSession();
+      const user = session?.user || null;
+      const isAdmin = user ? await verifyAdminFromDatabase(user) : false;
 
-      if (error) {
-        showToast(error.message || "Gagal mendaftar. Cek format email/kata sandi.", true);
+      if (!user || !isAdmin) {
+        document.getElementById("admin-app-shell").classList.add("hidden");
+        document.getElementById("login-screen").classList.remove("hidden");
         return;
       }
 
-      // Catat profil awal di tabel members dengan status menunggu verifikasi email
-      await supabaseClient.from('members').upsert({
-        member_code: `HPI-2026-${String(membersList.length + 1).padStart(3, '0')}`,
-        user_id: data?.user?.id || null,
-        full_name: name,
-        email,
-        phone,
-        otp_verified: false,
-        program,
-        education,
-        city,
-        status: "Menunggu Verifikasi Email",
-        payment_status: "Belum Bayar",
-        progress: 10,
-        join_date: new Date().toISOString().split('T')[0]
-      }, { onConflict: 'email' });
-
-      await loadMembersFromSupabase();
-      renderAllViews();
-
-      document.getElementById('form-register').classList.add('hidden');
-      document.getElementById('form-login').classList.add('hidden');
-      document.getElementById('auth-mode-tabs').classList.add('hidden');
-      document.getElementById('email-sent-panel').classList.remove('hidden');
-      document.getElementById('sent-target-email').textContent = email;
-      lucide.createIcons();
-
-      showToast(`Verifikasi dikirim ke ${email}. Cek email Anda lalu login.`);
+      activeAdminUser = user;
+      document.getElementById("login-screen").classList.add("hidden");
+      document.getElementById("admin-app-shell").classList.remove("hidden");
+      document.getElementById("admin-session-email").textContent = user.email;
+      await loadAllFromSupabase();
     }
 
-    async function resendVerificationEmail() {
-      if (!pendingSignupForm || !supabaseClient) return;
-      const { error } = await supabaseClient.auth.resend({
-        type: 'signup',
-        email: pendingSignupForm.email,
-        options: {
-          emailRedirectTo: window.location.origin + window.location.pathname
-        }
-      });
-      if (error) {
-        showToast("Gagal mengirim ulang email verifikasi.", true);
-      } else {
-        showToast(`Email verifikasi dikirim ulang ke ${pendingSignupForm.email}`);
-      }
+    async function loadAllFromSupabase() {
+      const [mRes, sRes, secRes] = await Promise.all([
+        supabaseClient.from("members").select("*").order("created_at", { ascending: false }),
+        supabaseClient.from("site_settings").select("*").eq("id", 1).maybeSingle(),
+        supabaseClient.from("landing_sections").select("*").order("sort_order", { ascending: true })
+      ]);
+
+      if (!mRes.error) membersData = mRes.data || [];
+      if (!sRes.error && sRes.data) cmsSettings = { ...cmsSettings, ...sRes.data };
+      if (!secRes.error) landingSections = secRes.data || [];
+
+      fillCmsInputs();
+      renderMembers();
+      renderSections();
     }
 
-    function backToRegisterForm() {
-      document.getElementById('email-sent-panel').classList.add('hidden');
-      document.getElementById('auth-mode-tabs').classList.remove('hidden');
-      document.getElementById('form-register').classList.remove('hidden');
+    function fillCmsInputs() {
+      document.getElementById("cms-hero-badge").value = cmsSettings.hero_badge || "";
+      document.getElementById("cms-wa-admin").value = cmsSettings.whatsapp_admin || "";
+      document.getElementById("cms-hero-title").value = cmsSettings.hero_title || "";
+      document.getElementById("cms-hero-subtitle").value = cmsSettings.hero_subtitle || "";
+      document.getElementById("cms-hero-url").value = cmsSettings.hero_image_url || "";
     }
 
-    function switchToLoginAfterSent() {
-      const email = pendingSignupForm?.email || '';
-      document.getElementById('email-sent-panel').classList.add('hidden');
-      document.getElementById('auth-mode-tabs').classList.remove('hidden');
-      setAuthModalMode('login');
-      if (email) document.getElementById('login-email').value = email;
-    }
-
-    // ========================================================================
-    // LOGIN: HANYA BISA MASUK JIKA EMAIL SUDAH TERVERIFIKASI
-    // ========================================================================
-    async function handleLoginSubmit(e) {
-      e.preventDefault();
-      if (!supabaseClient) return;
-
-      const btn = document.getElementById('btn-login-submit');
-      btn.disabled = true;
-      btn.textContent = "Memeriksa akun...";
-
-      const email = document.getElementById('login-email').value.trim().toLowerCase();
-      const password = document.getElementById('login-password').value;
-
-      const { data, error } = await supabaseClient.auth.signInWithPassword({
-        email,
-        password
-      });
-
-      btn.disabled = false;
-      btn.textContent = "Masuk ke Akun Member";
-
-      if (error) {
-        showToast(error.message || "Email atau kata sandi salah.", true);
-        return;
-      }
-
-      if (!data.user?.email_confirmed_at) {
-        await supabaseClient.auth.signOut();
-        showToast("Email belum diverifikasi! Klik tautan verifikasi di email Anda terlebih dahulu.", true);
-        return;
-      }
-
-      closeAuthModal();
-      await syncActiveSession();
-      switchTab('profile');
-      showToast("Login berhasil!");
-    }
-
-    async function logoutMember() {
-      if (supabaseClient) {
-        await supabaseClient.auth.signOut();
-      }
-      currentMember = null;
-      renderAllViews();
-      showToast("Anda telah keluar.");
-    }
-
-    // ========================================================================
-    // UI & NAVIGATION
-    // ========================================================================
-    function switchTab(tabName) {
-      currentTab = tabName;
-      ['home', 'programs', 'member', 'profile'].forEach(t => {
-        const viewEl = document.getElementById(`view-${t}`);
-        const navBtn = document.getElementById(`nav-${t}`);
-        const pill = navBtn.querySelector('.nav-pill');
-        const label = navBtn.querySelector('.nav-label');
-
-        if (t === tabName) {
-          viewEl.classList.remove('hidden');
-          pill.className = "nav-pill px-4 py-1 rounded-full bg-[#0F2557] text-amber-300 shadow-xs transition-all";
-          label.className = "nav-label text-[10px] mt-1 font-extrabold text-[#0F2557]";
-        } else {
-          viewEl.classList.add('hidden');
-          pill.className = "nav-pill px-4 py-1 rounded-full text-slate-500 transition-all";
-          label.className = "nav-label text-[10px] mt-1 font-bold text-slate-500";
-        }
-      });
-
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      if (tabName === 'member') renderMemberView();
-      if (tabName === 'profile') renderProfileView();
-      lucide.createIcons();
-    }
-
-    function openAuthModal(mode = 'login') {
-      const modal = document.getElementById('auth-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      document.getElementById('email-sent-panel').classList.add('hidden');
-      document.getElementById('auth-mode-tabs').classList.remove('hidden');
-      setAuthModalMode(mode);
-      lucide.createIcons();
-    }
-
-    function closeAuthModal() {
-      const modal = document.getElementById('auth-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function setAuthModalMode(mode) {
-      const loginForm = document.getElementById('form-login');
-      const regForm = document.getElementById('form-register');
-      const sentPanel = document.getElementById('email-sent-panel');
-      const tabLogin = document.getElementById('tab-mode-login');
-      const tabReg = document.getElementById('tab-mode-register');
-      const title = document.getElementById('auth-modal-title');
-
-      sentPanel.classList.add('hidden');
-      document.getElementById('auth-mode-tabs').classList.remove('hidden');
-
-      if (mode === 'login') {
-        loginForm.classList.remove('hidden');
-        regForm.classList.add('hidden');
-        tabLogin.className = "py-2 text-xs font-extrabold rounded-lg bg-white text-[#0F2557] shadow-2xs transition-all";
-        tabReg.className = "py-2 text-xs font-bold rounded-lg text-slate-500 transition-all";
-        title.textContent = "Masuk Akun Member";
-      } else {
-        loginForm.classList.add('hidden');
-        regForm.classList.remove('hidden');
-        tabLogin.className = "py-2 text-xs font-bold rounded-lg text-slate-500 transition-all";
-        tabReg.className = "py-2 text-xs font-extrabold rounded-lg bg-white text-[#D9232E] shadow-2xs transition-all";
-        title.textContent = "Daftar Member Baru";
-      }
-    }
-
-    function openRegisterWithProgram(progTitle) {
-      openAuthModal('register');
-      document.getElementById('reg-program').value = progTitle;
-    }
-
-    function renderAllViews() {
-      document.getElementById('header-logo-container').innerHTML = getHikariLogoHTML(null, "w-11 h-11");
-      document.getElementById('footer-logo-container').innerHTML = getHikariLogoHTML(null, "w-10 h-10");
-      document.getElementById('modal-logo-container').innerHTML = getHikariLogoHTML(null, "w-9 h-9");
-
-      const authArea = document.getElementById('header-auth-area');
-      if (currentMember) {
-        const firstName = currentMember.name.split(' ')[0];
-        authArea.innerHTML = `
-          <button onclick="switchTab('profile')" class="px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-sky-100 text-[#0F2557] flex items-center gap-1">
-            <i data-lucide="user-check" class="w-3.5 h-3.5 text-[#0EA5E9]"></i>
-            <span>${firstName}</span>
-          </button>
-          <button onclick="logoutMember()" title="Keluar" class="p-1.5 text-slate-400 hover:text-rose-600 rounded-xl">
-            <i data-lucide="log-out" class="w-4 h-4"></i>
-          </button>
-        `;
-      } else {
-        authArea.innerHTML = `
-          <button onclick="openAuthModal('login')" class="px-2.5 py-1.5 text-xs font-bold text-[#0F2557] hover:bg-slate-100 rounded-xl">Masuk</button>
-          <button onclick="openAuthModal('register')" class="px-3 py-1.5 text-xs font-extrabold text-white bg-gradient-to-r from-[#D9232E] to-rose-600 rounded-xl shadow-xs">Daftar</button>
-        `;
-      }
-
-      document.getElementById('lp-programs-preview').innerHTML = PROGRAMS.map(p => `
-        <div class="bg-white p-3.5 rounded-2xl border border-slate-200/80 shadow-2xs space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full border ${p.badgeColor}">${p.badge}</span>
-            <span class="text-[11px] font-extrabold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-lg">${p.salary}</span>
-          </div>
-          <h3 class="font-bold text-xs text-slate-900">${p.title}</h3>
-          <div class="flex items-center justify-between text-[11px] text-slate-500 pt-1.5 border-t border-slate-100">
-            <span class="flex items-center gap-1"><i data-lucide="map-pin" class="w-3 h-3 text-slate-400"></i> ${p.location}</span>
-            <button onclick="openRegisterWithProgram('${p.title.replace(/'/g, "\\'")}')" class="font-extrabold text-[#0F2557] hover:text-[#D9232E] flex items-center gap-0.5">
-              Daftar <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
-            </button>
-          </div>
-        </div>
-      `).join('');
-
-      document.getElementById('full-programs-list').innerHTML = PROGRAMS.map(p => `
-        <div class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-xs space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full border ${p.badgeColor}">${p.badge}</span>
-            <span class="text-[11px] font-bold text-slate-500">${p.duration}</span>
-          </div>
-          <div>
-            <h3 class="font-extrabold text-sm text-[#0F2557]">${p.title}</h3>
-            <span class="inline-block mt-1.5 text-xs font-extrabold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg">${p.salary} (${p.salaryIdr})</span>
-          </div>
-          <div class="flex items-center justify-between pt-1">
-            <span class="text-[11px] text-slate-500 flex items-center gap-1"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-[#D9232E]"></i> ${p.location}</span>
-            <button onclick="openRegisterWithProgram('${p.title.replace(/'/g, "\\'")}')" class="px-4 py-2 bg-[#D9232E] hover:bg-rose-700 text-white text-xs font-extrabold rounded-xl shadow-xs">
-              Daftar Program
-            </button>
-          </div>
-        </div>
-      `).join('');
-
-      document.getElementById('lp-gallery-grid').innerHTML = GALLERY.map(g => `
-        <div class="bg-white rounded-2xl overflow-hidden border border-slate-200/80 shadow-2xs">
-          <img src="${g.imageUrl}" alt="${g.title}" class="w-full h-28 object-cover" onerror="this.src='https://placehold.co/400x300/0F2557/FFFFFF?text=Galeri+LPK'" />
-          <div class="p-2.5"><h4 class="font-bold text-[11px] text-[#0F2557] truncate">${g.title}</h4></div>
-        </div>
-      `).join('');
-
-      document.getElementById('reg-program').innerHTML = PROGRAMS.map(p => `<option value="${p.title}">${p.title}</option>`).join('');
-
-      renderMemberView();
-      renderProfileView();
-      lucide.createIcons();
-    }
-
-    function openPaymentModal(preselectedClassId = null) {
-      if (!currentMember) {
-        openAuthModal('login');
-        return;
-      }
-      const select = document.getElementById('pay-class-select');
-      select.innerHTML = OFFLINE_CLASSES.map(c => `<option value="${c.id}" ${preselectedClassId === c.id ? 'selected' : ''}>${c.name} (${formatRupiah(c.fee)})</option>`).join('');
-      document.getElementById('pay-sender').value = currentMember.name;
-      updatePaymentAmountPreview();
-      const modal = document.getElementById('payment-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      lucide.createIcons();
-    }
-
-    function closePaymentModal() {
-      const modal = document.getElementById('payment-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function updatePaymentAmountPreview() {
-      const classId = document.getElementById('pay-class-select').value;
-      const cls = OFFLINE_CLASSES.find(c => c.id === classId) || OFFLINE_CLASSES[0];
-      document.getElementById('pay-amount-display').textContent = formatRupiah(cls.fee);
-    }
-
-    function handleProofUpload(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = ev => {
-        uploadedProofDataUrl = ev.target.result;
-        document.getElementById('pay-proof-preview').src = uploadedProofDataUrl;
-        document.getElementById('pay-proof-preview-wrap').classList.remove('hidden');
+    async function saveCmsSettings() {
+      const payload = {
+        ...cmsSettings,
+        id: 1,
+        hero_badge: document.getElementById("cms-hero-badge").value.trim(),
+        whatsapp_admin: document.getElementById("cms-wa-admin").value.trim(),
+        hero_title: document.getElementById("cms-hero-title").value.trim(),
+        hero_subtitle: document.getElementById("cms-hero-subtitle").value.trim(),
+        hero_image_url: document.getElementById("cms-hero-url").value.trim(),
+        updated_at: new Date().toISOString()
       };
-      reader.readAsDataURL(file);
+      const { error } = await supabaseClient.from("site_settings").upsert(payload, { onConflict: "id" });
+      if (error) return showToast(error.message, true);
+      cmsSettings = payload;
+      showToast("Pengaturan tersimpan di Supabase.");
     }
 
-    async function handlePaymentSubmit(e) {
-      e.preventDefault();
-      if (!currentMember || !supabaseClient) return;
-
-      const classId = document.getElementById('pay-class-select').value;
-      const cls = OFFLINE_CLASSES.find(c => c.id === classId) || OFFLINE_CLASSES[0];
-      const method = document.getElementById('pay-method').value;
-      const senderName = document.getElementById('pay-sender').value.trim();
-      const notes = document.getElementById('pay-notes').value.trim();
-
-      const payCode = `PAY-2026-${Math.floor(100 + Math.random() * 899)}`;
-      await supabaseClient.from('class_payments').insert({
-        payment_code: payCode,
-        member_code: currentMember.id,
-        member_name: currentMember.name,
-        class_id: cls.id,
-        class_name: cls.name,
-        amount: cls.fee,
-        method,
-        sender_name: senderName,
-        proof_url: uploadedProofDataUrl || '',
-        notes,
-        status: 'Menunggu Verifikasi'
-      });
-
-      await supabaseClient.from('members').update({
-        enrolled_class_id: cls.id,
-        payment_status: 'Menunggu Verifikasi',
-        status: 'Menunggu Verifikasi Bayar'
-      }).eq('email', currentMember.email);
-
-      closePaymentModal();
-      await syncActiveSession();
-      showToast("Bukti pembayaran terkirim!");
+    async function syncAllChanges() {
+      await saveCmsSettings();
+      await loadAllFromSupabase();
     }
 
-    function renderMemberView() {
-      const container = document.getElementById('member-view-content');
-      if (!container) return;
-
-      if (!currentMember) {
-        container.innerHTML = `
-          <div class="bg-white rounded-3xl p-6 border border-slate-200 text-center space-y-4 shadow-xs mt-4">
-            <div class="w-16 h-16 rounded-2xl bg-sky-50 text-[#0F2557] flex items-center justify-center mx-auto">
-              <i data-lucide="lock" class="w-8 h-8"></i>
-            </div>
-            <div class="space-y-1">
-              <h2 class="text-base font-extrabold text-[#0F2557]">Akses Kelas Offline Member</h2>
-              <p class="text-xs text-slate-500">Daftar dan verifikasi email Anda terlebih dahulu, lalu login untuk mengakses kelas.</p>
-            </div>
-            <div class="grid grid-cols-2 gap-2.5 pt-2">
-              <button onclick="openAuthModal('login')" class="py-2.5 bg-[#0F2557] text-white text-xs font-extrabold rounded-xl">Login</button>
-              <button onclick="openAuthModal('register')" class="py-2.5 bg-[#D9232E] text-white text-xs font-extrabold rounded-xl">Daftar</button>
-            </div>
-          </div>
-        `;
-        lucide.createIcons();
-        return;
-      }
-
-      const unlocked = currentMember.status === 'Siswa Aktif' || currentMember.paymentStatus === 'Terverifikasi';
-      container.innerHTML = `
-        <div class="bg-white rounded-2xl p-4 border border-slate-200 flex items-center justify-between">
+    function renderMembers() {
+      const q = (document.getElementById("member-search").value || "").toLowerCase().trim();
+      const rows = membersData.filter(m =>
+        (m.full_name || "").toLowerCase().includes(q) ||
+        (m.email || "").toLowerCase().includes(q) ||
+        (m.member_code || "").toLowerCase().includes(q)
+      );
+      document.getElementById("badge-member-count").textContent = membersData.length;
+      document.getElementById("members-list-container").innerHTML = rows.map(m => `
+        <div class="p-3 rounded-xl bg-slate-50 border flex flex-wrap items-center justify-between gap-2 text-xs">
           <div>
-            <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#D9232E]">Pembelajaran Offline</span>
-            <h2 class="text-sm font-extrabold text-[#0F2557]">Kelas Pelatihan LPK Hikari Pelangi</h2>
+            <div class="font-extrabold text-[#0F2557]">${m.full_name} <span class="font-mono text-[10px] text-sky-700">(${m.member_code || "-"})</span></div>
+            <div class="text-[11px] text-slate-500">${m.email} • Verified: ${m.otp_verified ? "Ya" : "Belum"}</div>
           </div>
-          <button onclick="openPaymentModal('${currentMember.enrolledClassId || ''}')" class="px-3 py-1.5 bg-[#0F2557] text-amber-300 text-[11px] font-extrabold rounded-xl flex items-center gap-1">
-            <i data-lucide="credit-card" class="w-3.5 h-3.5"></i>
-            Bayar Kelas
-          </button>
+          <select onchange="updateMemberStatus('${m.id}', this.value)" class="px-2.5 py-1.5 rounded-lg border bg-white text-[11px] font-bold">
+            ${["Menunggu Verifikasi Email", "Terdaftar (Aktif)", "Menunggu Verifikasi Bayar", "Siswa Aktif", "Berangkat ke Jepang"].map(st =>
+              `<option value="${st}" ${m.status === st ? "selected" : ""}>${st}</option>`
+            ).join("")}
+          </select>
         </div>
-        <div class="space-y-2.5">
-          ${OFFLINE_CLASSES.map(cls => `
-            <div class="bg-white rounded-2xl p-4 border border-slate-200 space-y-2.5">
-              <div class="flex items-start justify-between gap-2">
-                <div>
-                  <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-slate-100 text-[#0F2557]">${cls.level}</span>
-                  <h4 class="font-extrabold text-xs text-slate-900 mt-1">${cls.name}</h4>
-                </div>
-                <span class="px-2.5 py-1 rounded-full ${unlocked ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'} text-[10px] font-extrabold shrink-0">
-                  ${unlocked ? 'Terbuka' : 'Terkunci'}
-                </span>
-              </div>
-              <div class="flex items-center justify-between text-[11px] bg-slate-50 px-3 py-2 rounded-xl">
-                <span class="text-slate-600 font-semibold">Biaya Kelas:</span>
-                <span class="font-extrabold text-[#0F2557]">${formatRupiah(cls.fee)}</span>
-              </div>
-              ${unlocked ? `
-                <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 space-y-1 text-[11px] text-slate-700">
-                  <div><span class="font-bold">Jadwal:</span> ${cls.schedule}</div>
-                  <div><span class="font-bold">Ruang:</span> ${cls.room}</div>
-                  <div><span class="font-bold">Pengajar:</span> ${cls.sensei}</div>
-                </div>
-              ` : `
-                <button onclick="openPaymentModal('${cls.id}')" class="w-full py-2 bg-[#D9232E] hover:bg-rose-700 text-white text-[11px] font-extrabold rounded-xl">
-                  Daftar & Bayar Kelas Ini
-                </button>
-              `}
-            </div>
-          `).join('')}
-        </div>
-      `;
-      lucide.createIcons();
+      `).join("") || `<div class="text-xs text-slate-500 p-4 text-center">Belum ada member di database.</div>`;
     }
 
-    function renderProfileView() {
-      const container = document.getElementById('profile-view-content');
-      if (!container) return;
+    async function updateMemberStatus(id, status) {
+      const paymentStatus = status === "Siswa Aktif" ? "Terverifikasi" : "Menunggu Verifikasi";
+      const { error } = await supabaseClient.from("members").update({ status, payment_status: paymentStatus }).eq("id", id);
+      if (error) return showToast(error.message, true);
+      showToast("Status member diperbarui di DB.");
+      await loadAllFromSupabase();
+    }
 
-      if (!currentMember) {
-        container.innerHTML = `
-          <div class="bg-white rounded-3xl p-6 border border-slate-200 text-center space-y-4 shadow-xs mt-4">
-            <div class="w-16 h-16 rounded-2xl bg-amber-50 text-[#0F2557] flex items-center justify-center mx-auto border border-amber-200">
-              <i data-lucide="user-x" class="w-8 h-8 text-[#D9232E]"></i>
-            </div>
-            <div class="space-y-1">
-              <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#D9232E]">Profil Member</span>
-              <h2 class="text-base font-extrabold text-[#0F2557]">Anda Belum Terdaftar / Belum Login</h2>
-              <p class="text-xs text-slate-500 leading-relaxed">
-                Silakan <b>Daftar</b> (verifikasi tautan di email Anda terlebih dahulu) atau <b>Login</b> bila akun sudah aktif.
-              </p>
-            </div>
-            <div class="grid grid-cols-2 gap-2.5 pt-2">
-              <button onclick="openAuthModal('login')" class="py-3 bg-[#0F2557] hover:bg-blue-950 text-white text-xs font-extrabold rounded-xl flex items-center justify-center gap-1.5">
-                <i data-lucide="log-in" class="w-4 h-4"></i><span>Login</span>
-              </button>
-              <button onclick="openAuthModal('register')" class="py-3 bg-[#D9232E] hover:bg-rose-700 text-white text-xs font-extrabold rounded-xl flex items-center justify-center gap-1.5">
-                <i data-lucide="user-plus" class="w-4 h-4"></i><span>Daftar</span>
-              </button>
-            </div>
-          </div>
-        `;
-        lucide.createIcons();
-        return;
-      }
+    async function handleCreateSection(e) {
+      e.preventDefault();
+      const payload = {
+        title: document.getElementById("sec-title").value.trim(),
+        slug: document.getElementById("sec-slug").value.trim().toLowerCase().replace(/[^a-z0-9-]+/g, "-"),
+        body_text: document.getElementById("sec-body").value.trim(),
+        badge_text: "INFO TERBARU",
+        is_published: true
+      };
+      const { error } = await supabaseClient.from("landing_sections").upsert(payload, { onConflict: "slug" });
+      if (error) return showToast(error.message, true);
+      e.target.reset();
+      showToast("Section tersimpan di Supabase.");
+      await loadAllFromSupabase();
+    }
 
-      container.innerHTML = `
-        <div class="bg-gradient-to-br from-[#0F2557] via-[#18387D] to-[#0A193D] text-white rounded-2xl p-4 shadow-lg jp-pattern space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <div>
-              <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300 block">Profil Member Terdaftar</span>
-              <h2 class="text-sm font-extrabold">${currentMember.name}</h2>
-              <span class="text-[11px] font-mono text-sky-200">${currentMember.id}</span>
-            </div>
-            <span class="px-2.5 py-1 rounded-full bg-emerald-500/25 border border-emerald-400/50 text-emerald-300 text-[10px] font-extrabold">
-              Email Terverifikasi
-            </span>
+    function renderSections() {
+      document.getElementById("sections-list-container").innerHTML = landingSections.map(s => `
+        <div class="p-3 rounded-xl bg-slate-50 border flex items-center justify-between text-xs">
+          <div>
+            <div class="font-bold text-[#0F2557]">${s.title} <span class="font-mono text-[10px] text-slate-400">/${s.slug}</span></div>
+            <div class="text-[11px] text-slate-500">${s.body_text || ""}</div>
           </div>
+          <button onclick="deleteSection('${s.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600 font-bold">Hapus</button>
         </div>
-
-        <div class="bg-white rounded-2xl p-4 border border-slate-200 space-y-2.5 text-xs">
-          <div class="flex justify-between py-1 border-b border-slate-50">
-            <span class="text-slate-500">Email</span>
-            <span class="font-bold text-slate-800">${currentMember.email}</span>
-          </div>
-          <div class="flex justify-between py-1 border-b border-slate-50">
-            <span class="text-slate-500">No. WhatsApp</span>
-            <span class="font-bold text-slate-800">${currentMember.phone}</span>
-          </div>
-          <div class="flex justify-between py-1 border-b border-slate-50">
-            <span class="text-slate-500">Program Pilihan</span>
-            <span class="font-bold text-[#0F2557] text-right max-w-[60%]">${currentMember.program}</span>
-          </div>
-          <div class="flex justify-between py-1">
-            <span class="text-slate-500">Domisili</span>
-            <span class="font-bold text-slate-800">${currentMember.city}</span>
-          </div>
-        </div>
-
-        <button onclick="logoutMember()" class="w-full py-2.5 bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-xs font-extrabold rounded-xl flex items-center justify-center gap-1.5">
-          <i data-lucide="log-out" class="w-4 h-4"></i><span>Keluar</span>
-        </button>
-      `;
-      lucide.createIcons();
+      `).join("");
     }
 
-    function openWhatsAppConsult() {
-      const text = encodeURIComponent("Halo Admin LPK Hikari Pelangi Internasional, saya ingin konsultasi program & kelas bahasa Jepang.");
-      window.open(`https://wa.me/6281234567890?text=${text}`, '_blank');
+    async function deleteSection(id) {
+      const { error } = await supabaseClient.from("landing_sections").delete().eq("id", id);
+      if (error) return showToast(error.message, true);
+      showToast("Section dihapus.");
+      await loadAllFromSupabase();
     }
 
-    function updateClock() {
-      const now = new Date();
-      const el = document.getElementById('clock-time');
-      if (el) el.textContent = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+    function switchAdminTab(tab) {
+      ["members", "cms", "sections"].forEach(t => {
+        document.getElementById(`panel-${t}`).classList.toggle("hidden", t !== tab);
+        document.getElementById(`tab-btn-${t}`).className = t === tab
+          ? "py-2.5 px-3 rounded-xl text-xs font-extrabold bg-[#0F2557] text-amber-300"
+          : "py-2.5 px-3 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100";
+      });
     }
 
-    window.addEventListener('DOMContentLoaded', async () => {
-      updateClock();
-      setInterval(updateClock, 30000);
-      renderAllViews();
-
-      if (supabaseClient) {
-        supabaseClient.auth.onAuthStateChange(async (event, session) => {
-          if (event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED' || event === 'SIGNED_OUT') {
-            await syncActiveSession();
-          }
-        });
-      }
-
-      await syncActiveSession();
-    });
+    window.addEventListener("DOMContentLoaded", applyAuthGate);
   </script>
 </body>
 </html>
